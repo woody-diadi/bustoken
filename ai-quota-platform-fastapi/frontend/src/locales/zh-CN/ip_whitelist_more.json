@@ -1,0 +1,1 @@
+{"ipWhitelist":{"ipsRequired":"请输入至少一个 IP 地址或网段","invalidIps":"无效的 IP 地址：{ips}","updated":"更新成功","created":"添加成功","operationFailed":"操作失败","deleteConfirm":"确定要删除该 IP 白名单规则吗？","deleted":"删除成功","deleteFailed":"删除失败"}}

@@ -1,0 +1,17 @@
+bustoken
+Copyright (C) 2026 Bustoken contributors
+
+This project is licensed under the GNU Affero General Public License,
+version 3 only (SPDX-License-Identifier: AGPL-3.0-only).
+The full license is provided in LICENSE.
+
+Source: https://github.com/woody-diadi/bustoken
+Third-party copyright and license notices are retained in THIRD_PARTY_NOTICES.md
+and ai-quota-platform-fastapi/security/.
+
+This program is distributed WITHOUT ANY WARRANTY; without even the implied
+warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Runtime licensing policies and commercial service arrangements do not restrict
+the rights granted by the GNU AGPL. Compilation or obfuscation does not replace
+the obligation to provide Corresponding Source where the license requires it.

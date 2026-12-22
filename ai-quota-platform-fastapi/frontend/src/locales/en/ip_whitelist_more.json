@@ -1,0 +1,1 @@
+{"ipWhitelist":{"ipsRequired":"Please enter at least one IP address or network","invalidIps":"Invalid IP addresses: {ips}","updated":"Updated successfully","created":"Rule added successfully","operationFailed":"Operation failed","deleteConfirm":"Delete this IP whitelist rule?","deleted":"Deleted successfully","deleteFailed":"Delete failed"}}

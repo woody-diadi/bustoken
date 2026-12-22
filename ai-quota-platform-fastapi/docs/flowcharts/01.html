@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>01 系统全景与管理入口 · Bustoken</title><link rel="stylesheet" href="assets/atlas.css"><script src="assets/atlas.js" defer></script></head><body><header><a href="index.html"><strong>BUSTOKEN · 项目逻辑流程图册</strong></a><p>2026-12-22 · 后端 app 目录 Git 树 19d1cb6b12e5 · 20 幅矢量图 · 离线可读</p></header><div class="layout"><aside><nav><a href="index.html">图册总目录</a><a class="active" href="01.html">01-系统全景与管理入口</a><a href="02.html">02-网关请求与内容安全</a><a href="03.html">03-供给接入与调度</a><a href="04.html">04-额度计价与成本账本</a><a href="05.html">05-后台任务与运营闭环</a><a class="section" href="#1-进程与业务边界">1. 进程与业务边界</a><a class="section" href="#2-初始化与健康门禁">2. 初始化与健康门禁</a><a class="section" href="#3-登录两步验证与刷新">3. 登录、两步验证与刷新</a><a class="section" href="#4-授权与前端交互">4. 授权与前端交互</a><a class="section" href="#核查重点">核查重点</a></nav></aside><main><h1 id="01-系统全景与管理入口">01 系统全景与管理入口</h1><p><strong>简体中文</strong> | <a href="en/01-system-and-administration.md">English</a></p>
+<p>当前版本 1.12.10，2026-10-31 按本仓库源码核对；实现与验证范围见<a href="../../../SUPPORT.md">维护指南</a>。本页不证明目标环境部署，历史验收仅覆盖各自记录的提交。</p>
+<h2 id="1-进程与业务边界">1. 进程与业务边界</h2><figure class="diagram" id="figure-01-01"><div class="tools"><strong>图 01-01</strong><button data-zoom="out">− 缩小</button><button data-zoom="fit">适应宽度</button><button data-zoom="reset">100%</button><button data-zoom="in">＋ 放大</button><a href="svg/01-01.svg">打开 SVG ↗</a></div><div class="diagram-scroll"><img loading="lazy" src="svg/01-01.svg" alt="1. 进程与业务边界" data-width="1495.4375" style="width:1495.4375px"></div><details><summary>Mermaid 源图</summary><pre><code>flowchart TD
+  %% 四类职责，审计拆成 HTTP 与消费者，共五个独立进程角色。
+  Web[&quot;Vue3 管理 SPA&quot;] --&gt; Manage[&quot;management：管理 API&quot;]
+  Web --&gt; AuditAPI[&quot;audit：审计查询 API&quot;]
+  Client[&quot;外部模型客户端&quot;] --&gt; Gateway[&quot;gateway：/v1 三协议&quot;]
+  Manage --&gt; Platform[&quot;平台身份、企业、角色、品牌&quot;]
+  Manage --&gt; Supply[&quot;供给、目录、路由&quot;]
+  Manage --&gt; Governance[&quot;组织、项目、额度治理&quot;]
+  Gateway --&gt; Accounting[&quot;请求与 attempt、计量及估值&quot;]
+  Supply --&gt; Accounting
+  Governance --&gt; Accounting
+  Accounting --&gt; Cost[&quot;实际成本与订阅&quot;]
+  %% HTTP worker 不启动周期业务循环；审计消费者和业务 Poller 各有允许列表。
+  Poller[&quot;poller：17 个业务任务&quot;] --&gt; Ops[&quot;结算、恢复、供给轮询与运营&quot;]
+  Consumer[&quot;audit-consumer：4 个审计任务&quot;] --&gt; Audit[&quot;审计投影、内容链与合规&quot;]
+  Gateway --&gt; Handoff[&quot;有界持久审计交接&quot;]
+  Handoff --&gt; Consumer
+  Audit --&gt; DB
+  AuditAPI --&gt; DB
+  Accounting --&gt; DB[&quot;MySQL 权威事实&quot;]
+  Platform --&gt; DB
+  Cost --&gt; DB
+  Ops --&gt; DB
+  Gateway --&gt; Redis[&quot;Redis 限流与缓存&quot;]</code></pre></details></figure><p>源码：<a href="../../app/main.py">main.py</a> 的按角色 router 装配与 lifespan；<a href="../../app/core/service_role.py">service_role.py</a>；<a href="../../app/background/registry.py">Poller 注册表</a>。四类职责为管理、网关、审计和业务后台；拆分入口是 <code>app.management:app</code>、<code>app.gateway:app</code>、<code>app.audit:app</code>、<code>python -m app.audit_consumer</code>、<code>python -m app.poller</code>。同一数据库仍是共享故障点。</p>
+<p>当前只支持上述五角色，旧 api/combined 入口与 Poller 混跑配置已删除。正常升级要求已核验的五角色 1.12.10 基线；手工完成安装后先 <code>verify-current</code>，通过后才显式 <code>--record</code>。见<a href="../operations/linux-deploy.md">部署指南</a>。</p>
+<h2 id="2-初始化与健康门禁">2. 初始化与健康门禁</h2><figure class="diagram" id="figure-01-02"><div class="tools"><strong>图 01-02</strong><button data-zoom="out">− 缩小</button><button data-zoom="fit">适应宽度</button><button data-zoom="reset">100%</button><button data-zoom="in">＋ 放大</button><a href="svg/01-02.svg">打开 SVG ↗</a></div><div class="diagram-scroll"><img loading="lazy" src="svg/01-02.svg" alt="2. 初始化与健康门禁" data-width="987.01171875" style="width:987.01171875px"></div><details><summary>Mermaid 源图</summary><pre><code>flowchart TD
+  %% schema 校验不是自动建表，生产配置失败不接流。
+  Start[&quot;入口先固定并校验进程角色&quot;] --&gt; Config{&quot;依赖、生产配置与 schema 可用？&quot;}
+  Config -- 否 --&gt; Fail[&quot;启动失败并清理已建资源&quot;]
+  Config -- 是 --&gt; Pools[&quot;只创建本角色 DB、HTTP、Vault 与投递资源&quot;]
+  Pools --&gt; Ready[&quot;标记启动完成&quot;]
+  Ready --&gt; Probe{&quot;readiness 依赖探针通过？&quot;}
+  Probe -- 否 --&gt; Reject[&quot;不就绪，入口摘流&quot;]
+  Probe -- 是 --&gt; Serve[&quot;允许新请求&quot;]
+  Serve --&gt; Stop[&quot;停止时撤销 readiness&quot;]
+  Stop --&gt; Close[&quot;退出资源上下文，关闭 DB 与 Redis&quot;]
+  %% bootstrap 与 Poller 是独立入口。
+  Bootstrap[&quot;显式 bootstrap&quot;] --&gt; Init[&quot;校验 schema、初始化管理员及业务默认项&quot;]
+  Poller[&quot;Poller / 审计消费者 --check / --health&quot;] --&gt; Jobs[&quot;本角色允许列表、租约及成功时效&quot;]</code></pre></details></figure><p>源码：<a href="../../app/main.py">main.py</a> 的 <code>lifespan</code>；<a href="../../app/bootstrap.py">bootstrap.py</a>；<a href="../../app/core/health.py">health.py</a>；<a href="../../app/poller.py">poller.py</a>；<a href="../../app/background/health.py">background/health.py</a>。liveness、readiness、后台任务健康代表不同事实。网关就绪响应附进程内审计降级状态，审计故障不单独使模型服务不就绪；缺口仍必须告警，不能称审计成功。日志携带服务、实例与原 trace，消费者处理后恢复上下文。</p>
+<p>拆分角色单实例连接总预算为管理 8、网关 16、审计 API 4、审计消费者 4、Poller 10，合计 42；包含各角色辅助池与 overflow。实际总量须乘各自实例/worker 数，不能把单实例预算当整站上限。只有网关创建模型 HTTP 与在线审计投递资源，管理服务为策略预览保留内容检测 HTTP，审计 API 不创建这些 HTTP 池。</p>
+<h2 id="3-登录两步验证与刷新">3. 登录、两步验证与刷新</h2><figure class="diagram" id="figure-01-03"><div class="tools"><strong>图 01-03</strong><button data-zoom="out">− 缩小</button><button data-zoom="fit">适应宽度</button><button data-zoom="reset">100%</button><button data-zoom="in">＋ 放大</button><a href="svg/01-03.svg">打开 SVG ↗</a></div><div class="diagram-scroll"><img loading="lazy" src="svg/01-03.svg" alt="3. 登录、两步验证与刷新" data-width="789.5390625" style="width:789.5390625px"></div><details><summary>Mermaid 源图</summary><pre><code>flowchart TD
+  %% 本地登录与 SSO 最终都返回当前 JWT 会话，不是 Go Cookie 方案。
+  Login[&quot;用户名密码&quot;] --&gt; Guard{&quot;身份、锁定、企业及来源有效？&quot;}
+  Guard -- 否 --&gt; Deny[&quot;401 / 403 / 锁定等错误&quot;]
+  Guard -- 是 --&gt; MFA{&quot;要求两步验证？&quot;}
+  MFA -- 是 --&gt; Challenge[&quot;短期 challenge，验证 TOTP&quot;]
+  Challenge --&gt; Session
+  MFA -- 否 --&gt; Session[&quot;签发 token、refresh_token 与 user&quot;]
+  SSO[&quot;SSO providers / login start&quot;] --&gt; Callback[&quot;callback 校验一次性 state 与外部身份&quot;]
+  Callback --&gt; Ticket[&quot;303 登录页，短期一次性 ticket&quot;]
+  Ticket --&gt; Exchange[&quot;session ticket 兑换及两步验证门禁&quot;]
+  Exchange --&gt; Session
+  Session --&gt; Store[&quot;Pinia 与 localStorage&quot;]
+  Store --&gt; Refresh{&quot;普通请求 401 且允许刷新？&quot;}
+  Refresh -- 是 --&gt; Rotate[&quot;单飞 refresh，轮换并核对用户身份&quot;]
+  Rotate --&gt; Replay[&quot;重放原请求一次&quot;]
+  Refresh -- 否 --&gt; Exit[&quot;清会话并回登录&quot;]</code></pre></details></figure><p>源码：<a href="../../app/domains/platform/api/auth.py">auth.py</a>；<a href="../../app/domains/platform/services/auth_service.py">auth_service.py</a>；<a href="../../app/utils/jwt_utils.py">jwt_utils.py</a>；<a href="../../frontend/src/stores/auth.js">前端 auth store</a>；<a href="../../frontend/src/utils/request.js">request.js</a>。当前存储键是 token / refreshToken / user；企业停用不进入普通 refresh 重试。密码修改使旧认证版本失效，不能只更新页面状态。</p>
+<p>来源 IP 统一读取 ASGI 服务器验证代理信任后的 <code>request.client</code>，应用不重新信任请求中的 <code>X-Real-IP</code> / <code>X-Forwarded-For</code>。生产 Nginx 覆盖来源头，Uvicorn 仅信任指定代理；见 <a href="../../app/core/ip_utils.py">ip_utils.py</a> 与<a href="../operations/linux-deploy.md">部署指南</a>。</p>
+<p>当前支持自愿两步验证和登录保护：未绑定用户可继续登录并收到启用建议；已绑定用户仍须完成 challenge，SSO 还遵循 provider 策略。失败窗口按 IP、网段和账号等维度累计，触发递增冷却后返回 429 与一致的 <code>Retry-After</code> / <code>retry_after</code>；Redis 不可用时退回进程内保护，不等价于跨 worker 共享限制。源码：<a href="../../app/core/auth_throttle.py">auth_throttle.py</a>、<a href="../../app/domains/platform/api/two_factor.py">two_factor.py</a>。</p>
+<h2 id="4-授权与前端交互">4. 授权与前端交互</h2><figure class="diagram" id="figure-01-04"><div class="tools"><strong>图 01-04</strong><button data-zoom="out">− 缩小</button><button data-zoom="fit">适应宽度</button><button data-zoom="reset">100%</button><button data-zoom="in">＋ 放大</button><a href="svg/01-04.svg">打开 SVG ↗</a></div><div class="diagram-scroll"><img loading="lazy" src="svg/01-04.svg" alt="4. 授权与前端交互" data-width="893.0234375" style="width:893.0234375px"></div><details><summary>Mermaid 源图</summary><pre><code>flowchart TD
+  %% 菜单权限只控制体验，后端仍是授权边界。
+  Nav[&quot;20 个管理员主入口；保留 30 个页面路由&quot;] --&gt; Page[&quot;分组页签、旧深链、角色与自定义菜单权限&quot;]
+  Page --&gt; Visible{&quot;可访问页面？&quot;}
+  Visible -- 否 --&gt; Fallback[&quot;回退首个可访问页面&quot;]
+  Visible -- 是 --&gt; Request[&quot;管理 API 请求：Bearer、语言、操作说明&quot;]
+  Request --&gt; Identity{&quot;有效用户、企业、来源？&quot;}
+  Identity -- 否 --&gt; AuthError[&quot;认证或来源错误&quot;]
+  Identity -- 是 --&gt; Scope{&quot;功能权限、业务能力及资源范围通过？&quot;}
+  Scope -- 否 --&gt; Forbidden[&quot;拒绝越权&quot;]
+  Scope -- 是 --&gt; License{&quot;本次声明动作的签名授权通过？&quot;}
+  License -- 否 --&gt; LicenseError[&quot;拒绝受保护的新操作，保留安全与恢复入口&quot;]
+  License -- 是或不适用 --&gt; Command[&quot;校验业务状态、幂等与并发条件&quot;]
+  Command --&gt; Result[&quot;返回资源、分页、任务或文件&quot;]
+  Result --&gt; UI[&quot;刷新视图，显示稳定错误与冲突&quot;]</code></pre></details></figure><p>源码：<a href="../../frontend/src/router/navigation.js">导航定义</a>；<a href="../../frontend/src/router/index.js">路由守卫</a>；<a href="../../app/core/deps.py">依赖鉴权</a>；<a href="../../frontend/src/api/client.js">前端契约辅助</a>。现状不统一为单一响应种类：管理 envelope、原生模型协议、文件、202 任务分别处理。角色包括平台管理员、企业主、财务、运营、部门、项目经理和员工，前端隐藏不能替代后端租户/归属校验。</p>
+<p>账号增长在业务事务内锁定部署授权状态并复核人数；商业组件按声明动作检查，不是对所有管理请求施加同一门禁。<code>/licensing/components</code> 与 <code>/licensing/capabilities</code> 只要求已登录并保留企业/来源检查，不要求自定义角色功能权限；部署状态、预览和导入仅平台管理员可用。授权不替代业务角色，详见<a href="../operations/licensing-lifecycle.md">授权生命周期</a>。</p>
+<p>配置任务沿企业、供应商、账号、模型和档位传递上下文；Fast 常用模式提供四个明确保存的任务入口，高级配置继续保留。菜单分组不重命名旧路由或权限键；单菜单权限也能到达原页面。</p>
+<h2 id="核查重点">核查重点</h2><ul>
+<li>启动失败和停止时资源收尾；不以自动建表代替正式 SQL。</li>
+<li>用户/企业停用、密码修改、SSO ticket 重放、refresh 并发与用户不匹配。</li>
+<li>菜单可见但后端无权、跨企业 ID、部门/项目范围与管理员代管边界。</li>
+<li>页面能打开、源码有实现、业务回归通过与已部署四者分开。</li>
+</ul>
+<footer>后端 app 目录 Git 树 19d1cb6b12e53df9052c5a3c15bc0eaa39b70d1e。静态源码核对；业务与部署测试结果另行记录。<br><a href="01-系统全景与管理入口.md">本页 Markdown 源文档</a> · <a href="manifest.json">图形与文件校验清单</a></footer></main></div></body></html>

@@ -1,0 +1,8 @@
+{
+  "roles": ["admin", "enterprise_owner", "finance_admin", "operations_admin", "department_admin", "project_manager", "employee", "unknown"],
+  "creatable_roles": {
+    "admin": ["enterprise_owner"],
+    "enterprise_owner": ["finance_admin", "operations_admin", "department_admin", "project_manager", "employee"],
+    "department_admin": ["employee"]
+  }
+}

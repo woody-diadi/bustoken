@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security reporting
+    url: https://github.com/woody-diadi/bustoken/blob/main/SECURITY.md
+    about: Read the private vulnerability reporting process before sharing details.

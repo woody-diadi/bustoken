@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>02 网关排队、准入与 SSE · Bustoken</title><link rel="stylesheet" href="assets/atlas.css"><script src="assets/atlas.js" defer></script></head><body><header><a href="index.html"><strong>BUSTOKEN · 项目逻辑流程图册</strong></a><p>2026-12-22 · 后端 app 目录 Git 树 19d1cb6b12e5 · 20 幅矢量图 · 离线可读</p></header><div class="layout"><aside><nav><a href="index.html">图册总目录</a><a href="01.html">01-系统全景与管理入口</a><a class="active" href="02.html">02-网关请求与内容安全</a><a href="03.html">03-供给接入与调度</a><a href="04.html">04-额度计价与成本账本</a><a href="05.html">05-后台任务与运营闭环</a><a class="section" href="#1-有界输入队列与正文责任">1. 有界输入队列与正文责任</a><a class="section" href="#2-三协议准入与可派发门禁">2. 三协议准入与可派发门禁</a><a class="section" href="#3-内容安全与实际能力">3. 内容安全与实际能力</a><a class="section" href="#4-sse-所有权取消与经济终态">4. SSE 所有权、取消与经济终态</a><a class="section" href="#缓存观测与续接边界">缓存观测与续接边界</a><a class="section" href="#错误响应的敏感信息边界">错误响应的敏感信息边界</a></nav></aside><main><h1 id="02-网关排队准入与-sse">02 网关排队、准入与 SSE</h1><p><strong>简体中文</strong> | <a href="en/02-gateway-and-safety.md">English</a></p>
+<p>当前版本 1.12.10，2026-10-31 按本仓库源码核对；实现与验证范围见<a href="../../../SUPPORT.md">维护指南</a>。本页不证明目标环境部署，历史验收仅覆盖各自记录的提交。请求保留准入时冻结的计费快照，SSE 内容透传与协议用量计账继续生效；不执行专用响应头额度采集。</p>
+<h2 id="1-有界输入队列与正文责任">1. 有界输入队列与正文责任</h2><figure class="diagram" id="figure-02-01"><div class="tools"><strong>图 02-01</strong><button data-zoom="out">− 缩小</button><button data-zoom="fit">适应宽度</button><button data-zoom="reset">100%</button><button data-zoom="in">＋ 放大</button><a href="svg/02-01.svg">打开 SVG ↗</a></div><div class="diagram-scroll"><img loading="lazy" src="svg/02-01.svg" alt="1. 有界输入队列与正文责任" data-width="1732.8046875" style="width:1732.8046875px"></div><details><summary>Mermaid 源图</summary><pre><code>flowchart TD
+  %% 仅模型入口排队；等待阶段不读取或缓存正文。
+  In[&quot;HTTP 请求&quot;] --&gt; Model{&quot;模型入口且需读取正文？&quot;}
+  Model -- 是 --&gt; Slot{&quot;准备槽可用且无前序等待者？&quot;}
+  Slot -- 是 --&gt; Read[&quot;取得输入许可，读取正文&quot;]
+  Slot -- 否 --&gt; Queue{&quot;等待队列少于 32？&quot;}
+  Queue -- 否 --&gt; Full[&quot;429 REQUEST_INPUT_QUEUE_FULL&quot;]
+  Queue -- 是 --&gt; Wait[&quot;等待许可：最多 15 秒且不超过输入剩余期限&quot;]
+  Wait --&gt; Outcome{&quot;取得许可？&quot;}
+  Outcome -- 是 --&gt; Read
+  Outcome -- 超时 --&gt; Timeout[&quot;429 REQUEST_INPUT_QUEUE_TIMEOUT&quot;]
+  Outcome -- 取消 --&gt; Cancel[&quot;移除等待者，不转交失效许可&quot;]
+  Model -- 否 --&gt; Direct[&quot;非模型立即准入；无正文 GET 不占槽&quot;]
+  Direct --&gt; NeedBody{&quot;实际需要输入许可？&quot;}
+  NeedBody -- 是且立即取得 --&gt; Read
+  NeedBody -- 是但饱和 --&gt; Immediate[&quot;429 REQUEST_BODY_BUSY，不排队&quot;]
+  NeedBody -- 否 --&gt; ReadOnly[&quot;继续无正文读请求，不占准备槽&quot;]
+  Read --&gt; Bounds{&quot;大小、编码、长度、期限及总字节预算通过？&quot;}
+  Bounds -- 否 --&gt; Error[&quot;400 / 408 / 413 / 415 / 429，清理输入&quot;]
+  Bounds -- 是 --&gt; Prepare[&quot;重放到解析及准入；输入准备并发默认 8&quot;]
+  Prepare --&gt; Headers[&quot;响应头发出时释放准备槽&quot;]
+  Headers --&gt; End[&quot;实际持有正文结束后释放字节责任&quot;]</code></pre></details></figure><p>源码：<a href="../../app/core/request_body.py">request_body.py</a> 的 <code>_InputLease</code>、<code>acquire_or_wait</code>、<code>observed_send</code>；<a href="../../.env.example">公开参数</a>。头部已声明的非法编码、长度或超限在读取前拒绝；读入期间仍复核实际长度、超时和字节预算。非模型路径仍可能立即 429；无正文读请求不被上传/推理饱和误伤。大于 64 KiB 的输入 spool 到私有临时文件，但磁盘暂存不代表免除字节责任。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th align="right">当前默认</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>REQUEST_BODY_MAX_CONCURRENT</td>
+<td align="right">8</td>
+<td>每进程输入/开流前准备槽</td>
+</tr>
+<tr>
+<td>REQUEST_BODY_MAX_QUEUED</td>
+<td align="right">32</td>
+<td>每进程模型等待项</td>
+</tr>
+<tr>
+<td>REQUEST_BODY_QUEUE_TIMEOUT_SECONDS</td>
+<td align="right">15 s</td>
+<td>还受输入剩余期限限制</td>
+</tr>
+<tr>
+<td>REQUEST_BODY_TIMEOUT_SECONDS</td>
+<td align="right">30 s</td>
+<td>输入链共享期限，不是整条 SSE 寿命</td>
+</tr>
+<tr>
+<td>REQUEST_BODY_MAX_BUFFERED_BYTES</td>
+<td align="right">128 MiB</td>
+<td>每进程保留正文预算，不是 RSS 上限</td>
+</tr>
+<tr>
+<td>模型 / 普通 / 品牌 / 预检正文</td>
+<td align="right">16 / 4 / 6 / 5 MiB</td>
+<td>按路径选择限额</td>
+</tr>
+<tr>
+<td>REQUEST_MAX_CONCURRENT</td>
+<td align="right">32</td>
+<td>另一个请求保护参数，不得与输入槽混称</td>
+</tr>
+</tbody></table></div>
+<p>实际排队由响应头 <code>X-Bustoken-Input-Queued</code>、<code>X-Bustoken-Queue-Wait-Seconds</code> 标记，不能信任客户端自行声称排过队。20 秒排队整体首字是验收目标，不是源码额外硬编码 deadline。</p>
+<h2 id="2-三协议准入与可派发门禁">2. 三协议准入与可派发门禁</h2><figure class="diagram" id="figure-02-02"><div class="tools"><strong>图 02-02</strong><button data-zoom="out">− 缩小</button><button data-zoom="fit">适应宽度</button><button data-zoom="reset">100%</button><button data-zoom="in">＋ 放大</button><a href="svg/02-02.svg">打开 SVG ↗</a></div><div class="diagram-scroll"><img loading="lazy" src="svg/02-02.svg" alt="2. 三协议准入与可派发门禁" data-width="1452.02734375" style="width:1452.02734375px"></div><details><summary>Mermaid 源图</summary><pre><code>flowchart TD
+  %% 协议结构在上游和额度副作用之前验证。
+  Route[&quot;POST Chat / Responses / Messages&quot;] --&gt; Payload{&quot;JSON 对象、model、stream 及协议参数有效？&quot;}
+  Payload -- 否 --&gt; Invalid[&quot;协议错误，不派发&quot;]
+  Payload -- 是 --&gt; Key{&quot;API Key、企业、来源与授权有效？&quot;}
+  Key -- 否 --&gt; Deny[&quot;拒绝并记录可用审计&quot;]
+  Key -- 是 --&gt; Safety[&quot;执行输入策略决策；有界持久审计交接&quot;]
+  Safety --&gt; Limit{&quot;用户限流与并发许可可得？&quot;}
+  Limit -- 否 --&gt; Busy[&quot;RPM 429；并发耗尽或共享依赖失败 503&quot;]
+  Limit -- 是 --&gt; Existing{&quot;按幂等键找到既有请求？&quot;}
+  Existing -- 是 --&gt; Replay[&quot;校验载荷后按原状态重放或报冲突，不重复预留&quot;]
+  Existing -- 否 --&gt; License{&quot;独立新读事务：签名、有效期与当前人数通过？&quot;}
+  License -- 否 --&gt; LicenseError[&quot;403 授权拒绝或 503 检查不可用，释放许可&quot;]
+  License -- 是 --&gt; Resolve[&quot;解析模型、治理来源与冻结候选&quot;]
+  Resolve --&gt; Continue{&quot;Responses 带 previous_response_id？&quot;}
+  Continue -- 是 --&gt; Bound[&quot;核对同企业、同 Key 的完整原响应；锁定原账号和路由身份&quot;]
+  Bound --&gt; Admit{&quot;幂等身份与准入事务成功？&quot;}
+  Continue -- 否 --&gt; Admit
+  Admit -- 冲突或失败 --&gt; Refuse[&quot;返回冲突或准入错误，释放用户许可&quot;]
+  Admit -- 已有结果 --&gt; Replay
+  Admit -- 新请求 --&gt; Frozen[&quot;冻结候选计费快照、企业透支策略及当前周期基数&quot;]
+  Frozen --&gt; Dispatch[&quot;选实际账号并读取准入快照预留；再上游派发&quot;]</code></pre></details></figure><p>源码：<a href="../../app/domains/accounting/proxy_api.py">proxy_api.py</a>；<a href="../../app/domains/accounting/gateway_admission.py">gateway_admission.py</a>；<a href="../../app/domains/accounting/gateway.py">gateway.py</a>；<a href="../../app/domains/platform/services/user_request_limiter.py">用户限流器</a>。路径为 <code>/v1/chat/completions</code>、<code>/v1/responses</code>、<code>/v1/messages</code>；前两者 Bearer，Messages 使用 x-api-key。授权读取来自独立池的新事务，不提交调用方业务事务；已接受的幂等结果不会重新作为新请求检查授权。实现见 <a href="../../app/domains/platform/services/licensing_enforcement.py">licensing_enforcement.py</a>。图为门禁集合，不把各分支合并成同一种错误 envelope。</p>
+<p>透支默认关闭；启用后按请求冻结的策略版本、有效当前周期基数和账户锁内余额判断准入，不生成虚拟贷记。已发生的额外用量在交接事务中增加待结算占用，后续准入不得再次花用；策略修改不重写已准入请求。源码：<a href="../../app/domains/governance/overdraft.py">overdraft.py</a>、<a href="../../app/domains/governance/ledger.py">ledger.py</a>。</p>
+<h2 id="3-内容安全与实际能力">3. 内容安全与实际能力</h2><figure class="diagram" id="figure-02-03"><div class="tools"><strong>图 02-03</strong><button data-zoom="out">− 缩小</button><button data-zoom="fit">适应宽度</button><button data-zoom="reset">100%</button><button data-zoom="in">＋ 放大</button><a href="svg/02-03.svg">打开 SVG ↗</a></div><div class="diagram-scroll"><img loading="lazy" src="svg/02-03.svg" alt="3. 内容安全与实际能力" data-width="934.0390625" style="width:934.0390625px"></div><details><summary>Mermaid 源图</summary><pre><code>flowchart TD
+  %% 安全决策由当前策略与覆盖能力决定，不能将异常标为通过。
+  Input[&quot;模型输入与策略版本&quot;] --&gt; Fast{&quot;跳过检测且无有效脱敏规则？&quot;}
+  Fast -- 是 --&gt; Decision[&quot;按策略形成明确决策及覆盖状态&quot;]
+  Fast -- 否 --&gt; Coverage{&quot;场景有实际检测覆盖？&quot;}
+  Coverage -- 否 --&gt; Unsupported[&quot;拒绝不支持配置或记录未覆盖&quot;]
+  Unsupported --&gt; Decision
+  Coverage -- 是 --&gt; Stages[&quot;启用的脱敏、规则与外部审核阶段&quot;]
+  Stages --&gt; Result{&quot;检测结果&quot;}
+  Result -- 通过 --&gt; Decision
+  Result -- 命中 --&gt; Action[&quot;按动作阻断或使用脱敏结果&quot;]
+  Result -- 失败或超时 --&gt; Failure[&quot;按配置失败策略处理并记录证据&quot;]
+  Action --&gt; Decision
+  Failure --&gt; Decision
+  Decision --&gt; Durable[&quot;审计事件交接：数据库或持久 spool&quot;]
+  Durable --&gt; Forward[&quot;执行决策：继续、脱敏或阻断&quot;]
+  Durable --&gt; Consumer[&quot;审计消费者幂等投影并构建内容链&quot;]
+  Output[&quot;模型输出&quot;] --&gt; Disabled[&quot;OUTPUT_VALIDATION_AVAILABLE 为 false&quot;]
+  Disabled --&gt; NoClaim[&quot;不得声称已执行输出审核&quot;]</code></pre></details></figure><p>源码：<a href="../../app/domains/integrations/content_safety.py">content_safety.py</a>；<a href="../../app/domains/integrations/content_safety_coverage.py">content_safety_coverage.py</a>；<a href="../../app/domains/integrations/content_integrity.py">content_integrity.py</a>；<a href="../../app/utils/content_safety_client.py">content_safety_client.py</a>。无检测路径不执行规则扫描或外审调用；规则/外审决策仍在派发前完成。审计投影与内容链由消费者处理，不在模型请求中等待；数据库和 spool 均失败时标记记录缺口并告警，不改变已形成的策略决策。外审 HTTP 池与模型长流池分开，输出审核仍不可用。</p>
+<h2 id="4-sse-所有权取消与经济终态">4. SSE 所有权、取消与经济终态</h2><figure class="diagram" id="figure-02-04"><div class="tools"><strong>图 02-04</strong><button data-zoom="out">− 缩小</button><button data-zoom="fit">适应宽度</button><button data-zoom="reset">100%</button><button data-zoom="in">＋ 放大</button><a href="svg/02-04.svg">打开 SVG ↗</a></div><div class="diagram-scroll"><img loading="lazy" src="svg/02-04.svg" alt="4. SSE 所有权、取消与经济终态" data-width="780.015625" style="width:780.015625px"></div><details><summary>Mermaid 源图</summary><pre><code>flowchart TD
+  %% 响应对象拥有流，尚未迭代也必须能关闭已经打开的上游。
+  Open[&quot;打开 LiveGatewayStream&quot;] --&gt; Owner[&quot;GatewayStreamingResponse 持有流与迭代器&quot;]
+  Owner --&gt; Send[&quot;逐事件处理并发送；无无限预读&quot;]
+  Send --&gt; State{&quot;当前事件或连接状态&quot;}
+  State -- 正常数据 --&gt; Send
+  State -- 完整结束 --&gt; Settle[&quot;提取用量与终态证据&quot;]
+  State -- 流中异常 --&gt; Frame[&quot;按三协议发安全错误事件；HTTP 状态已不可修改&quot;]
+  State -- 断开或慢写超时 --&gt; Stop[&quot;取消读取与发送&quot;]
+  Frame --&gt; Close
+  Stop --&gt; Close[&quot;等待嵌套流关闭；金融责任依证据保留&quot;]
+  Settle --&gt; Close
+  Close --&gt; Evidence{&quot;消费证据可确定？&quot;}
+  Evidence -- 有用量 --&gt; Handoff[&quot;同事务持久证据、待办与治理/供应责任&quot;]
+  Handoff --&gt; Execution[&quot;提交后释放执行资源&quot;]
+  Execution --&gt; Mode{&quot;启用异步正常结算？&quot;}
+  Mode -- 否：默认 --&gt; Account[&quot;在线幂等入账并结算供应责任&quot;]
+  Mode -- 是 --&gt; Deferred[&quot;完成响应；财务仍 accounting_pending&quot;]
+  Deferred --&gt; Worker[&quot;Poller gateway-settlement 独立消费&quot;]
+  Worker --&gt; Account
+  Account --&gt; Completed[&quot;供应结算完成后标记 accounted&quot;]
+  Evidence -- 明确无消费 --&gt; Release[&quot;按状态机释放责任&quot;]
+  Evidence -- 不确定 --&gt; Unknown[&quot;unknown 保留责任，后台恢复或到期处理&quot;]</code></pre></details></figure><p>源码：<a href="../../app/domains/accounting/proxy_api.py">proxy_api.py</a> 的 <code>GatewayStreamingResponse</code>；<a href="../../app/domains/accounting/gateway_streaming.py">gateway_streaming.py</a>；<a href="../../app/domains/accounting/gateway.py">gateway.py</a> 的终态方法；<a href="../../app/domains/accounting/gateway_runtime.py">gateway_runtime.py</a>；<a href="../../app/utils/task_cleanup.py">task_cleanup.py</a>。</p>
+<p><code>GATEWAY_ASYNC_SETTLEMENT_ENABLED=false</code> 是默认同步结算路径；开启后仅改变正常结算的生产端交接，消费者始终继续处理已有待办。<code>gateway-settlement</code> 默认每秒执行有界 pass，失败重试或永久失败均保留责任，不转交 unknown 期限处理。响应成功交付且证据已提交时，审计可标记响应 <code>completed</code>，财务字段仍为 <code>accounting_pending</code>；错误帧、取消、断连和 unknown 仍分别分类。末帧失败不重复记账。源码：<a href="../../app/domains/accounting/gateway_settlement.py">gateway_settlement.py</a>、<a href="../../app/domains/integrations/request_audit_middleware.py">request_audit_middleware.py</a>。</p>
+<p>默认每次 ASGI send 上限 30 秒，覆盖响应头/块/末帧，不是整条流总时长。attempt deadline 300 秒、heartbeat 15 秒、资源 lease 120 秒、quota reservation 600 秒、unknown 期限 86400 秒各管不同责任。SSE 必须处理跨块、CRLF/LF、事件边界与错误帧，流开始后不能自动更换账号重放完整请求。</p>
+<h2 id="缓存观测与续接边界">缓存观测与续接边界</h2><p>Responses 关联仅来自本系统可确认完成且允许存储的响应；旧响应不回填。续接仍重验原账号、端点、模型和凭据版本，失效即明确失败，不切换账号续接。供应商协议头白名单默认关闭，session/conversation 只发送企业/Key 隔离 HMAC。</p>
+<p>缓存读写字段、选号原因和流式 TTFT 是诊断证据，不影响冻结价格或账务幂等。字段缺失保留 unknown，完整响应中显式零值才是已知零。窗口聚合按 attempt 统计 Token 比例，并单列最终 attempt 的逻辑请求命中率；静态前缀 HMAC 不等于供应商缓存键。源码：<a href="../../app/domains/accounting/response_affinity.py">response_affinity.py</a>、<a href="../../app/domains/accounting/protocol_headers.py">协议头</a>、<a href="../../app/domains/analytics/cache_api.py">缓存聚合</a>。</p>
+<h2 id="错误响应的敏感信息边界">错误响应的敏感信息边界</h2><p>网关 JSON/SSE 错误消息统一脱敏凭据，保留错误状态、协议语义与重试信息；正常模型正文继续透传。管理请求校验错误不返回原始 rejected input 或 context。该边界是错误输出保护，不能理解为正常模型内容安全审核已开启。源码：<a href="../../app/domains/accounting/proxy_api.py">proxy_api.py</a>、<a href="../../app/core/exceptions.py">exceptions.py</a>。</p>
+<footer>后端 app 目录 Git 树 19d1cb6b12e53df9052c5a3c15bc0eaa39b70d1e。静态源码核对；业务与部署测试结果另行记录。<br><a href="02-网关请求与内容安全.md">本页 Markdown 源文档</a> · <a href="manifest.json">图形与文件校验清单</a></footer></main></div></body></html>

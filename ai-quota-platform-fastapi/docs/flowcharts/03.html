@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>03 供给接入与生产调度 · Bustoken</title><link rel="stylesheet" href="assets/atlas.css"><script src="assets/atlas.js" defer></script></head><body><header><a href="index.html"><strong>BUSTOKEN · 项目逻辑流程图册</strong></a><p>2026-12-22 · 后端 app 目录 Git 树 19d1cb6b12e5 · 20 幅矢量图 · 离线可读</p></header><div class="layout"><aside><nav><a href="index.html">图册总目录</a><a href="01.html">01-系统全景与管理入口</a><a href="02.html">02-网关请求与内容安全</a><a class="active" href="03.html">03-供给接入与调度</a><a href="04.html">04-额度计价与成本账本</a><a href="05.html">05-后台任务与运营闭环</a><a class="section" href="#1-企业工作区到可用供给">1. 企业工作区到可用供给</a><a class="section" href="#2-生产路由冻结候选再重验">2. 生产路由：冻结候选，再重验</a><a class="section" href="#3-原生额度观测与新鲜度">3. 原生额度观测与新鲜度</a><a class="section" href="#4-订阅与本地推理供给">4. 订阅与本地推理供给</a><a class="section" href="#核查重点">核查重点</a></nav></aside><main><h1 id="03-供给接入与生产调度">03 供给接入与生产调度</h1><p><strong>简体中文</strong> | <a href="en/03-supply-and-routing.md">English</a></p>
+<p>当前版本 1.12.10，2026-10-31 按本仓库源码核对；实现与验证范围见<a href="../../../SUPPORT.md">维护指南</a>。本页不证明目标环境部署，历史验收仅覆盖各自记录的提交。额度查询只使用公共 HTTP 组件，路由使用集合明确保存启用的企业目标；云端回归通过不代表目标部署。供应商模板、账号实际状态与冻结候选是不同层次。</p>
+<h2 id="1-企业工作区到可用供给">1. 企业工作区到可用供给</h2><figure class="diagram" id="figure-03-01"><div class="tools"><strong>图 03-01</strong><button data-zoom="out">− 缩小</button><button data-zoom="fit">适应宽度</button><button data-zoom="reset">100%</button><button data-zoom="in">＋ 放大</button><a href="svg/03-01.svg">打开 SVG ↗</a></div><div class="diagram-scroll"><img loading="lazy" src="svg/03-01.svg" alt="1. 企业工作区到可用供给" data-width="640.0390625" style="width:640.0390625px"></div><details><summary>Mermaid 源图</summary><pre><code>flowchart TD
+  %% 企业范围、凭证与发布版本先于可调度能力。
+  User[&quot;有权限的企业操作员&quot;] --&gt; Draft[&quot;供应商工作区草稿&quot;]
+  Draft --&gt; Config[&quot;企业连接与凭证、账号发现确认、集合归组、直接价格&quot;]
+  Config --&gt; Price[&quot;集合直接基础价格；空维度为0，未配置方案阻断&quot;]
+  Price --&gt; PublishedPrice[&quot;查看来源、别名、价格与路由变更后原子启用&quot;]
+  PublishedPrice --&gt; Preview
+  Config --&gt; Preview{&quot;预演及 readiness 检查通过？&quot;}
+  Preview -- 否 --&gt; Fix[&quot;报告缺项或冲突，保留草稿&quot;]
+  Fix --&gt; Draft
+  Preview -- 是 --&gt; Apply[&quot;版本及幂等校验后执行配置&quot;]
+  Apply --&gt; Published[&quot;账号、模型、价格与供给关系可被查询&quot;]
+  Published --&gt; Gate{&quot;当前账号与路由满足准入？&quot;}
+  Gate -- 是 --&gt; Candidate[&quot;进入候选集合&quot;]
+  Gate -- 否 --&gt; Unavailable[&quot;存在配置不代表可调用&quot;]</code></pre></details></figure><p>源码：<a href="../../app/domains/supply/workspace_service.py">workspace_service.py</a>、<a href="../../app/domains/supply/workspace_readiness.py">workspace_readiness.py</a>、<a href="../../app/domains/supply/workspace_execution.py">workspace_execution.py</a>、<a href="../../app/domains/supply/workspace_api.py">workspace_api.py</a>。凭证与版本在企业范围内使用；不能把平台模板当成共享实际账号。</p>
+<h2 id="2-生产路由冻结候选再重验">2. 生产路由：冻结候选，再重验</h2><figure class="diagram" id="figure-03-02"><div class="tools"><strong>图 03-02</strong><button data-zoom="out">− 缩小</button><button data-zoom="fit">适应宽度</button><button data-zoom="reset">100%</button><button data-zoom="in">＋ 放大</button><a href="svg/03-02.svg">打开 SVG ↗</a></div><div class="diagram-scroll"><img loading="lazy" src="svg/03-02.svg" alt="2. 生产路由：冻结候选，再重验" data-width="852" style="width:852px"></div><details><summary>Mermaid 源图</summary><pre><code>flowchart TD
+  %% 当前网关不等同独立 SupplyScheduler 组件的全部功能。
+  Admission[&quot;鉴权后的协议、模型与消费范围&quot;] --&gt; Publication{&quot;企业集合有启用的显式路由？&quot;}
+  Publication -- 否 --&gt; NoRoute[&quot;无显式企业路由；不回退到系统或默认池&quot;]
+  Publication -- 是 --&gt; Resolve[&quot;企业别名解析稳定集合，显式来源与多目标池相交&quot;]
+  Resolve --&gt; Materials[&quot;同一准入请求批量读取候选计价材料&quot;]
+  Materials --&gt; Freeze[&quot;逐候选保留完整原价、档位、日历、换算与校验和&quot;]
+  Freeze --&gt; Attempt[&quot;prepare_attempt 事务&quot;]
+  Attempt --&gt; Check{&quot;请求可派发且 attempt 序号连续？&quot;}
+  Check -- 否 --&gt; Conflict[&quot;拒绝冲突或恢复既有 attempt&quot;]
+  Check -- 是 --&gt; Candidate[&quot;验证候选校验和并选择当前可用账号&quot;]
+  Candidate --&gt; Recheck{&quot;企业、来源撤销、账号绑定/端点及实时门禁仍满足？&quot;}
+  Recheck -- 否 --&gt; Next[&quot;普通请求按冻结候选回退；Responses 续接拒绝换号&quot;]
+  Recheck -- 是 --&gt; Reserve[&quot;沿用准入价格快照，绑定模型、成本并预留&quot;]
+  Reserve --&gt; Commit[&quot;提交准备状态后派发上游&quot;]</code></pre></details></figure><p>源码：<a href="../../app/domains/accounting/gateway_admission.py">gateway_admission.py</a>、<a href="../../app/domains/supply/collection_candidates.py">collection_candidates.py</a>、<a href="../../app/domains/accounting/gateway_production.py">gateway_production.py</a> 的 <code>prepare_attempt</code> 与 <code>_select_candidate</code>。独立 <a href="../../app/domains/supply/scheduler_runtime/scheduler.py">scheduler_runtime/scheduler.py</a> 存在评分/回退/等待实现，但不能因此宣称其全部接入当前生产路径。故障可重试不等于可重发已发生未知消费的请求。</p>
+<h2 id="3-原生额度观测与新鲜度">3. 原生额度观测与新鲜度</h2><figure class="diagram" id="figure-03-03"><div class="tools"><strong>图 03-03</strong><button data-zoom="out">− 缩小</button><button data-zoom="fit">适应宽度</button><button data-zoom="reset">100%</button><button data-zoom="in">＋ 放大</button><a href="svg/03-03.svg">打开 SVG ↗</a></div><div class="diagram-scroll"><img loading="lazy" src="svg/03-03.svg" alt="3. 原生额度观测与新鲜度" data-width="953.58203125" style="width:953.58203125px"></div><details><summary>Mermaid 源图</summary><pre><code>flowchart TD
+  %% 领取、外部读取、写入各有所有权边界，不能持久占锁等待网络。
+  Scan[&quot;account-quota-poll 扫描到期账号&quot;] --&gt; Claim{&quot;可取得轮询 claim？&quot;}
+  Claim -- 否 --&gt; Skip[&quot;跳过本轮&quot;]
+  Claim -- 是 --&gt; Load[&quot;读取当前来源、凭证、映射与上次观测&quot;]
+  Load --&gt; Fetch[&quot;有界外部查询并续租&quot;]
+  Fetch --&gt; Result{&quot;查询及映射有效？&quot;}
+  Result -- 否 --&gt; Failure[&quot;记录错误与退避；未知不能写成零&quot;]
+  Result -- 是 --&gt; Owned{&quot;仍持有当前 claim？&quot;}
+  Owned -- 否 --&gt; Stale[&quot;拒绝旧 owner 迟到写入&quot;]
+  Owned -- 是 --&gt; Observe[&quot;更新原始窗口、余额、观察时间及状态&quot;]
+  Observe --&gt; Scheduling[&quot;调度依据新鲜度和预留复核&quot;]
+  Observe --&gt; Sample{&quot;已启用容量估算且套餐总量和余量完整？&quot;}
+  Sample -- 是 --&gt; Baseline[&quot;首次建立基线；后续按实际消耗跨档&quot;]
+  Baseline --&gt; Band[&quot;25% / 50% / 75% / 100% 每档一次&quot;]
+  Band --&gt; Settled{&quot;同区间用量均已完整结算？&quot;}
+  Settled -- 否 --&gt; Pending[&quot;保留档位，后续 Poller 继续收尾&quot;]
+  Pending --&gt; Settled
+  Settled -- 是 --&gt; Estimate[&quot;已结算 QUOTA-EQ × 总量 / 区间原生消耗&quot;]
+  Estimate --&gt; Display[&quot;原账号额度抽屉展示，不修改扣费或余额&quot;]</code></pre></details></figure><p>源码：<a href="../../app/domains/supply/quota_runtime/worker.py">quota_runtime/worker.py</a> 的公共 HTTP 查询、领取、续租与写入；<a href="../../app/domains/supply/quota_runtime/">quota_runtime</a>。上游 reset_at 是原生信息，不能据此凭空将内部治理余额重置；“可能重置次数”不等同供应商承诺次数。专用响应头采集已删除，新增来源统一扩展公共组件；协议 SSE 透传及请求用量计账继续保留。</p>
+<h2 id="4-订阅与本地推理供给">4. 订阅与本地推理供给</h2><figure class="diagram" id="figure-03-04"><div class="tools"><strong>图 03-04</strong><button data-zoom="out">− 缩小</button><button data-zoom="fit">适应宽度</button><button data-zoom="reset">100%</button><button data-zoom="in">＋ 放大</button><a href="svg/03-04.svg">打开 SVG ↗</a></div><div class="diagram-scroll"><img loading="lazy" src="svg/03-04.svg" alt="4. 订阅与本地推理供给" data-width="745.015625" style="width:745.015625px"></div><details><summary>Mermaid 源图</summary><pre><code>flowchart TD
+  %% 供给合同与治理付费方式分离；没有货币成本也不自动获得无限额度。
+  Product[&quot;订阅产品及已发布版本&quot;] --&gt; Binding[&quot;账号绑定成本版本与周期&quot;]
+  Binding --&gt; Request[&quot;普通模型请求沿用准入时的计费快照&quot;]
+  Request --&gt; Usage[&quot;按证据记录使用事实&quot;]
+  Usage --&gt; Close[&quot;周期关账与实际成本分摊&quot;]
+  Local[&quot;本地推理端点、模型与凭据&quot;] --&gt; Health[&quot;独立健康检查及模型同步&quot;]
+  Health --&gt; Route[&quot;有效供给进入路由候选&quot;]
+  Route --&gt; Usage
+  Close --&gt; Separate[&quot;成本事实不反向改写治理用量&quot;]
+  Local --&gt; Expense[&quot;GPU、服务器等成本由成本模块处理&quot;]
+  Expense --&gt; Close</code></pre></details></figure><p>源码：<a href="../../app/domains/supply/subscription_api.py">subscription_api.py</a>、<a href="../../app/domains/supply/subscription_service.py">subscription_service.py</a>、<a href="../../app/domains/supply/capacity_estimation.py">capacity_estimation.py</a>、<a href="../../app/domains/supply/local_inference_worker.py">local_inference_worker.py</a>、<a href="../../app/domains/costing/lifecycle.py">costing/lifecycle.py</a>。供应商积分与次数仅为额度观测单位；独立计费路径已删除。订阅产品是上游供给成本功能，与已实现的 Community/Commercial 软件签名授权独立，购买供给订阅不授予商业组件权限。</p>
+<h2 id="核查重点">核查重点</h2><ul>
+<li>草稿保存不等于发布；发布成功不等于外部供应商可达。</li>
+<li>准入冻结与派发重验兼有，旧候选/旧轮询 owner 不得覆盖当前状态。</li>
+<li>未知、过期观测、零余额和无限制必须分别表达。</li>
+<li>本地推理连接、DNS/TLS 与健康状态仍受安全策略，不能默认放开所有内网地址。</li>
+</ul>
+<footer>后端 app 目录 Git 树 19d1cb6b12e53df9052c5a3c15bc0eaa39b70d1e。静态源码核对；业务与部署测试结果另行记录。<br><a href="03-供给接入与调度.md">本页 Markdown 源文档</a> · <a href="manifest.json">图形与文件校验清单</a></footer></main></div></body></html>

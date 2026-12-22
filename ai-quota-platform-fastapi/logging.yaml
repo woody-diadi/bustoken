@@ -1,0 +1,100 @@
+# 声明配置格式版本，供日志系统按对应契约解释字段
+version: 1
+# 明确既有日志器是否继续工作，避免初始化时隐式改变其他模块输出
+disable_existing_loggers: false
+
+# 格式、时区、毫秒精度与 trace ID 均由公共格式器定义。
+formatters:
+# 说明当前配置段的职责及其对运行时行为的影响。
+  default:
+    # 在 logging.yaml 中固定 () 的配置边界，使消费方使用同一声明
+    (): app.core.logging_config.LogFormatter
+
+# 说明当前配置段的职责及其对运行时行为的影响。
+handlers:
+# API 运行日志与部署指南共用目录，由外部 logrotate 统一归档。
+  default:
+    # 为此通道选择处理器类型，明确输出发生在文件还是流边界
+    class: logging.FileHandler
+    # 复用声明的日志格式，使不同输出通道保持可关联的时间与上下文
+    formatter: default
+    # 限定此日志通道的落盘路径，供既有轮转规则持续管理
+    filename: /var/log/bustoken/api/app.log
+    # 固定日志文件编码，保证中文与跨平台读取行为一致
+    encoding: utf-8
+# HTTP 访问记录单独落盘，便于与 Nginx 代理访问记录分别排查。
+  access:
+    # 为此通道选择处理器类型，明确输出发生在文件还是流边界
+    class: logging.FileHandler
+    # 复用声明的日志格式，使不同输出通道保持可关联的时间与上下文
+    formatter: default
+    # 限定此日志通道的落盘路径，供既有轮转规则持续管理
+    filename: /var/log/bustoken/api/access.log
+    # 固定日志文件编码，保证中文与跨平台读取行为一致
+    encoding: utf-8
+# 说明当前配置段的职责及其对运行时行为的影响。
+  scheduled:
+    # 为此通道选择处理器类型，明确输出发生在文件还是流边界
+    class: logging.StreamHandler
+    # 复用声明的日志格式，使不同输出通道保持可关联的时间与上下文
+    formatter: default
+    # 限定流式日志的输出目标，交由进程运行环境收集
+    stream: ext://sys.stdout
+# 错误单独汇总，并继续保留在运行日志中以提供上下文。
+  error:
+    # 为此通道选择处理器类型，明确输出发生在文件还是流边界
+    class: logging.FileHandler
+    # 复用声明的日志格式，使不同输出通道保持可关联的时间与上下文
+    formatter: default
+    # 限定此日志通道的落盘路径，供既有轮转规则持续管理
+    filename: /var/log/bustoken/api/error.log
+    # 固定日志文件编码，保证中文与跨平台读取行为一致
+    encoding: utf-8
+    # 限定此日志范围接收或输出的最低级别，控制诊断量与可见性
+    level: ERROR
+
+# 说明当前配置段的职责及其对运行时行为的影响。
+loggers:
+# 说明当前配置段的职责及其对运行时行为的影响。
+  app:
+    # 为此日志范围绑定明确的输出通道，避免隐式落入其他目标
+    handlers: [default, error]
+    # 限定此日志范围接收或输出的最低级别，控制诊断量与可见性
+    level: INFO
+    # 控制日志是否交给父级，避免同一事件被意外重复记录
+    propagate: false
+# 说明当前配置段的职责及其对运行时行为的影响。
+  app.scheduled_tasks:
+    # 为此日志范围绑定明确的输出通道，避免隐式落入其他目标
+    handlers: [scheduled]
+    # 限定此日志范围接收或输出的最低级别，控制诊断量与可见性
+    level: INFO
+    # 控制日志是否交给父级，避免同一事件被意外重复记录
+    propagate: false
+# 说明当前配置段的职责及其对运行时行为的影响。
+  uvicorn:
+    # 为此日志范围绑定明确的输出通道，避免隐式落入其他目标
+    handlers: [default, error]
+    # 限定此日志范围接收或输出的最低级别，控制诊断量与可见性
+    level: INFO
+    # 控制日志是否交给父级，避免同一事件被意外重复记录
+    propagate: false
+# 说明当前配置段的职责及其对运行时行为的影响。
+  uvicorn.error:
+    # 限定此日志范围接收或输出的最低级别，控制诊断量与可见性
+    level: INFO
+# 说明当前配置段的职责及其对运行时行为的影响。
+  uvicorn.access:
+    # 为此日志范围绑定明确的输出通道，避免隐式落入其他目标
+    handlers: [access, error]
+    # 限定此日志范围接收或输出的最低级别，控制诊断量与可见性
+    level: INFO
+    # 控制日志是否交给父级，避免同一事件被意外重复记录
+    propagate: false
+
+# 说明当前配置段的职责及其对运行时行为的影响。
+root:
+  # 限定此日志范围接收或输出的最低级别，控制诊断量与可见性
+  level: INFO
+  # 为此日志范围绑定明确的输出通道，避免隐式落入其他目标
+  handlers: [default, error]

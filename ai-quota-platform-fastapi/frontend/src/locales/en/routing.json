@@ -1,0 +1,105 @@
+{
+  "routing": {
+    "title": "Smart Routing",
+    "description": "Manage typed routing rules and publish immutable versions safely. Priority controls evaluation order only; it never changes quota, billing, or role privileges.",
+    "empty": "No routing policies",
+    "tabs": {
+      "policies": "Policies",
+      "publications": "Publication history",
+      "analytics": "Analytics"
+    },
+    "scope": {
+      "system": "System",
+      "enterprise": "Enterprise"
+    },
+    "actions": {
+      "create": "New policy",
+      "edit": "Edit policy",
+      "validate": "Detect conflicts",
+      "simulate": "Simulate",
+      "run": "Run simulation",
+      "publish": "Atomic publish",
+      "rollback": "Rollback"
+    },
+    "filters": {
+      "enterprise": "Select enterprise",
+      "keyword": "Search name or code",
+      "status": "Status",
+      "matchType": "Match type",
+      "model": "Model",
+      "priority": "Evaluation priority"
+    },
+    "columns": {
+      "name": "Name",
+      "code": "Code",
+      "condition": "Condition",
+      "target": "Target",
+      "priority": "Policy priority (higher first)",
+      "traffic": "Traffic",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "condition": {
+      "default": "Default",
+      "model": "Model",
+      "access_key": "Access key"
+    },
+    "status": {
+      "draft": "Draft",
+      "active": "Published",
+      "disabled": "Disabled",
+      "retired": "Historical"
+    },
+    "fields": {
+      "enabled": "Enabled",
+      "accessKeyIds": "Access keys",
+      "provider": "Provider",
+      "pool": "Account pool"
+    },
+    "summary": {
+      "currentVersion": "Current version",
+      "policyHits": "Policy hits",
+      "failures": "Routing failures",
+      "noAccount": "No available account"
+    },
+    "validation": {
+      "valid": "Validation passed; ready to publish",
+      "invalid": "Found {count} blocking issues",
+      "codes": {
+        "duplicate_policy_code": "Duplicate policy code",
+        "traffic_percent_exceeds_100": "Traffic exceeds 100% for an overlapping condition",
+        "overlapping_same_priority": "Same-priority policies overlap; code, revision and ID provide a stable tie-breaker",
+        "rules_unreachable_after_default": "Policies after the default rule are unreachable",
+        "cross_scope_target": "Target crosses tenant scope",
+        "target_disabled": "Target provider or pool is disabled",
+        "target_not_found": "Target was not found",
+        "requested_model_not_supported": "Target pool does not support the requested model",
+        "cross_tenant_access_key_condition": "The access-key condition includes a key from another tenant"
+      }
+    },
+    "publication": {
+      "version": "Version",
+      "policyCount": "Policies",
+      "summary": "Change summary",
+      "time": "Published at",
+      "summaryPrompt": "Describe this publication",
+      "rollbackConfirm": "Copy version {version} into a new current version?"
+    },
+    "simulation": {
+      "title": "Side-effect-free simulation",
+      "source": "Policy source",
+      "published": "Current publication",
+      "draft": "Pending drafts",
+      "matched": "A routing target matched",
+      "unmatched": "No usable routing target"
+    },
+    "analytics": {
+      "fallback": "Fallback count"
+    },
+    "messages": {
+      "saved": "Routing policy saved as draft",
+      "published": "Routing version published",
+      "rolledBack": "A new rollback version was created"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"systemConfig":{"title":"系统配置","smtpTab":"邮件配置","smtpTitle":"SMTP 发件邮箱配置","smtpHost":"SMTP 服务器","port":"端口","username":"用户名","password":"密码","passwordPlaceholder":"邮箱授权码","useSsl":"使用 SSL","fromAddress":"发件人地址","fromPlaceholder":"默认为用户名","saveSuccess":"SMTP 配置保存成功","testConnection":"测试连接","testSuccess":"测试邮件发送成功，请检查邮箱。","testFailed":"SMTP 测试失败"}}

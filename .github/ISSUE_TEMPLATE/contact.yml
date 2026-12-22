@@ -1,0 +1,16 @@
+name: Request a private contact channel / 请求私密联系渠道
+description: Ask for a way to contact the maintainers privately. / 仅获取私密联系渠道。
+title: "[Contact] Request a private channel / 请求私密联系渠道"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue can become public. Leave the title unchanged. Do not post your email, vulnerability details, logs, keys, license files or attachments.
+        此请求可能公开。请保留默认标题，不要填写邮箱、漏洞细节、日志、密钥或授权文件，也不要添加附件。
+  - type: checkboxes
+    id: request
+    attributes:
+      label: Contact request / 联系请求
+      options:
+        - label: Please tell me how to contact a maintainer privately. / 请提供私密联系维护者的方式。
+          required: true

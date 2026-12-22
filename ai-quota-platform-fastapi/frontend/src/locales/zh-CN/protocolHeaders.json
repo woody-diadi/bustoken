@@ -1,0 +1,12 @@
+{
+  "protocolHeaders": {
+    "title": "协议能力请求头",
+    "help": "默认关闭。仅将客户端请求中明确启用且位于此允许列表的能力标记交给上游；配置列表不会主动为每个请求开启全部能力。",
+    "openaiBeta": "允许的 OpenAI beta 标记",
+    "anthropicBeta": "允许的 Anthropic beta 标记",
+    "tokensPlaceholder": "输入标记后回车，每类最多 16 个，每个最多 128 个 ASCII 字符",
+    "session": "启用隔离的会话标识",
+    "conversation": "启用隔离的对话标识",
+    "identityHelp": "会话及对话标识使用企业和 Key 隔离后的派生值。组织、项目、认证信息及 Anthropic 版本继续使用授权的供应商配置。"
+  }
+}

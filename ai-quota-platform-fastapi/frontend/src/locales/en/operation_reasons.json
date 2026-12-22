@@ -1,0 +1,60 @@
+{
+  "operationReasons": {
+    "title": "Operation Reasons",
+    "subtitle": "Manage enterprise business reasons for governed financial actions",
+    "create": "Create reason",
+    "edit": "Edit reason",
+    "scene": "Scene",
+    "keyword": "Search reasons",
+    "code": "Code",
+    "nameZh": "Chinese name",
+    "nameEn": "English name",
+    "description": "Description",
+    "notePolicy": "Note policy",
+    "status": "Status",
+    "default": "Default",
+    "active": "Active",
+    "selectPlaceholder": "Select an operation reason",
+    "scenes": {
+      "quota_allocation": "Quota allocation",
+      "quota_reclaim": "Quota reclaim",
+      "quota_adjustment_credit": "Quota credit adjustment",
+      "quota_adjustment_debit": "Quota debit adjustment",
+      "quota_grant": "Quota grant",
+      "project_quota_allocation": "Project funding",
+      "project_quota_adjustment_credit": "Project credit adjustment",
+      "project_quota_adjustment_debit": "Project debit adjustment",
+      "project_department_allocation": "Project department allocation",
+      "project_close": "Project close"
+    },
+    "emptyOptions": "No active reasons",
+    "emptyOptionsHelp": "No active reason exists for this scene. Ask an enterprise owner to maintain the dictionary.",
+    "loadFailed": "Failed to load operation reasons; no hardcoded fallback was used.",
+    "sortOrder": "Sort order",
+    "updatedAt": "Updated at",
+    "updatedBy": "Updated by",
+    "enterprise": "Enterprise",
+    "inactive": "Inactive",
+    "activate": "Activate",
+    "deactivate": "Deactivate",
+    "setDefault": "Set default",
+    "replacementDefault": "Replacement default",
+    "versionConflict": "This item was changed by another user. Reload before submitting again.",
+    "reload": "Reload",
+    "requiredFields": "Scene, code, and Chinese name are required.",
+    "codeInvalid": "Code must be 2-64 letters, digits, or underscores and start with a letter.",
+    "replacementRequired": "Select a replacement default.",
+    "lastActiveForbidden": "The last active reason in a scene cannot be deactivated.",
+    "deactivateConfirm": "Deactivate this operation reason?",
+    "setDefaultConfirm": "Set this reason as the default for its scene?",
+    "notePolicies": {
+      "optional": "Optional",
+      "required": "Required",
+      "forbidden": "Forbidden"
+    },
+    "statuses": {
+      "active": "Active",
+      "inactive": "Inactive"
+    }
+  }
+}

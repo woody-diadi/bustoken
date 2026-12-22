@@ -1,0 +1,33 @@
+{
+  "overdraft": {
+    "title": "Quota and overdraft",
+    "description": "Configure admission headroom independently for each quota account.",
+    "enabled": "Enable overdraft for new requests",
+    "ratio": "Overdraft ratio",
+    "max": "Absolute limit per account",
+    "warningRatio": "Warning threshold",
+    "formula": "Limit = min(current active cycle grant × ratio, absolute limit). No active cycle means no overdraft. Unit: QUOTA-EQ.",
+    "saveHelp": "New requests use the saved version. Accepted requests keep their frozen policy. Actual consumption is recorded in full, even when it exceeds the limit. Explicit provider limits still apply.",
+    "balanceHelp": "All values are QUOTA-EQ. Balance excludes reservations. Pending settlement is already included in reserved amounts; it is not deducted again. Effective available = max(balance − reserved + limit, 0). Refresh to see new settlements.",
+    "accounts": "Account balances",
+    "account": "Account",
+    "state": "State",
+    "warning": "An account has reached its overdraft warning threshold or exceeded its limit. Further requests remain subject to available headroom.",
+    "warningState": "Warning",
+    "normalState": "Within limit",
+    "more": "Load more",
+    "invalid": "Enter valid finite numbers; enabled overdraft requires a positive ratio and absolute limit.",
+    "loadFailed": "Unable to load overdraft settings or balances.",
+    "saveFailed": "Unable to save overdraft settings.",
+    "conflict": "Settings changed elsewhere. Refresh before saving again.",
+    "saved": "Overdraft settings saved.",
+    "fields": {
+      "balance_quota_eq": "Ledger balance",
+      "reserved_quota_eq": "Reserved / in flight",
+      "pending_settlement_quota_eq": "Pending settlement (included)",
+      "actual_overdraft_quota_eq": "Actual debt",
+      "limit_quota_eq": "Overdraft limit",
+      "effective_available_quota_eq": "Effective available"
+    }
+  }
+}

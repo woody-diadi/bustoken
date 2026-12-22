@@ -1,0 +1,95 @@
+{
+  "enterpriseAlerting": {
+    "title": "企业预警",
+    "description": "从内置业务场景创建企业策略，并按通知类型选择企业用户。",
+    "enterprisePlaceholder": "请选择要配置的企业",
+    "operationalNotice": "企业预警已按内置场景模板运行；所有策略、通知人和 SMTP 通道均按企业隔离，自定义场景暂不开放。",
+    "tabs": {
+      "templates": "场景模板",
+      "policies": "企业策略",
+      "channels": "邮件通道",
+      "events": "预警记录"
+    },
+    "actions": {
+      "applyTemplate": "套用模板",
+      "createChannel": "新建 SMTP 通道",
+      "edit": "编辑",
+      "remove": "删除",
+      "savePolicy": "保存策略",
+      "refresh": "刷新"
+    },
+    "labels": {
+      "builtin": "内置模板",
+      "skeleton": "执行器待接入",
+      "ready": "可启用",
+      "source": "数据来源",
+      "defaultSettings": "模板默认参数",
+      "configurableConditions": "可配置条件",
+      "policyName": "策略名称",
+      "scenario": "场景",
+      "severity": "级别",
+      "cooldown": "重复通知间隔",
+      "notificationMode": "通知方式",
+      "notifyRecovery": "恢复时通知",
+      "enabled": "启用策略",
+      "inAppUsers": "站内通知用户",
+      "emailUsers": "邮件通知用户",
+      "emailChannel": "SMTP 通道",
+      "recipients": "通知人",
+      "status": "状态",
+      "createdAt": "创建时间",
+      "channelName": "通道名称",
+      "channelCode": "通道编码",
+      "host": "SMTP 主机",
+      "port": "端口",
+      "username": "用户名",
+      "password": "密码",
+      "sender": "发件人",
+      "useSsl": "直接使用 SSL",
+      "startTls": "使用 STARTTLS",
+      "smtpSecurity": "SMTP 安全方式",
+      "eventTitle": "标题",
+      "subject": "对象",
+      "lastSeen": "最近发生",
+      "stale": "上游采集已过期或不可用",
+      "notComputable": "缺少总额或匹配币种的余额下限，暂无法判断"
+    },
+    "placeholders": {
+      "selectUsers": "选择企业用户",
+      "selectEmailUsers": "仅可选择已配置邮箱的企业用户",
+      "selectChannel": "选择启用的 SMTP 通道",
+      "passwordEdit": "编辑时留空表示不更换"
+    },
+    "options": {
+      "inAppOnly": "仅站内通知",
+      "emailOnly": "仅邮件通知",
+      "inAppAndEmail": "站内 + 邮件",
+      "everyEvaluation": "每次检测（不冷却）",
+      "fiveMinutes": "5 分钟",
+      "fifteenMinutes": "15 分钟",
+      "thirtyMinutes": "30 分钟",
+      "oneHour": "1 小时",
+      "sixHours": "6 小时",
+      "twelveHours": "12 小时",
+      "oneDay": "1 天",
+      "threeDays": "3 天",
+      "sevenDays": "7 天"
+    },
+    "inbox": {
+      "title": "预警消息",
+      "empty": "暂无预警消息"
+    },
+    "messages": {
+      "policySaved": "企业预警策略已保存",
+      "policyRemoved": "企业预警策略已删除",
+      "channelSaved": "SMTP 通道已保存",
+      "removeConfirm": "确定删除该企业预警策略吗？",
+      "selectEnterprise": "请先选择企业",
+      "selectScenario": "请选择场景模板",
+      "emailChannelRequired": "选择邮件通知人时必须选择 SMTP 通道",
+      "recipientRequired": "启用策略前至少选择一位通知人",
+      "channelSecretRequired": "新建启用的 SMTP 通道必须填写密码",
+      "noEmail": "未配置邮箱"
+    }
+  }
+}

@@ -1,0 +1,546 @@
+/* ==========================================
+ * 全局共享工具类样式
+ * 从 15+ 视图文件中提取的重复样式
+ * ========================================== */
+
+/* 模块页面布局 */
+.module-page {
+  /* 预留内容与边界之间的内部空间，保持阅读和交互间距 */
+  padding: 0;
+  /* 约束元素尺寸，使此区域遵守容器的空间分配 */
+  width: 100%;
+}
+
+/* 组织当前选择器及其子节点的视觉状态。 */
+.domain-page {
+  /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+  display: grid;
+  /* 统一布局成员之间的间隔，避免各项自行补齐间距 */
+  gap: var(--space-md);
+  /* 约束元素尺寸，使此区域遵守容器的空间分配 */
+  width: 100%;
+}
+
+/* 组织当前选择器及其子节点的视觉状态。 */
+.section-heading {
+  /* 控制与相邻内容的外部间距，维持此布局的对齐关系 */
+  margin: 24px 0 10px;
+  /* 保持此区域的文字层级与排版节奏，便于扫描和阅读 */
+  font-size: 16px;
+  /* 保持此区域的文字层级与排版节奏，便于扫描和阅读 */
+  letter-spacing: 0;
+}
+
+/* 组织当前选择器及其子节点的视觉状态。 */
+.quota-progress {
+  /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+  display: grid;
+  /* 统一布局成员之间的间隔，避免各项自行补齐间距 */
+  gap: 4px;
+}
+
+/* 将下列呈现约束限定到 .quota-progress-line, .quota-progress-details，避免影响其他区域 */
+
+.quota-progress-line,
+/* 组织当前选择器及其子节点的视觉状态。 */
+.quota-progress-details {
+  /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+  display: flex;
+  /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+  align-items: center;
+  /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+  justify-content: space-between;
+  /* 统一布局成员之间的间隔，避免各项自行补齐间距 */
+  gap: 8px;
+}
+
+/* 组织当前选择器及其子节点的视觉状态。 */
+.quota-progress-line {
+  /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+  color: var(--app-text-primary);
+  /* 保持此区域的文字层级与排版节奏，便于扫描和阅读 */
+  font-size: 12px;
+}
+
+/* 组织当前选择器及其子节点的视觉状态。 */
+.quota-progress-details {
+  /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+  color: var(--app-text-secondary);
+  /* 保持此区域的文字层级与排版节奏，便于扫描和阅读 */
+  font-size: 11px;
+}
+
+/* 搜索过滤卡片 */
+.search-card {
+  /* 控制与相邻内容的外部间距，维持此布局的对齐关系 */
+  margin-bottom: 20px;
+}
+
+/* 全宽工具类 */
+.full-width {
+  /* 约束元素尺寸，使此区域遵守容器的空间分配 */
+  width: 100%;
+}
+
+/* 分页栏 */
+.pagination-bar {
+  /* 控制与相邻内容的外部间距，维持此布局的对齐关系 */
+  margin-top: 20px;
+  /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+  display: flex;
+  /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+  justify-content: flex-end;
+}
+
+/* 响应式操作栏 */
+.action-bar {
+  /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+  display: flex;
+  /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+  flex-wrap: wrap;
+  /* 统一布局成员之间的间隔，避免各项自行补齐间距 */
+  gap: 8px;
+}
+
+/* 组织当前选择器及其子节点的视觉状态。 */
+.keyboard-table:focus-visible {
+  /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+  box-shadow: inset 0 0 0 2px var(--el-color-primary-light-5);
+}
+
+/* 组织当前选择器及其子节点的视觉状态。 */
+.dialog-footer {
+  /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+  display: flex;
+  /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+  justify-content: flex-end;
+  /* 统一布局成员之间的间隔，避免各项自行补齐间距 */
+  gap: 10px;
+}
+
+/* 组织当前选择器及其子节点的视觉状态。 */
+.form-grid {
+  /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+  display: grid;
+  /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* 统一布局成员之间的间隔，避免各项自行补齐间距 */
+  gap: 0 var(--space-md);
+}
+
+/* 将下列呈现约束限定到 .form-grid .span-2, .form-grid > .span-2，避免影响其他区域 */
+
+.form-grid .span-2,
+/* 组织当前选择器及其子节点的视觉状态。 */
+.form-grid > .span-2 {
+  /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+  grid-column: span 2;
+}
+
+/* 组织当前选择器及其子节点的视觉状态。 */
+.field-help {
+  /* 约束元素尺寸，使此区域遵守容器的空间分配 */
+  width: 100%;
+  /* 控制与相邻内容的外部间距，维持此布局的对齐关系 */
+  margin-top: 5px;
+  /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+  color: var(--el-text-color-secondary);
+  /* 保持此区域的文字层级与排版节奏，便于扫描和阅读 */
+  font-size: 12px;
+  /* 保持此区域的文字层级与排版节奏，便于扫描和阅读 */
+  line-height: 1.5;
+}
+
+/* 组织当前选择器及其子节点的视觉状态。 */
+.dialog-help {
+  /* 控制与相邻内容的外部间距，维持此布局的对齐关系 */
+  margin-bottom: 18px;
+}
+
+/* 组织当前选择器及其子节点的视觉状态。 */
+.drawer-toolbar {
+  /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+  display: flex;
+  /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+  align-items: center;
+  /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+  justify-content: flex-start;
+  /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+  flex-wrap: wrap;
+  /* 统一布局成员之间的间隔，避免各项自行补齐间距 */
+  gap: var(--space-sm);
+}
+
+/* 组织当前选择器及其子节点的视觉状态。 */
+.enterprise-input {
+  /* 约束元素尺寸，使此区域遵守容器的空间分配 */
+  width: 130px;
+}
+
+/* 行内表单的父容器按内容定宽，不能依赖 Select 默认的 100% 宽度。 */
+.el-form--inline .el-select {
+  /* 固定此区域的 --el-select-width 呈现规则，保持组件样式契约一致 */
+  --el-select-width: var(--filter-select-width, 180px);
+}
+
+/* 组织当前选择器及其子节点的视觉状态。 */
+.filter-form {
+  /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+  display: flex;
+  /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+  flex-wrap: wrap;
+  /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+  align-items: flex-end;
+  /* 统一布局成员之间的间隔，避免各项自行补齐间距 */
+  gap: 0 12px;
+  /* 控制与相邻内容的外部间距，维持此布局的对齐关系 */
+  margin-bottom: 0;
+}
+
+/* 组织当前选择器及其子节点的视觉状态。 */
+.filter-form .el-form-item {
+  /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+  flex: 0 0 auto;
+  /* 控制与相邻内容的外部间距，维持此布局的对齐关系 */
+  margin-right: 0;
+  /* 控制与相邻内容的外部间距，维持此布局的对齐关系 */
+  margin-bottom: 0;
+}
+
+/* 将下列呈现约束限定到 .filter-form .el-input, .filter-form .el-select, .filter-form .el-date-editor－date…，避免影响其他区域 */
+
+.filter-form .el-input,
+.filter-form .el-select,
+.filter-form .el-date-editor--datetimerange,
+/* 组织当前选择器及其子节点的视觉状态。 */
+.filter-form .enterprise-filter {
+  /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+  flex: 0 0 var(--filter-control-width, auto);
+  /* 约束元素尺寸，使此区域遵守容器的空间分配 */
+  width: var(--filter-control-width, auto);
+}
+
+/* 将下列呈现约束限定到 .filter-form .el-input，避免影响其他区域 */
+
+.filter-form .el-input { /* 固定此区域的 --filter-control-width 呈现规则，保持组件样式契约一致 */ --filter-control-width: var(--filter-input-width, 240px); }
+/* 将下列呈现约束限定到 .filter-form .el-select，避免影响其他区域 */
+.filter-form .el-select { /* 固定此区域的 --filter-control-width 呈现规则，保持组件样式契约一致 */ --filter-control-width: var(--filter-select-width, 180px); }
+/* 将下列呈现约束限定到 .filter-form .el-date-editor－datetimerange，避免影响其他区域 */
+.filter-form .el-date-editor--datetimerange { /* 固定此区域的 --filter-control-width 呈现规则，保持组件样式契约一致 */ --filter-control-width: var(--filter-date-width, 400px); }
+/* 将下列呈现约束限定到 .filter-form .enterprise-filter，避免影响其他区域 */
+.filter-form .enterprise-filter { /* 固定此区域的 --filter-control-width 呈现规则，保持组件样式契约一致 */ --filter-control-width: var(--filter-enterprise-width, 260px); }
+
+/* ==========================================
+ * 表格行 hover 统一高亮
+ * 主表与固定列覆盖层共用 --app-row-hover，
+ * 避免固定列（绝对定位覆盖层）行高亮错位/双重绘制
+ * ========================================== */
+.el-table__body tr:hover > td.el-table__cell,
+.el-table__body tr.hover-row > td.el-table__cell,
+/* 组织当前选择器及其子节点的视觉状态。 */
+.el-table__body tr.hover-row:hover > td.el-table__cell {
+  /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+  background-color: var(--app-row-hover);
+}
+
+/* ==========================================
+ * 卡片精致化：圆角 --radius-lg、阴影 --shadow-2、1px 浅边框
+ * ========================================== */
+/* 组织当前选择器及其子节点的视觉状态。 */
+.el-card {
+  /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+  border-radius: var(--radius-lg);
+  /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+  border: 1px solid var(--app-border-light);
+  /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+  box-shadow: var(--shadow-2);
+  /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+  background-color: var(--app-card-bg);
+}
+
+/* 可点击卡片 hover：升阴影 + 上浮（配合 transition .2s） */
+.el-card.is-hover-shadow:hover,
+/* 组织当前选择器及其子节点的视觉状态。 */
+.el-card.card-clickable {
+  /* 限定状态变化的视觉时序，保持交互反馈连贯 */
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+/* 组织当前选择器及其子节点的视觉状态。 */
+.el-card.card-clickable:hover {
+  /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+  box-shadow: var(--shadow-3);
+  /* 固定此元素的定位或层叠关系，使其与所属容器协调 */
+  transform: translateY(-2px);
+}
+
+/* ==========================================
+ * 表格视觉降噪：表头字重/字号、行高 48px、容器圆角
+ * ========================================== */
+/* 组织当前选择器及其子节点的视觉状态。 */
+.el-table th.el-table__cell {
+  /* 保持此区域的文字层级与排版节奏，便于扫描和阅读 */
+  font-weight: 600;
+  /* 保持此区域的文字层级与排版节奏，便于扫描和阅读 */
+  font-size: var(--font-sm);
+}
+
+/* 行高收紧到约 48px（默认 40px 偏局促） */
+.el-table .el-table__cell {
+  /* 预留内容与边界之间的内部空间，保持阅读和交互间距 */
+  padding: 12px 0;
+}
+
+/* 表格容器圆角 + overflow hidden（去固定列后无覆盖层错位风险） */
+.el-table {
+  /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+  border-radius: var(--radius-md);
+}
+
+/* ==========================================
+ * 弹窗精致化：圆角 --radius-lg、标题/按钮区分隔线、按钮右对齐
+ * ========================================== */
+/* 组织当前选择器及其子节点的视觉状态。 */
+.el-dialog {
+  /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+  border-radius: var(--radius-lg);
+  /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+  box-shadow: var(--shadow-3);
+}
+/* 组织当前选择器及其子节点的视觉状态。 */
+.el-dialog__header {
+  /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+  border-bottom: 1px solid var(--app-border-light);
+  /* 预留内容与边界之间的内部空间，保持阅读和交互间距 */
+  padding-bottom: var(--space-md);
+}
+/* 组织当前选择器及其子节点的视觉状态。 */
+.el-dialog__footer {
+  /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+  border-top: 1px solid var(--app-border-light);
+  /* 预留内容与边界之间的内部空间，保持阅读和交互间距 */
+  padding-top: var(--space-md);
+  /* 保持此区域的文字层级与排版节奏，便于扫描和阅读 */
+  text-align: right;
+}
+
+/* ==========================================
+ * 状态标签统一 round（effect 默认即 light）
+ * ========================================== */
+/* 组织当前选择器及其子节点的视觉状态。 */
+.el-tag {
+  /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+  border-radius: 999px;
+}
+
+/* 文本省略单元格（替代 show-overflow-tooltip，零 JS 监听，原生 title 悬浮提示） */
+.cell-ellipsis {
+  /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+  display: block;
+  /* 定义内容超出可用区域时的呈现边界，保持布局可控 */
+  overflow: hidden;
+  /* 定义内容超出可用区域时的呈现边界，保持布局可控 */
+  text-overflow: ellipsis;
+  /* 定义内容超出可用区域时的呈现边界，保持布局可控 */
+  white-space: nowrap;
+}
+
+/* ==========================================
+ * 响应式断点
+ * ========================================== */
+
+/* 中等屏幕断点 */
+@media (max-width: 1200px) {
+  /* 组织当前选择器及其子节点的视觉状态。 */
+  .search-card .el-form-item {
+    /* 控制与相邻内容的外部间距，维持此布局的对齐关系 */
+    margin-bottom: 12px;
+  }
+}
+
+/* 小屏幕断点 */
+@media (max-width: 768px) {
+  /* 组织当前选择器及其子节点的视觉状态。 */
+  .el-form--inline > .el-form-item {
+    /* 约束元素尺寸，使此区域遵守容器的空间分配 */
+    width: 100%;
+    /* 控制与相邻内容的外部间距，维持此布局的对齐关系 */
+    margin-right: 0;
+    /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+    flex-direction: column;
+    /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+    align-items: stretch;
+  }
+
+  /* 组织当前选择器及其子节点的视觉状态。 */
+  .el-form--inline > .el-form-item > .el-form-item__label {
+    /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+    justify-content: flex-start;
+  }
+
+  /* 组织当前选择器及其子节点的视觉状态。 */
+  .el-form--inline .el-select {
+    /* 固定此区域的 --el-select-width 呈现规则，保持组件样式契约一致 */
+    --el-select-width: 100%;
+    /* 约束元素尺寸，使此区域遵守容器的空间分配 */
+    max-width: 100%;
+  }
+
+  /* 组织当前选择器及其子节点的视觉状态。 */
+  .action-bar {
+    /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+    flex-direction: column;
+  }
+
+  /* 组织当前选择器及其子节点的视觉状态。 */
+  .action-bar .el-button {
+    /* 约束元素尺寸，使此区域遵守容器的空间分配 */
+    width: 100%;
+  }
+
+  /* 组织当前选择器及其子节点的视觉状态。 */
+  .pagination-bar {
+    /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+    justify-content: center;
+  }
+
+  /* 组织当前选择器及其子节点的视觉状态。 */
+  .search-card .el-form {
+    /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+    display: flex;
+    /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+    flex-direction: column;
+  }
+
+  /* 组织当前选择器及其子节点的视觉状态。 */
+  .search-card .el-form-item {
+    /* 约束元素尺寸，使此区域遵守容器的空间分配 */
+    width: 100%;
+  }
+
+  /* 表格响应式 */
+  .el-table {
+    /* 保持此区域的文字层级与排版节奏，便于扫描和阅读 */
+    font-size: 13px;
+  }
+
+  /* 组织当前选择器及其子节点的视觉状态。 */
+  .el-table .el-button--small {
+    /* 预留内容与边界之间的内部空间，保持阅读和交互间距 */
+    padding: 5px 8px;
+    /* 保持此区域的文字层级与排版节奏，便于扫描和阅读 */
+    font-size: 12px;
+  }
+
+  /* 对话框全屏 */
+  .el-dialog {
+    /* 约束元素尺寸，使此区域遵守容器的空间分配 */
+    width: 95% !important;
+    /* 控制与相邻内容的外部间距，维持此布局的对齐关系 */
+    margin: 10px auto !important;
+  }
+
+  /* 组织当前选择器及其子节点的视觉状态。 */
+  .el-dialog__body {
+    /* 预留内容与边界之间的内部空间，保持阅读和交互间距 */
+    padding: 15px;
+  }
+
+  /* 表单项堆叠 */
+  .el-form--label-top .el-form-item__label {
+    /* 预留内容与边界之间的内部空间，保持阅读和交互间距 */
+    padding-bottom: 4px;
+  }
+
+  /* 组织当前选择器及其子节点的视觉状态。 */
+  .form-grid {
+    /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+    grid-template-columns: 1fr;
+  }
+
+  /* 将下列呈现约束限定到 .form-grid .span-2, .form-grid > .span-2，避免影响其他区域 */
+
+  .form-grid .span-2,
+  /* 组织当前选择器及其子节点的视觉状态。 */
+  .form-grid > .span-2 {
+    /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+    grid-column: auto;
+  }
+}
+
+/* 把下列样式限定在 @media 声明的作用范围内 */
+
+@media (max-width: 900px) {
+  /* 组织当前选择器及其子节点的视觉状态。 */
+  .filter-form {
+    /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+    align-items: stretch;
+    /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+    flex-direction: column;
+    /* 统一布局成员之间的间隔，避免各项自行补齐间距 */
+    gap: 0;
+  }
+
+  /* 组织当前选择器及其子节点的视觉状态。 */
+  .filter-form .el-form-item {
+    /* 约束元素尺寸，使此区域遵守容器的空间分配 */
+    width: 100%;
+    /* 控制与相邻内容的外部间距，维持此布局的对齐关系 */
+    margin-bottom: 12px;
+  }
+
+  /* 将下列呈现约束限定到 .filter-form .el-input, .filter-form .el-select, .filter-form .el-date-editor－date…，避免影响其他区域 */
+
+  .filter-form .el-input,
+  .filter-form .el-select,
+  .filter-form .el-date-editor--datetimerange,
+  /* 组织当前选择器及其子节点的视觉状态。 */
+  .filter-form .enterprise-filter {
+    /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+    flex: 1 1 auto;
+    /* 约束元素尺寸，使此区域遵守容器的空间分配 */
+    width: 100%;
+  }
+}
+
+/* 超小屏幕 */
+@media (max-width: 480px) {
+  /* 组织当前选择器及其子节点的视觉状态。 */
+  .el-pagination {
+    /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+    flex-wrap: wrap;
+    /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+    justify-content: center;
+  }
+
+  /* 组织当前选择器及其子节点的视觉状态。 */
+  .el-pagination .el-pagination__total {
+    /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+    display: none;
+  }
+
+  /* 组织当前选择器及其子节点的视觉状态。 */
+  .el-pagination .el-pagination__jump {
+    /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+    display: none;
+  }
+}
+
+/* CSS-only selection mark keeps strict CSP without fetching data: SVG masks. */
+.el-select-dropdown.is-multiple .el-select-dropdown__item.is-selected::after {
+  /* 固定此区域的 -webkit-mask 呈现规则，保持组件样式契约一致 */
+  -webkit-mask: none !important;
+  /* 固定此区域的 mask 呈现规则，保持组件样式契约一致 */
+  mask: none !important;
+  /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+  background: none !important;
+  /* 约束元素尺寸，使此区域遵守容器的空间分配 */
+  width: 5px;
+  /* 约束元素尺寸，使此区域遵守容器的空间分配 */
+  height: 9px;
+  /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+  border: solid currentColor;
+  /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+  border-width: 0 2px 2px 0;
+  /* 固定此元素的定位或层叠关系，使其与所属容器协调 */
+  transform: translateY(-65%) rotate(45deg);
+}

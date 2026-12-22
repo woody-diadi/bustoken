@@ -1,0 +1,60 @@
+{
+  "operationReasons": {
+    "title": "操作原因字典",
+    "subtitle": "维护企业在各资金场景可选择的业务原因",
+    "create": "新建原因",
+    "edit": "编辑原因",
+    "scene": "场景",
+    "keyword": "搜索原因",
+    "code": "原因码",
+    "nameZh": "中文名称",
+    "nameEn": "英文名称",
+    "description": "说明",
+    "notePolicy": "备注策略",
+    "status": "状态",
+    "default": "默认项",
+    "active": "启用",
+    "selectPlaceholder": "请选择操作原因",
+    "scenes": {
+      "quota_allocation": "额度分配",
+      "quota_reclaim": "额度回收",
+      "quota_adjustment_credit": "额度调增",
+      "quota_adjustment_debit": "额度调减",
+      "quota_grant": "额度增发",
+      "project_quota_allocation": "项目额度分配",
+      "project_quota_adjustment_credit": "项目额度调增",
+      "project_quota_adjustment_debit": "项目额度调减",
+      "project_department_allocation": "项目部门分配",
+      "project_close": "项目关闭"
+    },
+    "emptyOptions": "暂无可用原因",
+    "emptyOptionsHelp": "当前场景没有启用的操作原因，请联系企业主维护字典",
+    "loadFailed": "操作原因加载失败，未使用硬编码兜底",
+    "sortOrder": "排序",
+    "updatedAt": "更新时间",
+    "updatedBy": "更新人",
+    "enterprise": "企业",
+    "inactive": "停用",
+    "activate": "启用",
+    "deactivate": "停用",
+    "setDefault": "设为默认",
+    "replacementDefault": "替代默认项",
+    "versionConflict": "数据已被其他用户修改，请重新加载后再提交",
+    "reload": "重新加载",
+    "requiredFields": "请填写场景、原因码和中文名称",
+    "codeInvalid": "原因码须为 2-64 位字母、数字或下划线，并以字母开头",
+    "replacementRequired": "请选择替代默认项",
+    "lastActiveForbidden": "不能停用该场景最后一个启用原因",
+    "deactivateConfirm": "确认停用该操作原因？",
+    "setDefaultConfirm": "确认将该原因设为当前场景默认项？",
+    "notePolicies": {
+      "optional": "选填",
+      "required": "必填",
+      "forbidden": "禁止填写"
+    },
+    "statuses": {
+      "active": "启用",
+      "inactive": "停用"
+    }
+  }
+}

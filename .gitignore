@@ -1,0 +1,123 @@
+# Python
+__pycache__/
+# 可重建的检查缓存与覆盖率输出不作为项目交付资料。
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment
+.env
+.env.local
+.env.production
+# Host-specific deployment profiles and retained pre-upgrade artifacts never enter Git.
+/deploy.local.json
+.bustoken-rollback-*/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+logs/
+# Durable local audit spool and producer status are runtime data, never source artifacts.
+/ai-quota-platform-fastapi/runtime/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local notes
+stu/
+
+# OpenCode auto-generated plan files
+.opencode/plans/
+.opencode/*.md
+
+# OpenCode runtime files
+.omo/
+
+# Local database backups and verification bundles
+/var/backups/
+
+# Local worktrees
+.worktrees/
+
+# Local document backups
+*.bak
+*.bak-*
+
+# WorkBuddy runtime（项目记忆/技能/缓存，不入库）
+.workbuddy/
+
+# 根目录临时诊断和测试输出只保留本机，正式结果进入 docs。
+/var/local-hardening/
+# 签发私钥和客户授权输出仅保留在受控本机目录，不能进入应用发行物。
+/var/licensing-issuer/
+/test/report/
+
+# Local credentials, generated files and archives
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+!.env*.example
+!.env*.sample
+!.env*.template
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+*.keystore
+id_rsa
+id_ed25519
+node_modules/
+.vite/
+.next/
+coverage/
+coverage.xml
+junit.xml
+*.db-journal
+uploads/
+.superpowers/
+.claude/settings.local.json
+
+# Private signing operations and customer documents
+.sync/
+private-tools/
+licensing_issuer.py
+*.bundle
+/.codex/
+/.agents/
+private/
+licensing-issuer/
+*.license.json
+*.license
+*.pkcs8
+*.p8
+*.csr
+# Private historical material and generated export manifests
+/archived-file/
+/SOURCE_MANIFEST.json
+
+# Dependency directories and temporary links used by local validation.
+**/node_modules

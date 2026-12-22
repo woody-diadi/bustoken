@@ -1,0 +1,34 @@
+# 覆盖部署指南中的 API 与两个 Poller；同一路径只能启用一套轮转规则。
+/var/log/bustoken/api/*.log
+# 将 Poller 1 的文件日志纳入同一归档边界
+/var/log/bustoken/poller-1/*.log
+# 将 Poller 2 的文件日志纳入同一归档边界
+/var/log/bustoken/poller-2/*.log
+{
+    # 使用日志目录的应用属主轮转，避免以 root 写入应用可写目录。
+    su bustoken bustoken
+    # 每天轮转，最多保留 30 次，并在轮转时清理超过 30 天的历史。
+    daily
+    # 把历史归档数量限制为三十份，避免无界积累
+    rotate 30
+    # 在轮转时淘汰超过三十天的归档，补充数量上限的时间边界
+    maxage 30
+    # 允许尚未产生的日志缺席；空文件也参与轮转，以执行历史清理。
+    missingok
+    # 即使当前日志为空也执行轮转规则，使历史清理仍有机会运行
+    ifempty
+    # 每次归档立即压缩，不将最新历史日志延迟到下一次轮转。
+    compress
+    # 立即压缩最新归档，避免额外保留一份未压缩历史
+    nodelaycompress
+    # 用前一天日期标记已结束的日志日，方便按日期查找。
+    dateext
+    # 使用稳定日期后缀，便于按日志日定位归档
+    dateformat -%Y-%m-%d
+    # 用已结束的前一日志日命名，避免与当天继续写入的内容混淆
+    dateyesterday
+    # 启用前按部署指南创建各服务目录下的 archive/ 并授予应用属主访问权限。
+    olddir archive
+    # 保留服务已打开的文件描述符；复制与截断间存在短暂日志丢失窗口。
+    copytruncate
+}

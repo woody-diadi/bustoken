@@ -1,0 +1,24 @@
+{
+  "tenants": {
+    "title": "Tenant Management",
+    "searchPlaceholder": "Search tenant name or code",
+    "add": "Add Tenant",
+    "name": "Tenant Name",
+    "code": "Tenant Code",
+    "contactName": "Contact Name",
+    "contactEmail": "Contact Email",
+    "contactPhone": "Contact Phone",
+    "createdAt": "Created At",
+    "addTitle": "Add Tenant",
+    "editTitle": "Edit Tenant",
+    "nameRequired": "Please enter a tenant name",
+    "codeRequired": "Please enter a tenant code",
+    "codeInvalid": "Code can contain only lowercase letters, digits, and underscores",
+    "created": "Tenant created successfully",
+    "updated": "Tenant updated successfully",
+    "statusConfirm": "Are you sure you want to {action} tenant {name}?",
+    "statusUpdated": "Tenant {action}",
+    "enable": "enable",
+    "disable": "disable"
+  }
+}

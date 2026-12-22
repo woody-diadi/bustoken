@@ -1,0 +1,6 @@
+{
+  "format_version": 1,
+  "minimum_supported_version": "1.12.10",
+  "automatic_series": "1.12",
+  "migrations": []
+}

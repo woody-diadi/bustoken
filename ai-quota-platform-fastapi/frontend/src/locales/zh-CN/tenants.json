@@ -1,0 +1,24 @@
+{
+  "tenants": {
+    "title": "商户管理",
+    "searchPlaceholder": "搜索商户名称或代码",
+    "add": "添加商户",
+    "name": "商户名称",
+    "code": "商户代码",
+    "contactName": "联系人",
+    "contactEmail": "联系邮箱",
+    "contactPhone": "联系电话",
+    "createdAt": "创建时间",
+    "addTitle": "添加商户",
+    "editTitle": "编辑商户",
+    "nameRequired": "请输入商户名称",
+    "codeRequired": "请输入商户代码",
+    "codeInvalid": "代码只能包含小写字母、数字和下划线",
+    "created": "商户创建成功",
+    "updated": "商户更新成功",
+    "statusConfirm": "确定要{action}商户 {name} 吗？",
+    "statusUpdated": "商户已{action}",
+    "enable": "启用",
+    "disable": "禁用"
+  }
+}

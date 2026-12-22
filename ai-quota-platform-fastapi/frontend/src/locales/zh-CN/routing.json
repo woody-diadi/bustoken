@@ -1,0 +1,105 @@
+{
+  "routing": {
+    "title": "智能路由",
+    "description": "通过类型化条件管理路由规则，并以不可变版本安全发布。规则优先级只决定求值顺序，不影响额度、计费或角色权限。",
+    "empty": "暂无路由规则",
+    "tabs": {
+      "policies": "路由规则",
+      "publications": "发布历史",
+      "analytics": "路由分析"
+    },
+    "scope": {
+      "system": "系统范围",
+      "enterprise": "企业范围"
+    },
+    "actions": {
+      "create": "新建规则",
+      "edit": "编辑规则",
+      "validate": "冲突检测",
+      "simulate": "路由仿真",
+      "run": "开始仿真",
+      "publish": "原子发布",
+      "rollback": "回滚"
+    },
+    "filters": {
+      "enterprise": "选择企业",
+      "keyword": "搜索名称或编码",
+      "status": "状态",
+      "matchType": "匹配类型",
+      "model": "模型",
+      "priority": "求值优先级"
+    },
+    "columns": {
+      "name": "规则名称",
+      "code": "规则编码",
+      "condition": "匹配条件",
+      "target": "路由目标",
+      "priority": "策略优先级（数值较大优先）",
+      "traffic": "流量比例",
+      "status": "状态",
+      "actions": "操作"
+    },
+    "condition": {
+      "default": "默认匹配",
+      "model": "模型匹配",
+      "access_key": "访问密钥匹配"
+    },
+    "status": {
+      "draft": "草稿",
+      "active": "已发布",
+      "disabled": "已停用",
+      "retired": "历史版本"
+    },
+    "fields": {
+      "enabled": "启用",
+      "accessKeyIds": "访问密钥",
+      "provider": "供应商",
+      "pool": "账户池"
+    },
+    "summary": {
+      "currentVersion": "当前发布版本",
+      "policyHits": "规则命中",
+      "failures": "路由失败",
+      "noAccount": "无可用账户"
+    },
+    "validation": {
+      "valid": "校验通过，可以发布",
+      "invalid": "发现 {count} 个阻断问题",
+      "codes": {
+        "duplicate_policy_code": "规则编码重复",
+        "traffic_percent_exceeds_100": "同一条件的流量比例超过 100%",
+        "overlapping_same_priority": "同优先级规则存在重叠，将按编码、修订号和 ID 稳定决胜",
+        "rules_unreachable_after_default": "默认规则之后存在不可达规则",
+        "cross_scope_target": "目标跨越租户范围",
+        "target_disabled": "目标供应商或账户池已停用",
+        "target_not_found": "目标不存在",
+        "requested_model_not_supported": "目标账户池不支持请求模型",
+        "cross_tenant_access_key_condition": "访问密钥条件包含其他租户的密钥"
+      }
+    },
+    "publication": {
+      "version": "版本",
+      "policyCount": "规则数",
+      "summary": "变更说明",
+      "time": "发布时间",
+      "summaryPrompt": "请输入本次发布的变更说明",
+      "rollbackConfirm": "确认将版本 {version} 复制为新的当前版本吗？"
+    },
+    "simulation": {
+      "title": "无副作用路由仿真",
+      "source": "规则来源",
+      "published": "当前发布版本",
+      "draft": "待发布草稿",
+      "matched": "已匹配路由目标",
+      "unmatched": "没有可用路由目标"
+    },
+    "analytics": {
+      "fallback": "回退次数"
+    },
+    "messages": {
+      "saved": "路由规则已保存为草稿",
+      "published": "路由版本发布成功",
+      "rolledBack": "已生成新的回滚版本"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "overdraft": {
+    "title": "额度与超额",
+    "description": "企业统一设置，各额度账户独立计算超额空间。",
+    "enabled": "允许新请求使用超额空间",
+    "ratio": "超额比例",
+    "max": "单账户绝对上限",
+    "warningRatio": "超额占用预警阈值",
+    "formula": "超额上限 = min(当前有效周期实际授予额度 × 比例，绝对上限)。无有效周期则无超额空间。单位为 QUOTA-EQ。",
+    "saveHelp": "新请求采用保存后的版本，已受理请求保留冻结策略。真实消费即使超过上限也完整入账；供应商明确配置的硬限制仍然有效。",
+    "balanceHelp": "所有数值单位为 QUOTA-EQ。账面余额不含冻结；待结算责任已计入冻结，不会重复扣减。有效可用空间 = max(余额 − 冻结 + 超额上限，0)。刷新可查看最新结算。",
+    "accounts": "账户余额",
+    "account": "账户",
+    "state": "状态",
+    "warning": "部分账户已达到超额预警阈值或超过上限，后续新请求仍受有效空间限制。",
+    "warningState": "预警",
+    "normalState": "上限内",
+    "more": "加载更多",
+    "invalid": "请输入有效有限数值；开启时比例和绝对上限必须大于零。",
+    "loadFailed": "无法加载超额设置或账户余额。",
+    "saveFailed": "无法保存超额设置。",
+    "conflict": "配置已被其他操作更新，请刷新后重新保存。",
+    "saved": "超额设置已保存。",
+    "fields": {
+      "balance_quota_eq": "账面余额",
+      "reserved_quota_eq": "冻结 / 在途占用",
+      "pending_settlement_quota_eq": "待结算（已含在冻结）",
+      "actual_overdraft_quota_eq": "实际负债",
+      "limit_quota_eq": "超额上限",
+      "effective_available_quota_eq": "有效可用空间"
+    }
+  }
+}

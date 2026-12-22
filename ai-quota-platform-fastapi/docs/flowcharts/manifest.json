@@ -1,0 +1,209 @@
+{
+  "baseline": "19d1cb6b12e53df9052c5a3c15bc0eaa39b70d1e",
+  "dependencies": {
+    "package.json": "3965cca4d9f75d6de54e1639570c8d902e53b8ef2e1952552e298184e7e45838",
+    "package-lock.json": "a77ad215b7ed6db13eb500c8394e42e52c6c8b6f4f23a43438c8cd75466d5a3f"
+  },
+  "reviewedOn": "2026-12-22",
+  "rendererSha256": "07df003d7bed90389fc6b38f54ebbfc8729c45fe3f3764207285f38788017ed2",
+  "inputs": {
+    "README.md": "c7f8a9bdd585834b54be3f8002d285ed3a864d942e1c675b8e0ba4bd0b1d3c82",
+    "01-系统全景与管理入口.md": "7f9a5869ecc7f6a193c7bdb30e9617ba1c2281c5970269d01aedb30f7df9086c",
+    "02-网关请求与内容安全.md": "fd1bb8f58cbddbc8103512783874078d3cc4dfeae3718e61a13ca76e6540f5f9",
+    "03-供给接入与调度.md": "2a6aad8cf789d82dc5cf1f3bf7a7ef59fc3dd97308985b7583c90a6542cfe39c",
+    "04-额度计价与成本账本.md": "43211bacec8f484d22d8bb600decdea73f696236b1602b0258268f8c608388b6",
+    "05-后台任务与运营闭环.md": "2d7cc7fdc057a04f7ccf5a5b5ff6c0fed125c7dccb8fc82b0866cb0eb1efb3e2"
+  },
+  "outputs": {
+    "svg/01-01.svg": "658f93c47147cb7606d65912842fb0f7a21f3b97cc07ce91739d6268a4648577",
+    "svg/01-02.svg": "656239279982ebe067d5e9310c61e6144029a51ed2a10638081a8f3975d16322",
+    "svg/01-03.svg": "a22aaa87c5845c0d9b204bd13f1b2329564f1e359a0aff3a20216116607d9e1f",
+    "svg/01-04.svg": "19c5fa0d36463ca847be2d9da43c538c59cdecdde2823b2bef38ab9fc64a3793",
+    "svg/02-01.svg": "6e03d3da12661a964b619a3bd9044f4c79c7589aac19f9d362ce860690d85ef1",
+    "svg/02-02.svg": "d57f4ece3390d2a8c40aa3eccbb45dcf264ffcbf54f4affa64071f2e6d9a36b4",
+    "svg/02-03.svg": "d2fa26ce645d2eecdb94de2e6cbddec090df5b510fcf78a9d0a23d834a1403ef",
+    "svg/02-04.svg": "29a7c87db4639062b6abf1c6c57ac3972c849748f0c9b2399ebd5c520a274394",
+    "svg/03-01.svg": "42135a982c6baa2a147c86f18b59984d7d1b0cd43b8de307976dd58557f8ebdc",
+    "svg/03-02.svg": "42651cf8131591c8b510a873513e8cc55888df12d2852edcc1fd3f6a3c2ebb70",
+    "svg/03-03.svg": "9b2b9e630ea4a485f704a3c1ebc9b3607a92bb0bac287fb3aad2a378fac96cd9",
+    "svg/03-04.svg": "56b058c78facb46441ff53b7ef2717bfc5ce521e043ada82cf9ed53c0053924e",
+    "svg/04-01.svg": "189c2a97d0c9e44bd1f6b944d8f64977eb02bc516a7c4532e4dc2aeee7c8fa67",
+    "svg/04-02.svg": "9338ce73ae12a82f7255a4ed748b9118fa4868dc8ef73acd1b17cf58153d4702",
+    "svg/04-03.svg": "96ee6da4eb86443e68f6dd0a60123a1e2b02949b36b97feafc7fc4cfaf76433d",
+    "svg/04-04.svg": "6e8042b144d2477e44df2483e1c7b2eeb61fb559cbf72681c4ab2cb3511bdfda",
+    "svg/05-01.svg": "459dbc5efc9e0638c8e4911eb716d4233fc4eaf31ef2cbdfe5b78f6fee699bf2",
+    "svg/05-02.svg": "b4a94b16699136929ad981b0e52b4cd7f424c0415d4f8edf05ebec169df8ca5c",
+    "svg/05-03.svg": "8ea88444de9f68e7b3fc6b760ad245163d73d1a2c8f15fec261dc254394d18e0",
+    "svg/05-04.svg": "f03af799e78c8997cd48b5ca1d3c7f0e204d0341ca230fae85b63f31b09c182f",
+    "assets/atlas.css": "19e36e93cf1c2c21a31fc2e418d9996368a06329e30d2023774514ad627f8ae9",
+    "assets/atlas.js": "b801b088736cd310f9df0a8d74cd163412bd53774dc11d385faa706c2d9f87b3",
+    "index.html": "0a3197024b6e88baa30d518b6e609658f2603e30a6468c01f752badcb68b9f73",
+    "01.html": "e6708b9ce7a5ccd4d822e918325074668b54f804868f6a4ab877d9c4b40a5ecb",
+    "02.html": "aa99e22d0f9184558cf38486e68e1d569a6bfa4a5bce96e673a6031dee310a17",
+    "03.html": "eca1d3a4ead7288bd9f6f28ab142a1699b4e01a17175537f7bb9d8805af3a4d9",
+    "04.html": "78484b6f4fba635c8ad51122448f51fe3954eebd48128ffac17710b9597bfa72",
+    "05.html": "043cd5e27c0770238b453f75ea9b4f84768c94ad9f86a80d27353550241628df"
+  },
+  "diagrams": [
+    {
+      "id": "01-01",
+      "source": "01-系统全景与管理入口.md",
+      "title": "1. 进程与业务边界",
+      "svg": "svg/01-01.svg",
+      "width": 1495.4375,
+      "height": 598
+    },
+    {
+      "id": "01-02",
+      "source": "01-系统全景与管理入口.md",
+      "title": "2. 初始化与健康门禁",
+      "svg": "svg/01-02.svg",
+      "width": 987.01171875,
+      "height": 1265.828125
+    },
+    {
+      "id": "01-03",
+      "source": "01-系统全景与管理入口.md",
+      "title": "3. 登录、两步验证与刷新",
+      "svg": "svg/01-03.svg",
+      "width": 789.5390625,
+      "height": 1504.609375
+    },
+    {
+      "id": "01-04",
+      "source": "01-系统全景与管理入口.md",
+      "title": "4. 授权与前端交互",
+      "svg": "svg/01-04.svg",
+      "width": 893.0234375,
+      "height": 1882.03125
+    },
+    {
+      "id": "02-01",
+      "source": "02-网关请求与内容安全.md",
+      "title": "1. 有界输入队列与正文责任",
+      "svg": "svg/02-01.svg",
+      "width": 1732.8046875,
+      "height": 2157.28125
+    },
+    {
+      "id": "02-02",
+      "source": "02-网关请求与内容安全.md",
+      "title": "2. 三协议准入与可派发门禁",
+      "svg": "svg/02-02.svg",
+      "width": 1452.02734375,
+      "height": 2993.046875
+    },
+    {
+      "id": "02-03",
+      "source": "02-网关请求与内容安全.md",
+      "title": "3. 内容安全与实际能力",
+      "svg": "svg/02-03.svg",
+      "width": 934.0390625,
+      "height": 1490.03125
+    },
+    {
+      "id": "02-04",
+      "source": "02-网关请求与内容安全.md",
+      "title": "4. SSE 所有权、取消与经济终态",
+      "svg": "svg/02-04.svg",
+      "width": 780.015625,
+      "height": 2056.046875
+    },
+    {
+      "id": "03-01",
+      "source": "03-供给接入与调度.md",
+      "title": "1. 企业工作区到可用供给",
+      "svg": "svg/03-01.svg",
+      "width": 640.0390625,
+      "height": 1488.015625
+    },
+    {
+      "id": "03-02",
+      "source": "03-供给接入与调度.md",
+      "title": "2. 生产路由：冻结候选，再重验",
+      "svg": "svg/03-02.svg",
+      "width": 852,
+      "height": 1909
+    },
+    {
+      "id": "03-03",
+      "source": "03-供给接入与调度.md",
+      "title": "3. 原生额度观测与新鲜度",
+      "svg": "svg/03-03.svg",
+      "width": 953.58203125,
+      "height": 2314.625
+    },
+    {
+      "id": "03-04",
+      "source": "03-供给接入与调度.md",
+      "title": "4. 订阅与本地推理供给",
+      "svg": "svg/03-04.svg",
+      "width": 745.015625,
+      "height": 622
+    },
+    {
+      "id": "04-01",
+      "source": "04-额度计价与成本账本.md",
+      "title": "1. 三类事实与估值",
+      "svg": "svg/04-01.svg",
+      "width": 1642.03125,
+      "height": 340
+    },
+    {
+      "id": "04-02",
+      "source": "04-额度计价与成本账本.md",
+      "title": "2. 预留到结算或 unknown",
+      "svg": "svg/04-02.svg",
+      "width": 837.0390625,
+      "height": 1200.03125
+    },
+    {
+      "id": "04-03",
+      "source": "04-额度计价与成本账本.md",
+      "title": "3. 在线与后台的锁责任",
+      "svg": "svg/04-03.svg",
+      "width": 548.90625,
+      "height": 1156.8125
+    },
+    {
+      "id": "04-04",
+      "source": "04-额度计价与成本账本.md",
+      "title": "4. 治理、周期与实际成本关闭",
+      "svg": "svg/04-04.svg",
+      "width": 821.0078125,
+      "height": 1281.46875
+    },
+    {
+      "id": "05-01",
+      "source": "05-后台任务与运营闭环.md",
+      "title": "1. latest-only 领取与租约",
+      "svg": "svg/05-01.svg",
+      "width": 966.16796875,
+      "height": 1919.609375
+    },
+    {
+      "id": "05-02",
+      "source": "05-后台任务与运营闭环.md",
+      "title": "2. 审计投递、spool 与投影",
+      "svg": "svg/05-02.svg",
+      "width": 905.578125,
+      "height": 1159.171875
+    },
+    {
+      "id": "05-03",
+      "source": "05-后台任务与运营闭环.md",
+      "title": "3. 运营闭环及业务结果",
+      "svg": "svg/05-03.svg",
+      "width": 918.265625,
+      "height": 1320.015625
+    },
+    {
+      "id": "05-04",
+      "source": "05-后台任务与运营闭环.md",
+      "title": "4. 运行与故障恢复",
+      "svg": "svg/05-04.svg",
+      "width": 929.53515625,
+      "height": 1727.03125
+    }
+  ]
+}

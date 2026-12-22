@@ -1,0 +1,40 @@
+{
+  "accountHealth": {
+    "title": "账号健康配置",
+    "description": "本企业所有账号共用一份策略；各账号独立记录失败和冷却状态。",
+    "back": "返回账号列表",
+    "enabled": "启用账号健康保护",
+    "enabledHelp": "关闭后使用原有账号可用性检查。",
+    "notConfigured": "尚未配置：以下为初始建议值，保存后才对本企业生效。",
+    "advanced": "高级配置",
+    "saveHelp": "修改后从后续请求生效，无需重启；策略变化会重新观察账号健康状态。已发出的请求按原策略完成。",
+    "saved": "企业账号健康配置已保存",
+    "loadFailed": "读取配置失败，请重试",
+    "saveFailed": "保存失败，请重试",
+    "conflict": "配置已变更或无法读取，请刷新后重新编辑。",
+    "invalidNumbers": "请在各字段允许范围内填写整数。",
+    "invalidDurations": "请检查时间关系：最大冷却须覆盖各类冷却；保留时间须覆盖最大冷却、重置间隔和试探时长；读写超时须小于试探时长的三分之一。",
+    "fields": {
+      "failure_threshold": "连续失败次数",
+      "failure_window_seconds": "失败计数重置间隔（秒）",
+      "cooldown_seconds": "普通故障冷却（秒）",
+      "rate_limit_seconds": "429 默认冷却（秒）",
+      "auth_cooldown_seconds": "401 冷却（秒）",
+      "max_cooldown_seconds": "最大冷却时间（秒）",
+      "probe_lease_seconds": "恢复试探占用时长（秒）",
+      "redis_timeout_ms": "健康状态读写超时（毫秒）",
+      "state_retention_seconds": "健康状态保留时间（秒）"
+    },
+    "help": {
+      "failure_threshold": "连接或读写故障、408、5xx 达到此次数后暂停使用账号；成功后清零。",
+      "failure_window_seconds": "相邻两次失败超过此间隔，重新计数。",
+      "cooldown_seconds": "达到失败阈值后的暂停时间。",
+      "rate_limit_seconds": "优先采用上游 Retry-After；缺失或无效时采用此值。",
+      "auth_cooldown_seconds": "认证失败后暂停使用账号的时间，不改变手动启停状态。",
+      "max_cooldown_seconds": "限制上游 Retry-After；不得小于上述三种冷却时间。",
+      "probe_lease_seconds": "冷却结束仅允许一个真实请求试探恢复；请求执行期间自动续期。",
+      "redis_timeout_ms": "超过此时间则跳过本次健康状态读写，继续原有账号检查。",
+      "state_retention_seconds": "须覆盖最大冷却时间、计数重置间隔和试探占用时长。"
+    }
+  }
+}

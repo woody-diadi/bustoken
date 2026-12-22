@@ -1,0 +1,12 @@
+{
+  "protocolHeaders": {
+    "title": "Protocol capability headers",
+    "help": "Disabled by default. Only client-requested capability tokens on this allowlist reach the upstream. Listing tokens does not enable every capability on every request.",
+    "openaiBeta": "Allowed OpenAI beta tokens",
+    "anthropicBeta": "Allowed Anthropic beta tokens",
+    "tokensPlaceholder": "Press Enter after each token; up to 16 tokens of 128 ASCII characters each",
+    "session": "Enable isolated session identity",
+    "conversation": "Enable isolated conversation identity",
+    "identityHelp": "Session and conversation identities are derived with enterprise and key isolation. Organization, project, credentials and the Anthropic version still come from authorized supplier configuration."
+  }
+}

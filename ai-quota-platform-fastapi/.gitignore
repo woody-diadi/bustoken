@@ -1,0 +1,118 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+.Python
+venv/
+env/
+ENV/
+.env
+
+# Flask/Python specific
+instance/
+.webassets-cache
+
+# Node.js / Vue
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Database
+*.sqlite3
+*.db
+*.db-journal
+var/backups/
+var/archive/
+var/secrets/
+
+# Test artifacts
+test/report/
+test/*.db
+test/*.db-journal
+test/unit/*.db
+test/unit/*.db-journal
+test/integration/*.db
+test/integration/*.db-journal
+test/security/*.db
+test/security/*.db-journal
+
+# Coverage
+.coverage
+coverage/
+test/coverage/
+
+# Migration scripts temp files
+scripts/error_messages.txt
+scripts/migration_report.txt
+
+# Docker
+.docker/
+
+# R01 local regression reports, measurement data and disposable type-check copies.
+/var/r01-*
+# R02 输入边界的本地测试和验证证据。
+/var/r02-*
+/var/assets/style.css
+
+# R03 本地备份恢复验收报告。
+/var/r03-*
+
+# R04 本地健康检查验收报告不提交。
+/var/r04-*
+
+# R05 local capacity/recovery reports and offline systemd render examples.
+/var/r05-*
+
+# R06 local OA transaction regression evidence.
+/var/r06-*
+
+# R07 local precision/upgrade reports and disposable verification artifacts.
+/var/r07-*
+
+# R08 dependency-resolution environments and verification reports are local only.
+/var/r08-*
+
+# R09 本地验收报告与临时证据不进入发布源码。
+/var/r09-*
+
+# 本地发布加固的私有扫描结果、制品与测试证据。
+/var/local-hardening/
+
+# 本地授权和对账上传属于运行数据，不能进入源码发行包。
+/license.key
+/uploads/
+
+# MySQL 一次性验证输出与类型检查副本不属于发布源码。
+/var/mysql*
+/var/check_mysql*_baseline.py
+/var/run_mysql*_owned.py
+/var/quota_eq_mypy/
+# 审计导出包含运行数据，由受控归档保留。
+/var/audit-compliance-reports/
+
+# Business-timezone regression logs and disposable fixtures.
+/var/timezone-*
+
+# PAYG browser evidence and local package-download cache are verification artifacts.
+/var/payg-browser/
+/var/payg-npm-cache/
+# 订阅容量浏览器截图属于本地验证证据，不随发布源码交付。
+/var/subscription-capacity-browser/

@@ -1,0 +1,32 @@
+{
+  "operationHistory": {
+    "title": "Operation History",
+    "action": "Action",
+    "operator": "Operator",
+    "enterprise": "Enterprise",
+    "timeRange": "Time Range",
+    "all": "All",
+    "startDate": "Start date",
+    "endDate": "End date",
+    "operationTime": "Operation Time",
+    "actionType": "Action Type",
+    "resourceType": "Resource Type",
+    "comment": "Comment",
+    "ipAddress": "IP Address",
+    "compare": "Compare",
+    "compareTitle": "Operation Comparison",
+    "before": "Before",
+    "after": "After",
+    "difference": "Difference",
+    "loadFailed": "Failed to load operation history",
+    "diffFailed": "Failed to load comparison data",
+    "actions": {
+      "quotaAssign": "Assign Quota",
+      "quotaUpdate": "Adjust Quota",
+      "userCreate": "Create User",
+      "userUpdate": "Update User",
+      "configUpdate": "Update Configuration"
+    },
+    "noPrevious": "There is no previous record to compare."
+  }
+}

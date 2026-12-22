@@ -1,0 +1,53 @@
+{
+  "cacheAnalytics": {
+    "title": "Cache diagnostics · entire time window",
+    "scopeHelp": "Uses the enterprise, time, provider, department, project and request filters above. Counts the full window by attempt preparation time (up to 31 days), independently of pagination and the usage-quality filter. Query again after changing filters. Collection identifies the stable enterprise model; the exact remote model is the upstream deployment name, not the requested client alias.",
+    "accessKey": "Access key",
+    "protocol": "Protocol",
+    "model": "Actual upstream model (exact match)",
+    "status": "Attempt status",
+    "evidence": "Cache evidence",
+    "observations": {
+      "known": "Known",
+      "unknown": "Unknown",
+      "hit": "Known with cache reads",
+      "miss": "Known with zero cache reads"
+    },
+    "query": "Query cache diagnostics",
+    "needsQuery": "Choose filters and query. Historical records without native evidence remain unknown.",
+    "invalidWindow": "Choose a valid start and exclusive end, spanning no more than 31 days.",
+    "window": "Window (exclusive end)",
+    "attemptTitle": "All upstream attempts",
+    "requestTitle": "Deduplicated logical requests",
+    "requestHelp": "Counts each request once. It is known only when its global final attempt is selected, the request is fully accounted and cache evidence is complete. Accounting corrections do not add requests.",
+    "requestCoverage": "Known request coverage",
+    "requestCounts": "Known / unknown / all requests",
+    "requestHitRatio": "Cache hit ratio among known requests",
+    "hitRequests": "Known requests reading at least one cached token",
+    "statuses": {
+      "prepared": "Prepared",
+      "dispatching": "Dispatching",
+      "succeeded": "Succeeded",
+      "failed_pre_first_byte": "Failed before first byte",
+      "failed_post_first_byte": "Failed after first byte",
+      "partial": "Partial",
+      "unknown_usage": "Unknown usage",
+      "cancelled": "Cancelled"
+    },
+    "readField": "Upstream cache-read field",
+    "writeField": "Upstream cache-write field",
+    "writeTokens": "Confirmed cache-write tokens",
+    "present": "Reported",
+    "absent": "Not reported",
+    "unknownField": "Native evidence unknown",
+    "diagnosticsTitle": "Diagnostic evidence and timing",
+    "diagnosticsHelp": "Anonymous account groups are not upstream cache domains. Prefix identities cover static instructions/tools, not the full upstream cache key. First-content latency is available only for a stream with an observed text/tool delta; unknown values are shown as —.",
+    "selectionMs": "Account selection (ms)",
+    "ttftMs": "First content (ms)",
+    "sessionIdentity": "Session correlation",
+    "prefixIdentity": "Static-prefix correlation",
+    "accountIdentity": "Anonymous account group",
+    "collection": "Stable model collection",
+    "actualPool": "Actual target account pool"
+  }
+}

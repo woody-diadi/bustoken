@@ -1,0 +1,91 @@
+name: bustoken checks
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bustoken-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+    working-directory: ai-quota-platform-fastapi
+
+env:
+  DEBUG: "true"
+  PYTHONUTF8: "1"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+jobs:
+  static-build:
+    # Stable name for a target-repository required check.
+    # This is deliberately not named "release" or "full CI".
+    name: bustoken / static-build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: "24.22.1"
+          package-manager-cache: false
+
+      - name: Install locked tools
+        run: |
+          python -m venv var/local-hardening/ci-env
+          var/local-hardening/ci-env/bin/python -m pip install --require-hashes -r requirements-dev.txt
+          npm --prefix frontend ci --ignore-scripts
+          npm --prefix docs ci --ignore-scripts
+
+      - name: Check Python dependencies and syntax
+        run: |
+          var/local-hardening/ci-env/bin/python -m pip check
+          var/local-hardening/ci-env/bin/python -m compileall -q app tools ci test
+
+      - name: Run existing lint and typing commands
+        run: |
+          var/local-hardening/ci-env/bin/python -m ruff check app tools/release_support.py tools/release_check.py tools/audit_source.py tools/audit_dependencies.py ci/github_actions.py test/support/recovery_mysql.py test/support/redis_server.py
+          var/local-hardening/ci-env/bin/python -m mypy app
+
+      - name: Check schema and seed contracts
+        run: |
+          var/local-hardening/ci-env/bin/python tools/render_schema.py --check
+          var/local-hardening/ci-env/bin/python tools/validate_seed_sql.py
+
+      - name: Check release metadata
+        run: var/local-hardening/ci-env/bin/python tools/check_release_version.py
+
+      - name: Check source material
+        run: var/local-hardening/ci-env/bin/python tools/audit_source.py
+
+      - name: Run licensing and release-tooling regressions
+        run: |
+          var/local-hardening/ci-env/bin/python -m pytest test/unit/test_licensing_p0.py test/unit/test_licensing_p1.py test/unit/test_licensing_p2.py test/unit/test_licensing_sla.py test/unit/test_licensing_connections.py test/unit/test_compiled_distribution.py test/unit/test_release_hardening_tools.py test/unit/test_github_actions.py -q -o addopts=
+
+      - name: Check frontend licensing
+        run: npm --prefix frontend run smoke:licensing
+
+      - name: Check documentation
+        run: node docs/build.mjs --check
+
+      - name: Build frontend
+        run: npm --prefix frontend run build
+
+      - name: State check coverage
+        run: |
+          printf '%s\n' 'Static/build, licensing and documentation checks passed.' 'Full backend, browser, external integrations and release acceptance require separate validation.' >> "$GITHUB_STEP_SUMMARY"

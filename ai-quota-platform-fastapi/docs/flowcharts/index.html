@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bustoken 当前 Python 运行图册 · Bustoken</title><link rel="stylesheet" href="assets/atlas.css"><script src="assets/atlas.js" defer></script></head><body><header><a href="index.html"><strong>BUSTOKEN · 项目逻辑流程图册</strong></a><p>2026-12-22 · 后端 app 目录 Git 树 19d1cb6b12e5 · 20 幅矢量图 · 离线可读</p></header><div class="layout"><aside><nav><a class="active" href="index.html">图册总目录</a><a href="01.html">01-系统全景与管理入口</a><a href="02.html">02-网关请求与内容安全</a><a href="03.html">03-供给接入与调度</a><a href="04.html">04-额度计价与成本账本</a><a href="05.html">05-后台任务与运营闭环</a><a class="section" href="#阅读边界">阅读边界</a><a class="section" href="#五个专题">五个专题</a><a class="section" href="#三条不能误读的边界">三条不能误读的边界</a><a class="section" href="#维护与验证">维护与验证</a></nav></aside><main><h1 id="bustoken-当前-python-运行图册">Bustoken 当前 Python 运行图册</h1><p><strong>简体中文</strong> | <a href="en/README.md">English</a></p>
+<p><strong>20 幅图，5 个专题；当前版本 1.12.10，2026-10-31 核对。网站与图册共用 <code>documentation.json</code> 的参考基线和契约哈希；业务验收边界见<a href="../../../SUPPORT.md">维护指南</a>。</strong></p>
+<p>打开<a href="index.html">离线图册</a>。本图册覆盖五角色、鉴权、计价配置、请求内材料复用、锁意图、Responses 续接与缓存诊断；图数不等于逐个覆盖所有分支。正常升级最低基线为已核验的五角色 1.12.10，保留数据、Redis、日志与私有配置；旧布局不得借用历史 SQL 链自动迁移。一次性内测清库使用独立 reset 入口，见<a href="../operations/linux-deploy.md">部署指南</a>和 <a href="../sql/README.md">SQL 说明</a>。</p>
+<h2 id="阅读边界">阅读边界</h2><p>图册验证包含源码核对、图形渲染及摘要检查；业务测试结果见当前项目状态。图册不代表已部署。参数取 <a href="../../app/core/config.py">config.py</a> 与公开 <a href="../../.env.example">.env.example</a> 的默认值，未读取私有 .env；运行时覆盖和历史测量参数另查部署证据。默认输入准备并发 8、等待 32、排队最多 15 秒<strong>按进程</strong>生效，不是全站限额或最大完整流数。</p>
+<h2 id="五个专题">五个专题</h2><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>专题</th>
+<th align="right">图数</th>
+<th>当前内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="01.html">01 系统全景与管理入口</a></td>
+<td align="right">4</td>
+<td>进程与领域、启动探针、登录刷新、授权与页面</td>
+</tr>
+<tr>
+<td><a href="02.html">02 网关请求与内容安全</a></td>
+<td align="right">4</td>
+<td>8+32 输入队列、协议准入、安全、SSE 所有权及终态</td>
+</tr>
+<tr>
+<td><a href="03.html">03 供给接入与调度</a></td>
+<td align="right">4</td>
+<td>工作区发布、生产候选、额度观测、本地推理及订阅</td>
+</tr>
+<tr>
+<td><a href="04.html">04 额度计价与成本账本</a></td>
+<td align="right">4</td>
+<td>三账、冻结与结算、事务锁责任、治理/周期/对账</td>
+</tr>
+<tr>
+<td><a href="05.html">05 后台任务与运营闭环</a></td>
+<td align="right">4</td>
+<td>Poller 领取、审计投影、运营任务、恢复与发布</td>
+</tr>
+</tbody></table></div>
+<p>每图后附直接源码。供给、普通订阅、容量估算及完整计费快照继续保留；额度采集已统一为公共 HTTP 查询，路由只读取显式启用的企业集合目标。仓库链接会随工作区变化，复核历史证据时使用 <code>git show &lt;基线&gt;:&lt;路径&gt;</code>。图将同类 CRUD 合并为业务门禁，不声称逐个覆盖所有条件分支。</p>
+<h2 id="三条不能误读的边界">三条不能误读的边界</h2><ol>
+<li>原生供应观测、内部 QUOTA-EQ 和实际货币成本独立；供应商余额不等于内部额度。</li>
+<li>无用量或断开不是“没有消费”；缺乏明确无消费证据时保留 unknown 责任，恢复不能重复派发或重复结算。</li>
+<li>当前输出安全审核能力关闭；独立 SupplyScheduler 的评分/等待组件不能冒充生产网关已接入流程。生产按冻结候选与当前状态复核运行。</li>
+</ol>
+<h2 id="维护与验证">维护与验证</h2><p>保留 <code>render.mjs</code>、固定 package/lock、<code>assets/</code> 和依赖。编辑源图前核对源码；与文档 metadata 基线一致后重建，再检查。旧 SVG 不属于新清单时，只在已归档且哈希一致后移除。</p>
+<pre><code># 使用现有固定依赖渲染离线图；不启动应用或数据库。
+node render.mjs
+# 校验源、渲染器、metadata、HTML 与 SVG 摘要。
+node render.mjs --check</code></pre><p>浏览器位置可由 <code>FLOWCHART_BROWSER</code> 指定；不需要在线 CDN。构建和 check 是文档检查，不是业务验收。返回<a href="../README.md">文档中心</a>。</p>
+<footer>后端 app 目录 Git 树 19d1cb6b12e53df9052c5a3c15bc0eaa39b70d1e。静态源码核对；业务与部署测试结果另行记录。<br><a href="README.md">本页 Markdown 源文档</a> · <a href="manifest.json">图形与文件校验清单</a></footer></main></div></body></html>

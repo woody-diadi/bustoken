@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>部署与启用 · Deployment | Bustoken</title><link rel="stylesheet" href="assets/docs.css"><script src="assets/docs.js" defer></script></head><body><a class="skip-link" href="#main">跳到正文 / Skip to content</a><header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">B</span>Bustoken <span class="brand-caption">DOCS</span></a><div class="top-actions"><span class="version">v1.12.10</span><button id="language-toggle" type="button" aria-label="Switch language">English</button><button id="print-page" type="button" data-zh="打印" data-en="Print">打印</button></div></header><div class="layout"><aside><details class="navigation" open><summary data-zh="文档导航" data-en="Navigation">文档导航</summary><label class="search-label" for="doc-search" data-zh="查找页面或章节" data-en="Find page or section">查找页面或章节</label><input id="doc-search" type="search" autocomplete="off" placeholder="搜索 / Search"><nav aria-label="Documentation"><a class="page-link" href="overview.html" data-zh="项目说明" data-en="Overview">项目说明</a>
+<a class="page-link" href="manual.html" data-zh="用户手册" data-en="User manual">用户手册</a>
+<a class="page-link active" href="deploy.html" data-zh="部署与启用" data-en="Deployment" aria-current="page">部署与启用</a>
+<a class="page-link" href="update.html" data-zh="正常手动升级" data-en="Normal manual updates">正常手动升级</a>
+<a class="page-link" href="dev.html" data-zh="开发指南" data-en="Development">开发指南</a>
+<a class="page-link" href="architecture.html" data-zh="架构设计" data-en="Architecture">架构设计</a>
+<a class="page-link" href="db.html" data-zh="数据库设计" data-en="Database">数据库设计</a>
+<a class="page-link" href="api.html" data-zh="API 接口" data-en="API reference">API 接口</a>
+<a class="page-link" href="security.html" data-zh="安全与运营" data-en="Security">安全与运营</a></nav><div class="section-heading" data-zh="本页目录" data-en="On this page">本页目录</div><div class="section-links" data-language="zh"><a class="section-link depth-2" href="#zh-新环境安装">新环境安装</a><a class="section-link depth-2" href="#zh-正常升级">正常升级</a><a class="section-link depth-2" href="#zh-图片与二维码依赖">图片与二维码依赖</a><a class="section-link depth-2" href="#zh-服务与分流">服务与分流</a><a class="section-link depth-2" href="#zh-大批量导出的邮件配置">大批量导出的邮件配置</a></div><div class="section-links" data-language="en" hidden><a class="section-link depth-2" href="#en-image-and-qr-dependencies">Image and QR dependencies</a><a class="section-link depth-2" href="#en-email-setup-for-large-exports">Email setup for large exports</a></div></details></aside><main id="main" tabindex="-1"><article class="doc-panel" data-language="zh"><h1 id="zh-bustoken-部署与日常更新">bustoken 部署与日常更新</h1>
+<p><strong>简体中文</strong> | <a href="deploy.html?lang=en">English</a></p>
+<p>运行环境为 Python 3.12+、MySQL 8.0+ 和 Redis，原生部署目标为 Ubuntu 24.04。当前版本 <strong>1.12.10</strong>。</p>
+<h2 id="zh-新环境安装">新环境安装</h2>
+<p>按 <a href="../operations/linux-deploy.md">Linux 安装指南</a> 准备私有配置、空应用库和空 Redis DB，使用当前 full/seed 与正式管理员引导。<code>deploy.sh --mode install</code> 只用于空环境。</p>
+<h2 id="zh-正常升级">正常升级</h2>
+<p><a href="update.html?lang=zh">手工正常升级</a>说明固定目标、只读预览和验收。<code>deploy.sh</code> 默认 <code>upgrade</code>，要求已核验的 1.12.10+ 五角色基线，保留用户、业务数据、Redis、日志、配置和路径。同结构更新不重放 full/seed；预检失败不授权清库。</p>
+<h2 id="zh-图片与二维码依赖">图片与二维码依赖</h2>
+<p>当前环境使用 <code>pyvips</code>、<code>pyvips-binary</code> 和 <code>qrcode</code> 的 PyPNG 后端。目标机须能安装锁定的原生 wheel。Linux 部署在停服前准备依赖并试运行图片编解码和二维码生成。正常升级会从应用专用虚拟环境清理已退役的图片依赖，保留原有素材和验证器绑定。</p>
+<p>完成手工安装后，在应用目录使用该虚拟环境的 Python 运行 <code>python -I tools/prepare_runtime_wheels.py --verify</code>。检查失败时，先核实目标平台和依赖，参见 <a href="../operations/linux-deploy.md">Linux 部署准备</a>。</p>
+<h2 id="zh-服务与分流">服务与分流</h2>
+<p>management、gateway、audit、audit-consumer 和 Poller 分别运行，HTTP worker 不消费后台任务。参考<a href="../operations/linux-deploy.md#五角色与-nginx">五角色与 Nginx</a>配置管理、模型网关、审计查询和静态前端分流。保留既有服务账号、目录权限、证书和域名。</p>
+<p>手工完成当前安装后可通过 <code>verify-current</code> 实测核验，显式 <code>--record</code> 才登记。备份与恢复见<a href="../operations/backup-recovery.md">恢复指南</a>，运行探针见<a href="../operations/health-checks.md">健康检查</a>。</p>
+<h2 id="zh-大批量导出的邮件配置">大批量导出的邮件配置</h2>
+<p>用量、审计日志和合规报告的手动导出以 100,000 条为固定分界。第 100,001 条起改为邮件投递整个结果。上线前按以下步骤核验。</p>
+<ol>
+<li>为企业启用带有效凭据的 SMTP 渠道，并确认申请人的账号已绑定邮箱。手动导出使用该企业符合条件且编号最小的渠道，收件人取自申请人账号。定时用量导出使用计划指定的渠道及其收件人。</li>
+<li>检查 Poller 心跳、临时目录可写性和剩余空间。定时导出目录 <code>EXPORT_OUTPUT_DIRECTORY</code> 默认为 <code>uploads/exports</code>。多机部署时，管理服务与 Poller 须能访问同一份合规报告，目录由 <code>AUDIT_COMPLIANCE_REPORT_ROOT</code> 指定。导出文件和报告目录应位于公开静态目录之外。</li>
+<li><code>EXPORT_MAX_FILE_BYTES</code> 默认 64 MiB，<code>EXPORT_MAX_ATTACHMENT_BYTES</code> 默认 10 MiB。ZIP 超过单个附件上限时按顺序分卷，每封邮件一卷，最多 100 卷。为邮件编码预留空间。调大附件上限不会改变 100,000 条的分界。</li>
+<li>在隔离环境用测试邮箱按<a href="../operations/integration-acceptance.md">验收规程</a>核对收件人、分卷和解压后的行数。若状态为 <code>unconfirmed</code>，先按任务编号检查邮件日志和实际收件，再决定是否重新导出。</li>
+</ol>
+</article><article class="doc-panel" data-language="en" hidden><h1 id="en-bustoken-deployment">bustoken Deployment</h1>
+<p><a href="deploy.html?lang=zh">简体中文</a> | <strong>English</strong></p>
+<p>Version <strong>1.12.10</strong> requires Python 3.12+, MySQL 8.0+ and Redis. The native deployment target is Ubuntu 24.04.</p>
+<p>For a fresh installation, follow the <a href="../en/operations/linux-deploy.md">Linux guide</a> with private configuration, an empty application database and an empty Redis DB. Apply the current full schema and production seed, then bootstrap the administrator. <code>deploy.sh --mode install</code> is only for empty environments.</p>
+<p><a href="update.html?lang=en">Normal updates</a> require a verified 1.12.10+ five-role installation and preserve users, business data, Redis state, logs, configuration and original paths. The default mode is <code>upgrade</code>. Never replay full/seed on an existing database or use a reset to bypass a failed preflight.</p>
+<h2 id="en-image-and-qr-dependencies">Image and QR dependencies</h2>
+<p>The runtime uses <code>pyvips</code>, <code>pyvips-binary</code> and the PyPNG backend for <code>qrcode</code>. The host must support the pinned native wheel. Linux deployment prepares dependencies and exercises image codecs and QR generation before stopping services. A normal upgrade removes the retired image package from the dedicated application environment. Existing assets and authenticator bindings are preserved.</p>
+<p>After manual installation, run <code>python -I tools/prepare_runtime_wheels.py --verify</code> from the application directory with its virtual environment active. If verification fails, check platform support and dependencies in the <a href="../en/operations/linux-deploy.md">Linux guide</a>.</p>
+<p>Run management, gateway, audit, audit-consumer and Poller separately; HTTP workers do not consume background jobs. Configure <a href="../en/operations/linux-deploy.md#five-roles-and-nginx">five-role routing</a>, service accounts, directory permissions, certificates and static files for the actual host.</p>
+<p>After a manual installation, <code>verify-current</code> verifies the running layout; only explicit <code>--record</code> records it. See <a href="../en/backup-recovery.md">recovery</a> and <a href="../en/health-checks.md">health checks</a>.</p>
+<h2 id="en-email-setup-for-large-exports">Email setup for large exports</h2>
+<p>Interactive usage, audit log and compliance exports use a fixed threshold of 100,000 records. At 100,001 records the entire result goes by email. Check the following before enabling delivery.</p>
+<ol>
+<li>Enable an enterprise SMTP channel with valid credentials and verify the requester&#39;s account email. Interactive exports use the eligible channel with the lowest ID in the enterprise and the requester&#39;s address. Scheduled usage exports use the channel and recipient configured for the schedule.</li>
+<li>Check Poller health, writable temporary storage and free space. <code>EXPORT_OUTPUT_DIRECTORY</code> defaults to <code>uploads/exports</code> for scheduled exports. On separate hosts, management and the Poller need access to the same compliance reports via <code>AUDIT_COMPLIANCE_REPORT_ROOT</code>. Keep exports and reports outside public static directories.</li>
+<li><code>EXPORT_MAX_FILE_BYTES</code> defaults to 64 MiB and <code>EXPORT_MAX_ATTACHMENT_BYTES</code> to 10 MiB. A ZIP above the attachment limit is split into up to 100 numbered parts, one per message. Leave room for message encoding. Changing these byte limits does not change the row threshold.</li>
+<li>Use the <a href="../en/operations/integration-acceptance.md">acceptance procedure</a> with an isolated mailbox to verify the recipient, all parts and the extracted row count. For <code>unconfirmed</code> jobs, check mail logs and the mailbox using the job ID before requesting another export.</li>
+</ol>
+</article><footer><span data-zh="后端 app 目录 Git 树" data-en="Backend app Git tree">后端 app 目录 Git 树</span> <code>19d1cb6b12e5</code><p><span data-zh="文档核对日期" data-en="Documentation reviewed on">文档核对日期</span> 2026-12-22</p><p data-zh="正文以 Markdown 维护 · 本站可离线阅读" data-en="Maintained in Markdown · Available offline">正文以 Markdown 维护 · 本站可离线阅读</p></footer></main></div></body></html>

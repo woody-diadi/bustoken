@@ -1,0 +1,1 @@
+{"notifications":{"emailHelp":"邮件通知使用平台统一的 SMTP 配置，企业只需配置收件人。如需修改 SMTP 配置，请联系管理员在系统设置中配置。","dingtalkHelp":"请在钉钉群设置中添加自定义机器人，获取 Webhook 地址。如需安全验证，可选择加签方式并填写密钥。","feishuHelp":"请在飞书群设置中添加自定义机器人，获取 Webhook 地址。如需安全验证，可选择签名校验方式并填写密钥。","wecomHelp":"请在企业微信群聊中添加群机器人，获取 Webhook 地址。","customHelp":"系统将向该接口发送 POST 请求，Body 格式为 {\"message\": \"通知内容\"}。可用于对接企业内部系统或其他支持 Webhook 的平台。"}}

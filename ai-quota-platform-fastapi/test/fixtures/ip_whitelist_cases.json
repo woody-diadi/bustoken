@@ -1,0 +1,15 @@
+[
+  {"id": "ipv4", "input": "192.0.2.1", "submitted": ["192.0.2.1"], "expected_ips": ["192.0.2.1"]},
+  {"id": "ipv4-cidr-host-bits", "input": " 192.0.2.129/24 ", "submitted": ["192.0.2.129/24"], "expected_ips": ["192.0.2.0/24"]},
+  {"id": "ipv4-single-address-prefix", "input": "192.0.2.1/32", "submitted": ["192.0.2.1/32"], "expected_ips": ["192.0.2.1"]},
+  {"id": "ipv6", "input": "2001:0DB8:0:0:0:0:0:1", "submitted": ["2001:0DB8:0:0:0:0:0:1"], "expected_ips": ["2001:db8::1"]},
+  {"id": "ipv6-single-address-prefix", "input": "2001:db8::1/128", "submitted": ["2001:db8::1/128"], "expected_ips": ["2001:db8::1"]},
+  {"id": "mapped-ipv6", "input": "::ffff:192.0.2.1", "submitted": ["::ffff:192.0.2.1"], "expected_ips": ["::ffff:192.0.2.1"]},
+  {"id": "deduplicate", "input": " 192.0.2.1 ,192.0.2.1/32, 2001:db8::1 ", "submitted": ["192.0.2.1", "192.0.2.1/32", "2001:db8::1"], "expected_ips": ["192.0.2.1", "2001:db8::1"]},
+  {"id": "ipv4-prefix-too-large", "input": "192.0.2.1/99", "submitted": ["192.0.2.1/99"], "error_code": "WHITELIST_IP_INVALID", "error_index": 1},
+  {"id": "ipv6-prefix-too-large", "input": "2001:db8::/129", "submitted": ["2001:db8::/129"], "error_code": "WHITELIST_IP_INVALID", "error_index": 1},
+  {"id": "incomplete-ipv6", "input": "abcd", "submitted": ["abcd"], "error_code": "WHITELIST_IP_INVALID", "error_index": 1},
+  {"id": "invalid-ipv4-octet", "input": "256.0.0.1", "submitted": ["256.0.0.1"], "error_code": "WHITELIST_IP_INVALID", "error_index": 1},
+  {"id": "invalid-second-entry", "input": "192.0.2.1, abcd ", "submitted": ["192.0.2.1", "abcd"], "error_code": "WHITELIST_IP_INVALID", "error_index": 2},
+  {"id": "empty-middle-entry", "input": "192.0.2.1, ,2001:db8::1", "submitted": ["192.0.2.1", "", "2001:db8::1"], "error_code": "WHITELIST_IP_ITEM_EMPTY", "error_index": 2}
+]

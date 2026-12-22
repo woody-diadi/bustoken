@@ -1,0 +1,32 @@
+{
+  "operationHistory": {
+    "title": "操作历史",
+    "action": "操作",
+    "operator": "操作人",
+    "enterprise": "所属企业",
+    "timeRange": "时间范围",
+    "all": "全部",
+    "startDate": "开始日期",
+    "endDate": "结束日期",
+    "operationTime": "操作时间",
+    "actionType": "操作类型",
+    "resourceType": "资源类型",
+    "comment": "操作注释",
+    "ipAddress": "IP 地址",
+    "compare": "对比",
+    "compareTitle": "操作对比",
+    "before": "变更前",
+    "after": "变更后",
+    "difference": "差异",
+    "loadFailed": "获取操作历史失败",
+    "diffFailed": "获取对比数据失败",
+    "actions": {
+      "quotaAssign": "额度分配",
+      "quotaUpdate": "额度调整",
+      "userCreate": "创建用户",
+      "userUpdate": "更新用户",
+      "configUpdate": "配置修改"
+    },
+    "noPrevious": "没有可对比的上一条记录。"
+  }
+}

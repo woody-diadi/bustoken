@@ -1,0 +1,25 @@
+{
+  "departments": {
+    "title": "部门管理",
+    "searchPlaceholder": "搜索部门名称",
+    "create": "新建部门",
+    "name": "部门名称",
+    "code": "部门编码",
+    "administrator": "部门主账号",
+    "tenant": "所属企业",
+    "totalQuota": "总配额",
+    "budget": "预算金额",
+    "createTitle": "新建部门",
+    "editTitle": "编辑部门",
+    "selectTenant": "请选择所属企业（必选）",
+    "namePlaceholder": "请输入部门名称",
+    "codePlaceholder": "请输入部门编码（可选）",
+    "selectAdministrator": "请选择部门主账号（可选）",
+    "nameRequired": "请输入部门名称",
+    "tenantRequired": "请选择所属企业",
+    "created": "部门创建成功",
+    "updated": "部门更新成功",
+    "deleteConfirm": "确认删除部门 {name} 吗？",
+    "deleted": "部门已删除"
+  }
+}

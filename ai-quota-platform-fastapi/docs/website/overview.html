@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>项目说明 · Overview | Bustoken</title><link rel="stylesheet" href="assets/docs.css"><script src="assets/docs.js" defer></script></head><body><a class="skip-link" href="#main">跳到正文 / Skip to content</a><header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">B</span>Bustoken <span class="brand-caption">DOCS</span></a><div class="top-actions"><span class="version">v1.12.10</span><button id="language-toggle" type="button" aria-label="Switch language">English</button><button id="print-page" type="button" data-zh="打印" data-en="Print">打印</button></div></header><div class="layout"><aside><details class="navigation" open><summary data-zh="文档导航" data-en="Navigation">文档导航</summary><label class="search-label" for="doc-search" data-zh="查找页面或章节" data-en="Find page or section">查找页面或章节</label><input id="doc-search" type="search" autocomplete="off" placeholder="搜索 / Search"><nav aria-label="Documentation"><a class="page-link active" href="overview.html" data-zh="项目说明" data-en="Overview" aria-current="page">项目说明</a>
+<a class="page-link" href="manual.html" data-zh="用户手册" data-en="User manual">用户手册</a>
+<a class="page-link" href="deploy.html" data-zh="部署与启用" data-en="Deployment">部署与启用</a>
+<a class="page-link" href="update.html" data-zh="正常手动升级" data-en="Normal manual updates">正常手动升级</a>
+<a class="page-link" href="dev.html" data-zh="开发指南" data-en="Development">开发指南</a>
+<a class="page-link" href="architecture.html" data-zh="架构设计" data-en="Architecture">架构设计</a>
+<a class="page-link" href="db.html" data-zh="数据库设计" data-en="Database">数据库设计</a>
+<a class="page-link" href="api.html" data-zh="API 接口" data-en="API reference">API 接口</a>
+<a class="page-link" href="security.html" data-zh="安全与运营" data-en="Security">安全与运营</a></nav><div class="section-heading" data-zh="本页目录" data-en="On this page">本页目录</div><div class="section-links" data-language="zh"><a class="section-link depth-2" href="#zh-项目解决的问题">项目解决的问题</a><a class="section-link depth-2" href="#zh-核心业务对象">核心业务对象</a><a class="section-link depth-2" href="#zh-三账边界">三账边界</a><a class="section-link depth-2" href="#zh-当前能力">当前能力</a><a class="section-link depth-2" href="#zh-已知边界">已知边界</a><a class="section-link depth-2" href="#zh-技术与目录">技术与目录</a><a class="section-link depth-2" href="#zh-推荐阅读路径">推荐阅读路径</a></div><div class="section-links" data-language="en" hidden><a class="section-link depth-2" href="#en-purpose">Purpose</a><a class="section-link depth-2" href="#en-business-objects">Business objects</a><a class="section-link depth-2" href="#en-separate-ledgers">Separate ledgers</a><a class="section-link depth-2" href="#en-current-capabilities">Current capabilities</a><a class="section-link depth-2" href="#en-implementation-boundaries">Implementation boundaries</a><a class="section-link depth-2" href="#en-technology-and-repository">Technology and repository</a><a class="section-link depth-2" href="#en-reading-paths">Reading paths</a></div></details></aside><main id="main" tabindex="-1"><article class="doc-panel" data-language="zh"><h1 id="zh-bustoken-项目说明">Bustoken 项目说明</h1>
+<p><strong>简体中文</strong> | <a href="overview.html?lang=en">English</a></p>
+<p>当前版本 <strong>1.12.10</strong>。安装、使用和开发步骤以本仓库代码与固定依赖为准。</p>
+<h2 id="zh-项目解决的问题">项目解决的问题</h2>
+<p>Bustoken 是企业内部的 AI 供应商接入、模型代理、额度治理、用量归集、成本与运营管理平台。企业集中持有官方账号和凭据，按部门、项目及员工授权平台 Key，通过统一网关调用已配置的模型，并追溯谁调用、用了多少、消耗多少内部额度、产生多少实际成本。</p>
+<p>它适合需要企业隔离、预算分配和财务解释的内部使用场景。仅启动服务不会自动获得可用模型；供应商凭据、映射、价格、预算和路由都需要配置。</p>
+<h2 id="zh-核心业务对象">核心业务对象</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>归属和作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>企业</td>
+<td>租户边界，拥有组织、供给、预算、计价与财务策略</td>
+</tr>
+<tr>
+<td>部门、项目、用户</td>
+<td>使用与授权主体；权限由角色和数据范围共同决定</td>
+</tr>
+<tr>
+<td>供应商</td>
+<td>企业自己的平台配置；内置模板在建企业时注入</td>
+</tr>
+<tr>
+<td>供应商账号、凭据</td>
+<td>上游服务身份及加密认证材料</td>
+</tr>
+<tr>
+<td>调度池、成员、路由版本</td>
+<td>决定请求可选择哪些账号及选择规则</td>
+</tr>
+<tr>
+<td>企业集合、明确来源、调用别名</td>
+<td>企业稳定模型身份、账号级来源授权和客户端调用入口</td>
+</tr>
+<tr>
+<td>平台 Key</td>
+<td>某个所有者在限定范围、期限和预算内的调用授权</td>
+</tr>
+<tr>
+<td>上游订阅产品及版本</td>
+<td>供应商固定费、原生包含量、周期和证据等合同条款；不是 Bustoken 商业版本授权</td>
+</tr>
+<tr>
+<td>请求、尝试、用量</td>
+<td>一次逻辑请求及其上游派发和归一化事实</td>
+</tr>
+<tr>
+<td>成本、账单、调整</td>
+<td>实际货币计价、对账和可追溯差异处理</td>
+</tr>
+</tbody></table></div>
+<h2 id="zh-三账边界">三账边界</h2>
+<ol>
+<li><strong>Governance：</strong> QUOTA-EQ 分配、授权、预留和结算，用于内部预算控制。</li>
+<li><strong>Accounting：</strong> 请求、上游尝试、原生用量及归一化证据，用于解释实际发生了什么。</li>
+<li><strong>Costing：</strong> 合同成本、汇率、固定订阅分摊和正式账单调整，用于解释货币费用。</li>
+</ol>
+<p>供应商余额及原生窗口属于供给可用性观测。窗口美元等值或百分比不能直接写为现金成本；成本对账也不重算历史 Token 和内部额度。</p>
+<h2 id="zh-当前能力">当前能力</h2>
+<ul>
+<li>企业拥有并管理供应商、账号、默认/自建池，支持 API Key、部分 OAuth 和本地推理节点。</li>
+<li>OpenAI Chat、OpenAI Responses、Anthropic Messages 三类代理入口；具体模型、字段和协议仍受上游及适配器约束。</li>
+<li>部门与项目额度、限流、周期、等待队列、审批和操作原因。企业主或平台管理员启动项目，项目主给部门分配额度，部门主负责<a href="manual.html?lang=zh">员工 Key 授权和额度审批</a>。</li>
+<li>已启用的企业集合、明确来源、调用别名、原生计价规则和路由版本，支持模拟及冻结证据。</li>
+<li>模型与供应商中心统一编排供应商/账号、企业集合、别名、计费和路由映射，支持草稿预览、应用回执、账号同步、模型发现及就绪检查。</li>
+<li>供应管理、企业价目表和供应商计价规则均可按所属供应商进入模型配置；峰谷费率支持独立查看入口，PAYG 草稿按企业/供应商搜索并选择账号合同。</li>
+<li>PAYG 维度成本、普通固定费及 REQUEST/CREDITS 订阅、企业财务汇率、账单导入匹配与总额对账。</li>
+<li>OpenCode Go 多窗口观测、手动刷新和重新绑定，企业本地 Ollama 接入与模型审阅。</li>
+<li>请求审计、操作审计、内容输入脱敏与检测、SLA、预警、导出、归档、组织品牌和 SSO 等配置入口。</li>
+<li>独立 Poller 处理恢复、探测、补偿、审计与周期任务。</li>
+</ul>
+<h2 id="zh-已知边界">已知边界</h2>
+<ul>
+<li>普通订阅按原币发布，不再依赖治理折算；它不会自动创建 Token 治理价格。</li>
+<li>当前网关以供应商原生计价规则为主；旧版企业价目表存在不代表新请求定价就绪。</li>
+<li>模型发现只产生带来源证据的候选，不能替代人工审核或发布映射；就绪检查需要真实平台 Key，且 <code>remote_model_id</code> 必须与上游实际接受的名称一致。</li>
+<li>输出内容检测仍是后续能力；现有输入检测和审计不构成自动合规认证。</li>
+<li>正式账单对账需要可信原件及完整账期，不能凭网页展示值猜测费用并抹平。</li>
+<li>生产未提供一键 Compose 部署；五个服务角色必须分别运行。</li>
+<li>默认参数与源码能力不等于目标机生效状态；配置、结构及外部系统可用性按实际部署回执核对。</li>
+</ul>
+<p>审批、SSO 与通知已有当前 Python 实现；真实系统接入按<a href="../operations/integration-acceptance.md">集成验收</a>逐环境确认，不由旧批次结果推定全部就绪。</p>
+<h2 id="zh-技术与目录">技术与目录</h2>
+<p>后端：Python 3.12+、FastAPI、SQLAlchemy 2、Pydantic、MySQL、Redis、httpx。前端：Vue 3、Element Plus、Pinia、Vue Router、Vue I18n、Vite。<a href="../../pyproject.toml">项目元数据</a>声明 AGPL-3.0-only。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>路径</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>app/management.py、gateway.py、audit.py、audit_consumer.py、poller.py</td>
+<td>五角色入口；bootstrap.py 负责发布初始化</td>
+</tr>
+<tr>
+<td>app/domains</td>
+<td>11 个业务领域与对外边界</td>
+</tr>
+<tr>
+<td>app/core、utils、background</td>
+<td>配置、连接、中间件与运行基础设施</td>
+</tr>
+<tr>
+<td>frontend/src</td>
+<td>页面、路由、API 封装、状态和中英文资源</td>
+</tr>
+<tr>
+<td>docs/sql、docs/openapi</td>
+<td>正式 SQL 与接口契约</td>
+</tr>
+<tr>
+<td>docs/features/provider-configuration-workspace.md</td>
+<td>模型与供应商中心的配置、发现和就绪检查说明</td>
+</tr>
+<tr>
+<td>tools、test</td>
+<td>结构/架构/契约检查与测试</td>
+</tr>
+<tr>
+<td>docs/website</td>
+<td>从中英文 Markdown 构建的离线文档网站</td>
+</tr>
+</tbody></table></div>
+<h2 id="zh-推荐阅读路径">推荐阅读路径</h2>
+<ul>
+<li>首次上线：<a href="deploy.html?lang=zh">部署文档</a> → <a href="manual.html?lang=zh">用户手册</a> → <a href="security.html?lang=zh">安全文档</a>。</li>
+<li>开发接入：<a href="architecture.html?lang=zh">架构</a> → <a href="db.html?lang=zh">数据库</a> → <a href="api.html?lang=zh">接口</a> → <a href="dev.html?lang=zh">开发</a>。</li>
+<li>财务运营：用户手册的“正式账单与成本对账”，然后阅读架构中的三账边界。</li>
+</ul>
+</article><article class="doc-panel" data-language="en" hidden><h1 id="en-bustoken-overview">Bustoken Overview</h1>
+<p><a href="overview.html?lang=zh">简体中文</a> | <strong>English</strong></p>
+<p>Version <strong>1.12.10</strong>. These guides describe the code and locked dependencies in this repository.</p>
+<h2 id="en-purpose">Purpose</h2>
+<p>Bustoken centralizes enterprise AI supply, model proxying, internal quota governance, usage accounting and actual monetary cost. Enterprises hold official provider accounts; departments, projects and employees receive scoped platform keys. Each request can be traced to its owner, model, upstream attempt, normalized usage, quota consumption and cost evidence.</p>
+<p>It serves internal organizations that need tenant isolation and explainable budgets and finances. Starting the software does not automatically create usable model access: credentials, mappings, prices, routing and budgets remain explicit setup work.</p>
+<h2 id="en-business-objects">Business objects</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Enterprise</td>
+<td>Owns organization, supply, quotas, pricing and financial settings</td>
+</tr>
+<tr>
+<td>Department/project/user</td>
+<td>Defines usage ownership and permission scope</td>
+</tr>
+<tr>
+<td>Provider/account/credential</td>
+<td>Enterprise upstream configuration and encrypted authentication</td>
+</tr>
+<tr>
+<td>Pool/membership/collection routing</td>
+<td>Defines eligible accounts and selection policy</td>
+</tr>
+<tr>
+<td>Enterprise collection/source/alias</td>
+<td>Unifies identity, usage dimensions and client model names</td>
+</tr>
+<tr>
+<td>Platform key</td>
+<td>Owner-scoped authorization with protocol, budget and expiry controls</td>
+</tr>
+<tr>
+<td>Upstream subscription product/version</td>
+<td>Provider fixed fee, native allowance, cycle and evidence terms; not Bustoken commercial edition licensing</td>
+</tr>
+<tr>
+<td>Request/attempt/usage</td>
+<td>Logical request and actual upstream/normalized facts</td>
+</tr>
+<tr>
+<td>Cost/statement/adjustment</td>
+<td>Monetary accrual, reconciliation and traceable differences</td>
+</tr>
+</tbody></table></div>
+<h2 id="en-separate-ledgers">Separate ledgers</h2>
+<p>Governance handles QUOTA-EQ allocation, reservations and settlement. Accounting stores request/attempt/usage facts and frozen pricing evidence. Costing values those facts with actual contracts, financial FX and subscription allocations, then reconciles formal statements.</p>
+<p>Provider balances and time windows are availability observations. Window percentages or dollar-equivalent estimates are not cash ledger entries. Financial adjustments do not rewrite token usage or internal quota consumption.</p>
+<h2 id="en-current-capabilities">Current capabilities</h2>
+<ul>
+<li>Enterprise-owned provider presets and CRUD, provider accounts, default/custom pools, API keys, selected OAuth integrations and local inference.</li>
+<li>OpenAI Chat, OpenAI Responses and Anthropic Messages proxy routes, subject to actual adapter/provider/model support.</li>
+<li>Department and project budgets, rate limits, cycles, queues and approvals. An enterprise owner or system administrator activates a project, the project manager allocates quota to departments and department administrators handle <a href="manual.html?lang=en">employee keys and quota requests</a>.</li>
+<li>Enabled enterprise collections, explicit sources, aliases, native pricing and routing, with simulation and frozen evidence.</li>
+<li>A unified model/provider workspace for drafts, preview/apply receipts, account synchronization, model discovery and readiness checks.</li>
+<li>Provider-owned supply rows, catalog and pricing-rule views now enter the workspace with the correct provider context; peak/off-peak rates have a separate view/edit entry, and PAYG drafts use enterprise/provider-scoped provider and account search.</li>
+<li>PAYG dimension costs, standard fixed subscriptions, REQUEST/CREDITS subscriptions, enterprise FX, statement matching and total settlement.</li>
+<li>OpenCode Go multi-window observations and rebinding; local Ollama diagnostics, model discovery and review.</li>
+<li>Request and management audit, input masking/detection/review, SLA, alerts, exports, archival, branding and SSO configuration.</li>
+<li>A separate durable Poller for probes, recovery, compensation, audit and lifecycle tasks.</li>
+</ul>
+<h2 id="en-implementation-boundaries">Implementation boundaries</h2>
+<p>Standard subscriptions publish in their native currency without governance conversion, but do not create token governance prices. Current gateway pricing requires native provider rules; an old enterprise catalog alone is insufficient.</p>
+<p>Model discovery only produces sourced candidates; it is not approval or publication. Readiness requires a real platform key and a stable <code>remote_model_id</code> accepted by the upstream. Input safety does not imply implemented output filtering or compliance certification. Reconciliation requires formal evidence and complete periods, not rounded dashboard estimates.</p>
+<p>There is no bundled one-step Compose deployment. API and Poller run separately. Source defaults and capability descriptions do not establish effective host settings; verify configuration, schema and external readiness against actual deployment receipts.</p>
+<p>Approvals, SSO and notifications have Python implementations. Record real-system results per environment under <a href="../en/operations/integration-acceptance.md">integration acceptance</a>; old batch results do not establish universal readiness.</p>
+<h2 id="en-technology-and-repository">Technology and repository</h2>
+<p>Backend: Python 3.12+, FastAPI, SQLAlchemy 2, Pydantic, MySQL, Redis and httpx. Frontend: Vue 3, Element Plus, Pinia, Vue Router, Vue I18n and Vite. <a href="../../pyproject.toml">Project metadata</a> declares AGPL-3.0.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>app/main.py, bootstrap.py, poller.py</td>
+<td>API, initialization and background entry points</td>
+</tr>
+<tr>
+<td>app/domains</td>
+<td>Eleven business domains</td>
+</tr>
+<tr>
+<td>app/core, utils, background</td>
+<td>Shared runtime infrastructure</td>
+</tr>
+<tr>
+<td>frontend/src</td>
+<td>Pages, navigation, API clients, state and locales</td>
+</tr>
+<tr>
+<td>docs/sql, docs/openapi</td>
+<td>Published schema and API contracts</td>
+</tr>
+<tr>
+<td>tools, test</td>
+<td>Validation, architecture checks and regression tests</td>
+</tr>
+<tr>
+<td>docs/website</td>
+<td>Offline pages built from both Markdown languages</td>
+</tr>
+</tbody></table></div>
+<h2 id="en-reading-paths">Reading paths</h2>
+<ul>
+<li>First deployment: <a href="deploy.html?lang=en">Deployment</a> → <a href="manual.html?lang=en">Manual</a> → <a href="security.html?lang=en">Security</a>.</li>
+<li>Development: <a href="architecture.html?lang=en">Architecture</a> → <a href="db.html?lang=en">Database</a> → <a href="api.html?lang=en">API</a> → <a href="dev.html?lang=en">Development</a>.</li>
+<li>Finance: the manual&#39;s statement-total reconciliation workflow and the architecture&#39;s ledger boundaries.</li>
+</ul>
+</article><footer><span data-zh="后端 app 目录 Git 树" data-en="Backend app Git tree">后端 app 目录 Git 树</span> <code>19d1cb6b12e5</code><p><span data-zh="文档核对日期" data-en="Documentation reviewed on">文档核对日期</span> 2026-12-22</p><p data-zh="正文以 Markdown 维护 · 本站可离线阅读" data-en="Maintained in Markdown · Available offline">正文以 Markdown 维护 · 本站可离线阅读</p></footer></main></div></body></html>

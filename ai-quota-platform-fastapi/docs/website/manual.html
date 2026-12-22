@@ -1,0 +1,1025 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>用户手册 · User manual | Bustoken</title><link rel="stylesheet" href="assets/docs.css"><script src="assets/docs.js" defer></script></head><body><a class="skip-link" href="#main">跳到正文 / Skip to content</a><header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">B</span>Bustoken <span class="brand-caption">DOCS</span></a><div class="top-actions"><span class="version">v1.12.10</span><button id="language-toggle" type="button" aria-label="Switch language">English</button><button id="print-page" type="button" data-zh="打印" data-en="Print">打印</button></div></header><div class="layout"><aside><details class="navigation" open><summary data-zh="文档导航" data-en="Navigation">文档导航</summary><label class="search-label" for="doc-search" data-zh="查找页面或章节" data-en="Find page or section">查找页面或章节</label><input id="doc-search" type="search" autocomplete="off" placeholder="搜索 / Search"><nav aria-label="Documentation"><a class="page-link" href="overview.html" data-zh="项目说明" data-en="Overview">项目说明</a>
+<a class="page-link active" href="manual.html" data-zh="用户手册" data-en="User manual" aria-current="page">用户手册</a>
+<a class="page-link" href="deploy.html" data-zh="部署与启用" data-en="Deployment">部署与启用</a>
+<a class="page-link" href="update.html" data-zh="正常手动升级" data-en="Normal manual updates">正常手动升级</a>
+<a class="page-link" href="dev.html" data-zh="开发指南" data-en="Development">开发指南</a>
+<a class="page-link" href="architecture.html" data-zh="架构设计" data-en="Architecture">架构设计</a>
+<a class="page-link" href="db.html" data-zh="数据库设计" data-en="Database">数据库设计</a>
+<a class="page-link" href="api.html" data-zh="API 接口" data-en="API reference">API 接口</a>
+<a class="page-link" href="security.html" data-zh="安全与运营" data-en="Security">安全与运营</a></nav><div class="section-heading" data-zh="本页目录" data-en="On this page">本页目录</div><div class="section-links" data-language="zh"><a class="section-link depth-2" href="#zh-1-先分清角色密钥和三种数值">1. 先分清角色、密钥和三种数值</a><a class="section-link depth-3" href="#zh-软件授权与首次使用">软件授权与首次使用</a><a class="section-link depth-2" href="#zh-2-从部署完成到第一次成功调用">2. 从部署完成到第一次成功调用</a><a class="section-link depth-3" href="#zh-第-0-步确认运行环境">第 0 步：确认运行环境</a><a class="section-link depth-3" href="#zh-第-1-步admin-建企业和企业管理员">第 1 步：admin 建企业和企业管理员</a><a class="section-link depth-3" href="#zh-第-2-步建立部门和实际调用用户">第 2 步：建立部门和实际调用用户</a><a class="section-link depth-3" href="#zh-第-3-步规划企业模型集合">第 3 步：规划企业模型集合</a><a class="section-link depth-3" href="#zh-第-4-步企业接入供应商账号">第 4 步：企业接入供应商账号</a><a class="section-link depth-3" href="#zh-第-5-步在模型与供应商中心完成配置">第 5 步：在模型与供应商中心完成配置</a><a class="section-link depth-3" href="#zh-第-6-步配置普通按量计费和实际成本">第 6 步：配置普通按量计费和实际成本</a><a class="section-link depth-3" href="#zh-第-7-步发布路由">第 7 步：发布路由</a><a class="section-link depth-3" href="#zh-第-8-步分配内部额度并授权平台-key">第 8 步：分配内部额度并授权平台 Key</a><a class="section-link depth-3" href="#zh-第-9-步通过平台发起最小真实请求">第 9 步：通过平台发起最小真实请求</a><a class="section-link depth-3" href="#zh-企业设置额度与超额">企业设置：额度与超额</a><a class="section-link depth-3" href="#zh-第-10-步确认入账再扩大使用">第 10 步：确认入账，再扩大使用</a><a class="section-link depth-2" href="#zh-3-opencode-go-订阅接入">3. OpenCode Go 订阅接入</a><a class="section-link depth-2" href="#zh-4-本地-ollama-接入">4. 本地 Ollama 接入</a><a class="section-link depth-2" href="#zh-5-日常管理">5. 日常管理</a><a class="section-link depth-3" href="#zh-51-审批操作与结果核对">5.1 审批操作与结果核对</a><a class="section-link depth-3" href="#zh-52-集成配置和通知测试">5.2 集成配置和通知测试</a><a class="section-link depth-3" href="#zh-53-预算预警预付余额和品牌发布">5.3 预算预警、预付余额和品牌发布</a><a class="section-link depth-3" href="#zh-54-结束和关闭项目">5.4 结束和关闭项目</a><a class="section-link depth-2" href="#zh-6-正式账单与成本对账">6. 正式账单与成本对账</a><a class="section-link depth-2" href="#zh-7-失败时按链路检查">7. 失败时按链路检查</a><a class="section-link depth-2" href="#zh-8-本手册的核对来源">8. 本手册的核对来源</a><a class="section-link depth-2" href="#zh-当前额度与路由行为">当前额度与路由行为</a><a class="section-link depth-2" href="#zh-当前-fast-与手动价格导入">当前 Fast 与手动价格导入</a><a class="section-link depth-2" href="#zh-1127-配置交互">1.12.7 配置交互</a></div><div class="section-links" data-language="en" hidden><a class="section-link depth-2" href="#en-1-identities-keys-and-units">1. Identities, keys and units</a><a class="section-link depth-3" href="#en-software-licensing-and-first-use">Software licensing and first use</a><a class="section-link depth-2" href="#en-2-from-a-running-deployment-to-the-first-request">2. From a running deployment to the first request</a><a class="section-link depth-3" href="#en-step-0-confirm-the-deployment">Step 0: Confirm the deployment</a><a class="section-link depth-3" href="#en-step-1-create-the-enterprise-and-its-owner">Step 1: Create the enterprise and its owner</a><a class="section-link depth-3" href="#en-step-2-create-a-department-and-key-owner">Step 2: Create a department and key owner</a><a class="section-link depth-3" href="#en-step-3-plan-an-enterprise-collection">Step 3: Plan an enterprise collection</a><a class="section-link depth-3" href="#en-step-4-connect-an-enterprise-provider-account">Step 4: Connect an enterprise provider account</a><a class="section-link depth-3" href="#en-step-5-configure-the-modelprovider-workspace">Step 5: Configure the model/provider workspace</a><a class="section-link depth-3" href="#en-step-6-configure-payg-and-actual-costs">Step 6: Configure PAYG and actual costs</a><a class="section-link depth-3" href="#en-step-7-publish-routing">Step 7: Publish routing</a><a class="section-link depth-3" href="#en-step-8-allocate-quota-eq-and-issue-a-platform-key">Step 8: Allocate QUOTA-EQ and issue a platform key</a><a class="section-link depth-3" href="#en-step-9-send-a-minimal-request">Step 9: Send a minimal request</a><a class="section-link depth-3" href="#en-enterprise-settings-quota-and-overdraft">Enterprise settings: quota and overdraft</a><a class="section-link depth-3" href="#en-step-10-verify-accounting-before-increasing-traffic">Step 10: Verify accounting before increasing traffic</a><a class="section-link depth-2" href="#en-3-opencode-go-subscriptions">3. OpenCode Go subscriptions</a><a class="section-link depth-2" href="#en-4-local-ollama">4. Local Ollama</a><a class="section-link depth-2" href="#en-5-routine-operations">5. Routine operations</a><a class="section-link depth-3" href="#en-51-approval-actions-and-outcomes">5.1 Approval actions and outcomes</a><a class="section-link depth-3" href="#en-52-integration-configuration-and-delivery-tests">5.2 Integration configuration and delivery tests</a><a class="section-link depth-3" href="#en-53-budget-alerts-prepaid-balances-and-branding">5.3 Budget alerts, prepaid balances and branding</a><a class="section-link depth-3" href="#en-54-end-and-close-a-project">5.4 End and close a project</a><a class="section-link depth-2" href="#en-6-statement-total-reconciliation">6. Statement-total reconciliation</a><a class="section-link depth-2" href="#en-7-troubleshooting">7. Troubleshooting</a><a class="section-link depth-2" href="#en-current-quota-and-routing-behavior">Current quota and routing behavior</a><a class="section-link depth-2" href="#en-current-service-tiers-and-manual-model-price-import">Current service tiers and manual model-price import</a><a class="section-link depth-2" href="#en-1127-configuration-workflow">1.12.7 configuration workflow</a></div></details></aside><main id="main" tabindex="-1"><article class="doc-panel" data-language="zh"><h1 id="zh-bustoken-用户操作手册">Bustoken 用户操作手册</h1>
+<p><strong>简体中文</strong> | <a href="manual.html?lang=en">English</a></p>
+<p>当前版本 <strong>1.12.10</strong>。安装、使用和开发步骤以本仓库代码与固定依赖为准。</p>
+<h2 id="zh-1-先分清角色密钥和三种数值">1. 先分清角色、密钥和三种数值</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>用途</th>
+<th>不能代替什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>admin</td>
+<td>维护企业/登录、企业超额策略及平台折算参数；供应配置等业务数据只读</td>
+<td>企业日常操作与员工真实调用身份</td>
+</tr>
+<tr>
+<td>企业管理员 enterprise_owner</td>
+<td>管理本企业供应商、组织、额度、路由、成本和对账</td>
+<td>其他企业的数据权限</td>
+</tr>
+<tr>
+<td>项目主 <code>project_manager</code></td>
+<td>管理本人负责的项目，给参与部门分配项目额度、审批部门的项目补额申请</td>
+<td>不能凭项目主身份启动项目或给员工发放 Key、追加额度</td>
+</tr>
+<tr>
+<td>部门主 <code>department_admin</code></td>
+<td>审核本部门员工申请，从本部门获配的项目额度中发放 Key 和追加额度</td>
+<td>不能使用其他部门的份额或调拨整个项目的余额</td>
+</tr>
+<tr>
+<td>财务/运营管理员</td>
+<td>分工维护成本、订阅、报表；发布权限依角色而定</td>
+<td>看到菜单不代表有全部操作权限</td>
+</tr>
+<tr>
+<td>员工 employee</td>
+<td>领取自己的平台 Key，调用模型、查看本人用量</td>
+<td>查看供应商密钥和企业财务明细</td>
+</tr>
+<tr>
+<td>登录 JWT</td>
+<td>调用管理 API <code>/api/v1</code></td>
+<td>模型调用 Key</td>
+</tr>
+<tr>
+<td>平台 Access Key，前缀 bt2_</td>
+<td>调用 Bustoken <code>/v1</code> 模型网关</td>
+<td>官方供应商 Key</td>
+</tr>
+<tr>
+<td>官方供应商 Key</td>
+<td>由企业绑定到供应商账号，服务端访问上游</td>
+<td>交给员工直接接入平台</td>
+</tr>
+</tbody></table></div>
+<p>QUOTA-EQ 是内部治理额度；上游余额/5 小时、周、月窗口是供应商可用性证据；实际成本是合同、计费条款和正式账单形成的财务记录。三者分别维护，不能把某个窗口的百分比当作现金余额，也不能用内部充值消除官方账单差异。</p>
+<p>自定义角色只使用 <code>menu.&lt;菜单名&gt;</code> 和 <code>function.&lt;接口名&gt;</code>。菜单授权不授予接口操作权；空权限或只有旧权限码的自定义角色不再默认放行业务接口。内测数据中仍使用旧权限码的角色须重新分配现行权限。审计校验、重试和报告生成分别授权，运营管理员默认只能读取，须绑定包含对应操作权限的自定义角色才能发起任务。</p>
+<h3 id="zh-软件授权与首次使用">软件授权与首次使用</h3>
+<p>管理员在「授权管理」检查签名状态和全部署启用且未删除的账号数；管理员、企业主和员工均计入人数。社区策略默认上限为 5，超过上限前需导入匹配部署的有效商业授权。商业组件逐项购买，授权不替代原有角色和企业权限。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>商业组件</th>
+<th>授权键</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>报表定时分发</td>
+<td><code>reports.delivery_automation</code></td>
+</tr>
+<tr>
+<td>SLA 运营</td>
+<td><code>operations.sla</code></td>
+</tr>
+<tr>
+<td>审计合规</td>
+<td><code>audit.compliance</code></td>
+</tr>
+<tr>
+<td>企业 SSO</td>
+<td><code>integrations.sso</code></td>
+</tr>
+<tr>
+<td>OA 离职联动</td>
+<td><code>integrations.oa_offboarding</code></td>
+</tr>
+<tr>
+<td>自定义审批模板</td>
+<td><code>workflow.approval_templates</code></td>
+</tr>
+<tr>
+<td>品牌定制</td>
+<td><code>branding.customization</code></td>
+</tr>
+<tr>
+<td>内容安全治理</td>
+<td><code>security.content_safety</code></td>
+</tr>
+</tbody></table></div>
+<p>组件按声明的新操作检查，不会删除历史数据或中断已接纳请求和账务收尾。试用按申请签发有限期限文件，无固定试用天数、宽限期或超额继续使用期。管理员会看到 30/7 天到期提醒，普通用户只看到可用能力与拒绝原因。过期商业文件不会回落社区版；使用更高修订号的完整文件预览、导入后恢复，已停用的报表计划需人工重新启用。步骤见<a href="../operations/licensing-lifecycle.md">授权生命周期</a>。</p>
+<p>新模型请求的 HTTP 403 / <code>LICENSE_USER_LIMIT_EXCEEDED</code>、<code>LICENSE_EXPIRED</code> 或 <code>LICENSE_DOCUMENT_INVALID</code> 应由管理员核对人数、有效期及签名状态；授权检查不可用的 HTTP 503 应先恢复依赖，不能通过换 Key 绕过。</p>
+<h2 id="zh-2-从部署完成到第一次成功调用">2. 从部署完成到第一次成功调用</h2>
+<p>建议先接通一个低价云模型，再增加订阅和本地模型。以下步骤以新建企业、部门范围 Key、OpenAI Chat 协议为例。每一步都列出了完成标志；尚未完成时不要靠重复请求上游来排障。</p>
+<h3 id="zh-第-0-步确认运行环境">第 0 步：确认运行环境</h3>
+<p>管理员确认 MySQL、Redis、前端与五个后端进程均已运行。后端包含管理 API、网关 API、审计 API、审计消费者和 Poller 五个进程，HTTP API 不承载业务消费循环。打开前端。开发环境通常是 <code>http://localhost:3000</code>。后端 <code>/health/live</code> 检查进程响应，<code>/health/ready</code> 检查启动完成、MySQL 和 Redis，未就绪时返回 503。后台任务分别用 Poller 和审计消费者的 <code>--health</code> 判断，API 就绪不能证明上游请求已正常。详见<a href="../operations/health-checks.md">健康检查规程</a>。</p>
+<p>首次系统管理员的登录名和密码分别来自 <code>INIT_ADMIN_USERNAME</code> 和 <code>INIT_ADMIN_PASSWORD</code>，两项均需显式配置。已有启用管理员时，修改这些变量不会改名或重置密码；不会自动注册演示账号。部署和初始化命令见<a href="deploy.html?lang=zh">部署文档</a>。</p>
+<p><strong>完成标志：</strong> admin 可登录，API 就绪返回 200，Poller <code>--check</code> 无配置/结构错误；<code>--health</code> 中预期任务为 healthy，不能把空任务集合的 disabled 当作后台已运行。首次启动有限宽限或少量重试会显示 degraded，可用 <code>--status</code> 定位详细状态。</p>
+<h3 id="zh-第-1-步admin-建企业和企业管理员">第 1 步：admin 建企业和企业管理员</h3>
+<ol>
+<li>在「组织与项目 → 企业」新增企业，填写企业名称、唯一代码及联系人。</li>
+<li>系统在同一企业下初始化根额度账户、默认操作原因、内置供应商配置及默认池。根额度初始为零。</li>
+<li>在「用户管理」创建用户，角色选择企业管理员，并选择新企业。设置独立密码。</li>
+<li>退出 admin，使用企业管理员登录，核对当前企业，再继续下面的企业配置。</li>
+</ol>
+<p>内置供应商只是创建时复制的公共配置模板，不存在可跨企业使用的“系统供应商”。企业可以增删改查自己的供应商；删除受已有账号、池等引用约束。当前预置包括 DeepSeek、OpenCode Go、GLM、Kimi、Xiaomi MiMo 和 Bailian，不包含任何企业凭据。</p>
+<p>当前企业新增表单不提供全部财务字段。企业本位币、财务时区、成本舍入设置需按部署的管理接口能力核对；不要在已产生费用后直接修改数据库。</p>
+<h3 id="zh-第-2-步建立部门和实际调用用户">第 2 步：建立部门和实际调用用户</h3>
+<p>在「组织与项目 → 部门」新建部门，可先不指定负责人，再在「用户管理」创建部门管理员或员工并关联部门。使用项目额度时，还要指定项目主、给参与部门分配项目额度，并由企业主或平台管理员启动项目，详见第 8 步。</p>
+<p>企业管理员自己做连通测试时，也应领取由额度授权产生的平台 Key，不要拿管理 JWT 调用网关。建议用一个明确归属测试部门的员工完成首次调用，便于确认隔离和归集路径。</p>
+<p><strong>完成标志：</strong> 用户、部门、企业归属一致；准备好接收 Key 的用户身份。</p>
+<h3 id="zh-第-3-步规划企业模型集合">第 3 步：规划企业模型集合</h3>
+<h3 id="zh-第-4-步企业接入供应商账号">第 4 步：企业接入供应商账号</h3>
+<p>返回企业管理员，进入「供给与账号池」。选择企业自己的 DeepSeek 配置，核对 Base URL 和 <code>openai_chat</code> 协议。新增供应商账号，设置账号名称、官方 Key、默认池或自建池。</p>
+<p>普通 API Key 使用 Authorization 请求头，前缀为 <code>Bearer </code>；Key 输入框只填官方密钥正文。密钥保存后由服务端加密管理，不要写入备注、截图或操作说明。</p>
+<p>可用性模式按实际情况选择：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>模式</th>
+<th>适用条件</th>
+<th>下一步</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>预付原生余额 prepaid_balance</td>
+<td>官方提供可查询的现金余额</td>
+<td>配置并试连余额来源</td>
+</tr>
+<tr>
+<td>上游额度窗口 quota_windows</td>
+<td>订阅有独立时间窗口</td>
+<td>绑定窗口来源并刷新快照</td>
+</tr>
+<tr>
+<td>无限制 unlimited</td>
+<td>上游没有可用的余额/窗口门禁</td>
+<td>仍需成本、治理额度、路由和限流配置</td>
+</tr>
+</tbody></table></div>
+<p>新增账号表单若要求成本条款，先填写真实合同的初始维度单价、原币、单位基数和生效时间以完成创建，再按第 6 步补全所有适用维度；不要用临时零价绕过必填校验。</p>
+<p>「余额与额度查询」统一管理企业查询配置、只读内置模板和主动探测周期。新增企业配置可复制模板并修改请求和字段映射，只有企业副本可以绑定和生效；未引用配置可删除，被引用时需先解除绑定。支持 JSON 样例解析预览，预览不访问上游，不能替代真实测试。主动查询测试通过后启用；手动刷新和试连不等待定时冷却，但仍受账号状态和并发租约保护。定时查询依赖 Poller，周期单位为秒。详见<a href="../features/enterprise-quota-queries.md">企业余额与额度查询</a>。</p>
+<p>首次可设置并发 1。完成账号成本条款后再正式启用，查看状态和试连结果。默认池由系统维护，自建池可以按用途分组；账号和池必须同属一个企业及供应商。</p>
+<p>在账号列表工具栏进入「账号健康配置」，企业主或运营管理员可编辑；平台管理员、财务管理员和部门管理员只读。每个企业一份策略，所有账号共用，账号的失败计数与冷却状态分别记录。首次打开显示初始建议值，<strong>保存后才启用</strong>；尚未配置的企业继续使用原有账号可用性检查。</p>
+<p>页面可设置健康保护开关、连续失败次数、失败计数重置间隔、普通故障冷却、429 默认冷却、401 冷却和最大冷却时间；高级配置可调整恢复试探占用时长、健康状态读写超时及状态保留时间。初始建议值为连续失败 3 次、间隔 120 秒、普通故障冷却 30 秒、429 默认 60 秒、401 冷却 300 秒、最大冷却 86400 秒、试探占用 120 秒、读写超时 200 毫秒、状态保留 86400 秒。它们仅用于首次填写，运行时以数据库中已保存的配置为准。</p>
+<p>启用后，429 优先采用上游 <code>Retry-After</code>（秒数或 HTTP 日期），受最大冷却时间限制，缺失或无效时采用配置的默认值；401 按配置暂停；连接/读写故障、408 或 5xx 达到连续失败阈值后冷却。成功调用清零计数，相邻失败超过重置间隔也重新计数。400、403、404 等请求或模型权限错误、本地连接池满和客户端取消不计入账号失败。</p>
+<p>冷却结束后，下一个真实请求作为唯一试探；成功恢复，临时故障再次冷却，取消或请求错误则释放试探名额。流式请求要完整结束且没有协议错误才能判定恢复，仅收到 HTTP 200 不算成功。更换凭证或地址后使用新的健康状态；自动处理不改变管理员的启停状态、重试预算、消费判断或账务收尾。</p>
+<p>策略保存在现有 <code>enterprises.config.account_health</code> JSON 中，无需新增表、字段、SQL 迁移或环境变量。保存后后续请求直接读取，无需重启；策略变更会开始新一轮健康观察，在途请求的结果不会污染新策略。无变化保存不重置状态。编辑冲突时需刷新后重新编辑；保存与审计在同一事务提交，并保留企业其他配置项。</p>
+<p>短期失败计数和冷却状态仍保存在现有 Redis，API 多进程共享，无需后台探测任务；状态过期或 Redis 状态丢失后从可用重新观察。健康状态读写失败时回退原有检查，原有并发租约的 Redis 故障策略不变。<code>account_health_cooldown</code> 日志记录冷却原因与秒数，现有本地推理探测状态独立保留。</p>
+<h3 id="zh-第-5-步在模型与供应商中心完成配置">第 5 步：在模型与供应商中心完成配置</h3>
+<p>进入「供给 → 模型与供应商中心」，也可从供应商、账号或号池行选择「配置模型与计费」；多供应商比例策略需先从明细菜单选择具体供应商。页面必须携带当前企业、供应商和来源账号上下文；企业主在此维护集合、明确账号来源及调用别名，admin 仅只读。专题边界见<a href="../features/provider-configuration-workspace.md">供应商工作区功能文档</a>。</p>
+<ol>
+<li>选择来源账号执行「发现模型」。可选来源账号或来源/同步目标；每个账号使用自己的连接配置。新发现只产生正面证据并进入待审核；唯一匹配建议也要复核，歧义保持未映射，手动禁用不会被自动解除。本地发现通过后台任务，完成后刷新中心。</li>
+<li>检查企业集合、客户端别名、明确集合来源和已确认账号模型绑定。<code>remote_model_id</code> 是上游实际接受的名称，不是企业集合 ID。</li>
+<li>选择账号合同或供应商默认价格，保存工作区草稿；预览确认共享映射、逐账号价格和失败回滚范围，再应用。账号同步只覆盖同企业同供应商的现有账号，不复制凭据、地址、余额、成本历史、限流、号池或路由。</li>
+<li>需要实际调用时，在中心执行「接入检查」：选择真实平台 Key，检查协议、映射、价格和路由；没有 Key 时不能显示整体已就绪。检查不发送推理、不预留额度。</li>
+<li>网关使用账号绑定的 <code>remote_model_id</code>，普通/流式请求派发前会校验绑定未漂移。</li>
+</ol>
+<p><strong>完成标志：</strong> 已发布别名 → 企业集合 → 本企业供应商模型 → 已发现且审核通过的账户模型 → 真实 Key 的接入检查通过。</p>
+<h3 id="zh-第-6-步配置普通按量计费和实际成本">第 6 步：配置普通按量计费和实际成本</h3>
+<p>在「模型原价与按量计费」或供应商工作区的「打开计费工作区」中，连续完成原价、倍率/时段、试算/发布三个页签，企业和供应商选择始终保留。</p>
+<ol>
+<li>统一模型原价按企业维护，供应商和账号共用。可直接编辑已发布原价，预览差异后保存为草稿，再录入或调整原币种单价和单位基数，或预览并导入 <a href="../features/payg-original-prices.md">JSON 示例与字段规范</a>。同一模型/档位/维度存在则更新，不存在则新增，相同则跳过；未提供的条目保留。原文件不保存。</li>
+<li>目录价格保持 CNY/USD 原价，例如每百万输入 Token 为 2 USD；统一折算设置自动换算 QUOTA-EQ，不在模型或供应商逐项填写折算率。已启用价格方案中未填维度及显式 0 免费；没有价格方案仍阻断。</li>
+<li>选择供应商，设置基础倍率 M。可按模型/档位分别配置输入、输出、缓存等维度的时段倍率 H；账号合同只覆盖 M，沿用供应商日历。</li>
+<li>选择 IANA 时区（如 <code>Australia/Sydney</code>），设置星期与时段；未覆盖时段使用默认倍率。可配置指定日期全天豁免，或指定日期临时时段；新豁免起点必须严格晚于服务端发布时刻，允许从当前峰时内未来的时间开始。正在生效的豁免不得修改或删除。</li>
+<li>使用选定目录和规则草稿试算，然后分别发布目录、供应商规则。公式为 <code>Σ(用量 / 单位基数 × 原价 × 对应维度 H) × M × 统一折算率</code>。价格或规则发布只影响后续准入的新请求，在途、排队、换账号重试、恢复结算和账单修正使用同一准入快照。</li>
+<li>实际采购成本继续在「成本管理」按供应商/订阅合同原币种维护；企业财务汇率仅服务成本本位币折算，与治理额度的统一换算分别配置。</li>
+</ol>
+<p>次数和积分专用计费已移除，所有订阅统一走上述原价计费；供应商原生积分/次数只用于容量观测。普通按量的旧供应商单价、手填 R、最低扣额和标量峰谷入口已移除，不保留旧版兼容。完整规则、优先级与升级说明见<a href="../features/payg-original-prices.md">普通按量计费</a>。</p>
+<h3 id="zh-第-7-步发布路由">第 7 步：发布路由</h3>
+<p>进入「智能路由」，创建匹配本次客户端协议、模型及组织范围的策略，选定本企业可用池，配置优先级及回退条件。先用页面的模拟功能检查候选，再发布。</p>
+<p>没有有效路由策略时，网关不会凭账号列表自动选择供应商。池有效、成员启用、账号可用、模型映射和协议支持均是候选条件。试连成功仅证明相关连接可用，不能取代路由模拟。</p>
+<h3 id="zh-第-8-步分配内部额度并授权平台-key">第 8 步：分配内部额度并授权平台 Key</h3>
+<p>在「额度治理 → 额度账户」给企业根账户增加治理额度，然后从企业分配到测试部门。填写操作原因；是否要求备注由操作原因配置决定。</p>
+<p>例如，为测试设置企业 1,000 QUOTA-EQ、部门 100、单个 Key 10。这只是内部测试预算示例，不是人民币、美元或官方免费额度。根据第 6 步模拟消耗调整数值，确保可用额度足以覆盖请求预留。</p>
+<p>在「额度治理 → Key 管理」选择「配置 Key 授权」，填写名称、所有者、部门或项目范围、额度来源、金额、有效期、领取期限和允许的客户端协议。使用部门日常额度时选择部门 Key。使用项目额度时按下表操作。</p>
+<h4 id="zh-项目拨款启动与员工发放">项目拨款、启动与员工发放</h4>
+<p>在「组织与项目 → 项目」查看项目状态。项目余额和项目状态分别管理。以下示例中各账户初始余额为零，金额单位均为 QUOTA-EQ。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>操作人</th>
+<th>操作</th>
+<th>核对结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>企业主或财务管理员</td>
+<td>新建项目并指定本企业在职的项目主。在「额度管理」中选择「分配到项目」，拨入 20</td>
+<td>项目可用 20，状态仍为「计划中」</td>
+</tr>
+<tr>
+<td>项目主</td>
+<td>打开本人项目的「额度管理」，用「分配部门项目额度」给参与部门分配 15</td>
+<td>项目可用 5，部门在该项目中可用 15，部门日常余额不变</td>
+</tr>
+<tr>
+<td>企业主或平台管理员</td>
+<td>在项目行点击「启动项目」并确认</td>
+<td>项目变为「进行中」。重复启动不会再次拨款</td>
+</tr>
+<tr>
+<td>部门主</td>
+<td>确认部门分配显示「生效中」。选择项目 Key、对应项目和本部门的项目分配，给本部门员工授权 10</td>
+<td>部门的项目余额剩余 5，员工获得一份待领取的 10 额度授权</td>
+</tr>
+<tr>
+<td>员工</td>
+<td>在「我的 Key」领取并保存密钥</td>
+<td>可按授权协议使用 10 额度，领取时不再扣减部门余额</td>
+</tr>
+</tbody></table></div>
+<p>启动和部门分配可以先后完成。两者均生效、员工仍属于该部门时，部门主才能发放项目 Key。已拨款但仍处于「计划中」时，请企业主或平台管理员启动项目，无须重复拨款。</p>
+<p>授权时划拨的额度已计入首期预算。员工领取后即可在预算和供应商上限内调用，无需再开一笔周期拨款。追加额度使用原来源账户。授权请求超时后先核对授权记录，重试时保留同一操作标识和原参数。</p>
+<p>供应商上限草稿显示下一生效时间，确认发布时请核对时区、版本和比例合计。没有可用的本级日历时使用最近的上级日历，再无日历时使用企业财务时区下月 1 日。一次性额度切换上限时保留累计使用量。周期额度使用本期起点生效的策略。</p>
+<p>切换到 Key 所有者：员工在「我的 Key」领取；有管理入口的所有者可在对应 Key 列表领取。完整 Key 只在领取时展示，立即保存到受控密钥配置中。授权成功但未领取、领取过期或已撤销的 Key 不能正常使用。</p>
+<h3 id="zh-第-9-步通过平台发起最小真实请求">第 9 步：通过平台发起最小真实请求</h3>
+<p>开发环境网关地址是 <code>http://localhost:3000/v1</code>，生产环境使用部署的 HTTPS 域名加 <code>/v1</code>。把客户端 <code>model</code> 改为第 3 步已发布别名，API Key 使用刚领取的平台 Key。</p>
+<p>类 Unix 环境可将以下非敏感请求体保存为 <code>request.json</code>，通过受控环境变量提供 <code>BUSTOKEN_ACCESS_KEY</code>：</p>
+<pre><code class="language-json">{
+  &quot;model&quot;: &quot;YOUR_PUBLISHED_MODEL_ALIAS&quot;,
+  &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Reply OK only&quot;}],
+  &quot;max_tokens&quot;: 16,
+  &quot;stream&quot;: false
+}
+</code></pre>
+<pre><code class="language-bash">curl --fail-with-body http://localhost:3000/v1/chat/completions \
+  -H &quot;Authorization: Bearer $BUSTOKEN_ACCESS_KEY&quot; \
+  -H &#39;Content-Type: application/json&#39; \
+  --data-binary @request.json
+</code></pre>
+<p>可重试的同一次逻辑请求应复用同一个 <code>Idempotency-Key</code> 和相同请求体；独立请求使用新标识。不要给不同请求反复使用同一个固定值。完整 SDK 配置与兼容边界见<a href="api.html?lang=zh">接口文档</a>。</p>
+<h3 id="zh-企业设置额度与超额">企业设置：额度与超额</h3>
+<p>企业主在「企业设置」查看、保存本企业策略；平台管理员必须先明确选择企业。员工、部门/项目管理员、财务和运营管理员不能借此页面或接口修改策略，也不能跨企业读取。初始策略关闭超额，比例为 10%、每账户绝对上限 100 QUOTA-EQ、预警比例 80%；表单建议值不代表已启用。</p>
+<p>启用后，每个 Access Key 的额度账户单独计算：<strong>超额上限 = min(当前有效周期已授予额度 × 超额比例，每账户绝对上限)</strong>。没有当前有效周期时上限为零，不使用历史累计充值或其他账户余额作为基数。该上限提供新请求的准入空间，不向账本充值；供应商明确设置的额度限制仍生效。</p>
+<p>保存会提交页面显示的策略版本。遇到版本冲突时保留输入，但必须刷新、核对他人变更后再保存。新请求使用最新已提交版本；已接纳请求保留其准入时冻结的策略和周期。后续调低上限或关闭超额不会抹掉已发生的消费，实际用量即使超出上限也必须全额入账。</p>
+<p>账户表分别显示账面余额、预留/在途、待结算、实际欠额、超额上限和有效可用。<strong>待结算已包含在预留中，不重复扣减</strong>；已知实际消费超过原预留的部分也持续占用，直到结算释放。有效可用为 <code>max(账面余额 − 预留 + 超额上限, 0)</code>。预警按每个账户的已占用超额判断；刷新可查看结算后的最新金额。</p>
+<h3 id="zh-第-10-步确认入账再扩大使用">第 10 步：确认入账，再扩大使用</h3>
+<p>在「请求审计」查请求结果及追踪标识；在「用量明细」核对目标企业、用户、Key、模型、供应商账号、输入/输出及缓存维度；在「额度流水」核对预留和结算；在「成本管理」查看实际成本证据和状态。</p>
+<p>默认保留正常同步结算；部署显式启用正常后置结算后，模型响应结束可先于账务完成，Poller 的 gateway-settlement 消费持久任务，business-outbox 继续处理后续投影。请求审计由独立审计消费者投影。出现 <code>pending</code> / <code>unknown</code> 时，先查「运行记录」和恢复任务，不要手动删除预留或把未知用量强行改成零。业务返回成功与财务完成是两个需要分别检查的结果。</p>
+<p>请求审计详情将响应头快照和最终留存分开显示：<code>X-Request-Audit-Recording-At: response-start</code> 表示响应开始时的观察；<code>X-Request-Audit-Recording: durable</code> <strong>不保证整个流结束后的最终审计已经保存</strong>。详情中 <code>not_confirmed</code> 为尚未确认终态，<code>recorded</code> 为已持久化终态，<code>recorded_with_gaps</code> 表示终态已记录但有缺口；这些状态也不能代替账务状态检查。</p>
+<p>只有平台管理员能在「请求审计」顶部查看记录状态面板及 <code>/api/v1/request-audit/recording-status</code>：关注不可用实例、落盘降级、缺口计数、数据库待投影数量/最老等待时间和 spool 文件数。面板读取保留的生产者检查点，是有观察时间的快照，不是所有实例实时健康证明；企业主仍只能查看本企业请求详情。状态面板加载失败时，请求列表可独立继续查询。网关 ready 不以审计存储健康为门槛，因此 ready 为 200 不能证明审计完整；缺口需结合生产者日志与运维告警调查，不能删除待办使数字归零。</p>
+<p>在请求审计详情展开「上游尝试」和「客户用量 / 结算」行，可核对当次冻结的档位策略、响应观察、计费档位和计价来源。页面顶部网关摘要只展示实际保存的客户端档位或拒绝策略，不代表已结算用量；历史缺失字段显示未记录，不补造默认档位。</p>
+<p><strong>首次接通验收：</strong> 有正常模型响应；归属正确；用量维度可解释；治理额度变化与规则一致；成本已计价或有明确待处理原因；没有跨企业数据可见。</p>
+<h2 id="zh-3-opencode-go-订阅接入">3. OpenCode Go 订阅接入</h2>
+<p>这里的 OpenCode Go 是上游订阅产品。Bustoken 软件采用独立的离线签名授权；供给订阅或平台 Key 不会授予 Bustoken 商业组件权限。</p>
+<ol>
+<li>使用本企业的 OpenCode Go 供应商，核对接入地址与模型协议；创建并发布实际合同对应的普通订阅版本，绑定账号。预置费用是配置模板，不代表官方现价。</li>
+<li>在“余额与额度查询”复制 OpenCode Go usage 内置模板为企业配置，核对供应商、字段映射和轮询周期。内置模板只能查看，不可直接执行或修改。</li>
+<li>创建或编辑账号，使用通用 API Key 字段保存官方 Key 并选择本企业查询配置；旧插件专用绑定按钮已删除。选择该账号测试配置，测试成功后启用，再手动查额度。</li>
+<li>完成模型映射、固定订阅成本、路由、内部额度及平台 Key 后再发送最小请求。普通订阅按原币发布，不要求治理折算前置条件；请求扣额使用企业统一模型原价和供应商倍率。</li>
+</ol>
+<p>供应商分组支持收起/展开，保留原有筛选和分页。点击账号额度区域打开右侧抽屉：上半部分展示上游返回的五小时、周、月字段，缺失显示“未返回”；不计算剩余额度、不推算重置时间、不再展示疑似重置次数。0 和 0.5 等小数原值保留。</p>
+<p>普通订阅账号可在同一抽屉开启四档容量估算，选择同时返回套餐总额和余量的资源，保存后直接查看 25%、50%、75%、100% 结果。不要用五小时或每周调用限制代替整包总量。估算仅使用启用后可观测的原生消耗与同区间已结算 QUOTA-EQ，在途或暂估用量等待完整结算；详情见<a href="../features/ordinary-subscriptions.md">普通订阅与容量估算</a>。</p>
+<p>下半部分是本平台实际派发统计，按最近 5h、今日、本周独立展示请求数、Token 及分币种原生金额。今日/本周使用北京时间，本周从周一 00:00 开始；它们与上游额度周期无关，也不能替代固定订阅成本或正式账单。详情只在打开账号时加载，不为整页账号逐一读取统计。</p>
+<p>绑定普通订阅的账号可直接在额度抽屉启用四档容量估算，并查看 25%、50%、75%、100% 的实际观测及结算状态；详见<a href="../features/ordinary-subscriptions.md">普通订阅与容量估算</a>。自定义字段识别、测试/删除流程及存量升级见<a href="../features/enterprise-quota-queries.md">专题说明</a>。</p>
+<h2 id="zh-4-本地-ollama-接入">4. 本地 Ollama 接入</h2>
+<ol>
+<li>在「供给与账号池 → 本地推理」配置企业网络策略，允许实际推理主机/IP 或 CIDR、端口；访问 loopback 需相应许可。</li>
+<li>创建本地服务和节点，填写实际 endpoint、认证方式、并发和权重，然后执行创建与诊断。</li>
+<li>执行模型同步并等待 <code>local-model-sync</code> 任务处理，在待审阅模型中完成企业集合映射和启用。</li>
+<li>复用前述账号成本、池、治理计价、路由、额度和 Key 配置，发送一句短提示，输出上限可设 16。</li>
+</ol>
+<p>endpoint 中的 localhost 是后端/Poller 所在机器；容器内不是宿主机。不要把全网段加入白名单来解决单机连通问题。设备性能有限时保持并发 1，允许合理冷启动超时，只做少量测试。本地模型仍消耗设备资源和内部额度，是否设置零成本必须有明确成本政策。</p>
+<h2 id="zh-5-日常管理">5. 日常管理</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>入口及操作</th>
+<th>检查结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>新成员入职</td>
+<td>用户管理创建成员，关联部门；额度治理授权 Key</td>
+<td>所有者可领取，权限和预算正确</td>
+</tr>
+<tr>
+<td>人员离职</td>
+<td>停用用户、撤销其 Key，处理未结请求</td>
+<td>后续请求拒绝，历史归属保留</td>
+</tr>
+<tr>
+<td>追加额度</td>
+<td>额度账户按权限调整/分配，填写原因</td>
+<td>源/目标流水和可用余额一致</td>
+</tr>
+<tr>
+<td>额度不足申请</td>
+<td>审批工作流提交申请，有权限者审批</td>
+<td>生效动作与审批记录对应</td>
+</tr>
+<tr>
+<td>替换官方 Key</td>
+<td>供应商账号操作栏更换/绑定，再试连</td>
+<td>新凭据生效，旧失败状态已恢复</td>
+</tr>
+<tr>
+<td>上线新价格</td>
+<td>新增版本、模拟、发布，确认有效期</td>
+<td>新请求用新版本，历史证据不变</td>
+</tr>
+<tr>
+<td>月度关账</td>
+<td>订阅周期关闭、成本分摊、正式账单对账</td>
+<td>未知用量、未分配成本都有去向</td>
+</tr>
+<tr>
+<td>告警和可用性</td>
+<td>企业预警、SLA 运维、运行记录</td>
+<td>接收人、通道、任务执行结果正确</td>
+</tr>
+<tr>
+<td>内容与审计</td>
+<td>内容安全、请求审计、审计日志</td>
+<td>规则版本、脱敏、拦截及完整性证据可追溯</td>
+</tr>
+<tr>
+<td>品牌与集成</td>
+<td>组织品牌、系统配置中的 SSO/OA/通知等</td>
+<td>域名、授权、网络策略分别验证</td>
+</tr>
+</tbody></table></div>
+<p>内容安全当前主链路以输入脱敏、规则/语义检测及审核为主；输出检测仍属于后续能力，不能据页面配置推断已完成输出过滤。内部审核模型用量与客户业务调用分开记录。</p>
+<h3 id="zh-51-审批操作与结果核对">5.1 审批操作与结果核对</h3>
+<p>员工在「审批工作流」选择额度来源和申请金额。申请新 Key 时填写名称和客户端协议，追加额度时选择本人已有的有效 Key。员工只需提交一次。「我的申请」仅显示本人提交的记录，「待我审批」按当前审批权限列出待办。两处均可搜索和翻页，列表总数按筛选结果计算。</p>
+<ul>
+<li><strong>余额足够</strong>时，部门主在「待我审批」打开员工申请，核对来源、金额后通过。新授权进入待领取状态，已有 Key 的追加额度直接到账。</li>
+<li><strong>余额不足</strong>时，部门主从员工原单选择「向财务申请补额」或「向项目主申请补额」。普通部门额度由财务审批，项目额度由该项目的项目主审批。系统按当前缺口生成关联申请。</li>
+<li><strong>补额到账后</strong>，部门主刷新待办，打开员工原单，点击「确认原单」。例如员工申请 10、部门可用 6，补额单只申请 4。到账后部门可用 10，确认原单后才把 10 划给员工。</li>
+</ul>
+<p>补额被驳回时，原单仍保留。员工撤回原单会一并取消待审的补额单。若实际缺口或额度来源已经变化，请部门主核对最新余额，再处理补额单。</p>
+<p>申请创建后为 <code>pending</code>。当前步骤的指定审批人处理通过或驳回；申请人本人或系统管理员可取消仍在等待的申请。中间步骤通过只推进审批流程，最后一步通过才执行额度变更或成本版本发布。业务执行失败时本次审批事务回滚，需排查失败原因后再处理。</p>
+<p>完成后同时核对申请状态、审批记录和业务结果。企业总账户调增交易保留申请人为操作人，并记录终审批准人。员工授权记录中的发放人为执行审批的部门主。已通过、驳回或取消的申请不能再次通过、驳回或取消；页面过期或多人同时操作时，刷新后查看最终状态。停用模板阻止新申请，不自动取消已有待办。</p>
+<h4 id="zh-用量核对和导出">用量核对和导出</h4>
+<p>请求数和成功率按发起时间统计。没有样本时，成功率显示为暂无数据。用量按记账时间统计，实际成本按分录时间统计。跨期调账会在入账期显示独立成本行，原用量只用于确定归属和筛选条件。</p>
+<p>用量证据不完整时保留预留。到期后，系统按估算值同步处理个人额度、供应商上限和账号时窗。财务在用量详情填写账单引用和供应商原始计量字段，预览差额后确认。系统保留估算和更正记录，按原请求价格补差。仍有待核对或未完成结算的调用时，吊销会先阻止新请求。完成核对和结算后，请重试吊销或项目关账，核对退回金额。</p>
+<h4 id="zh-导出与邮件查收">导出与邮件查收</h4>
+<p>用量、审计日志和合规报告按权限和筛选条件确定数据行数，表头不计入。平台管理员进行大批量导出前先选定一家企业。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>导出方式</th>
+<th>如何取得文件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>手动导出，最多 100,000 条</td>
+<td>在浏览器下载文件</td>
+</tr>
+<tr>
+<td>手动导出，超过 100,000 条</td>
+<td>系统通过企业 SMTP 渠道将 ZIP 发到申请人的绑定邮箱。在导出提示中刷新投递状态</td>
+</tr>
+<tr>
+<td>定时用量导出，超过 100,000 条</td>
+<td>计划须选用启用的 SMTP 渠道，ZIP 发给该渠道配置的收件人。文件名包含企业编号和计划编号</td>
+</tr>
+</tbody></table></div>
+<p>邮件服务器接受后仍需查收。提示投递结果待确认时，请先用任务编号核对收件箱和邮件日志，避免重复申请。收到分卷时，将全部文件放在同一目录，用 7-Zip 打开 <code>.zip.001</code>。定时导出的 ZIP 内可能包含多个按序编号的 XLSX 工作簿，汇总前请核对所有分册。</p>
+<h3 id="zh-52-集成配置和通知测试">5.2 集成配置和通知测试</h3>
+<p>SSO、OA、通知渠道和导出计划的“已保存”“已启用”分别表示配置已持久化、运行开关已打开，仍需按<a href="../operations/integration-acceptance.md">集成与业务验收规程</a>完成目标环境验证。</p>
+<p>OA 离职联动必须提供邮箱。有工号时，工号和邮箱须对应本企业的同一名员工。未提供工号或工号为空时，系统仅按邮箱匹配。身份冲突时系统停止处理，请核实人员信息后用新事件编号提交。重试原事件仍绑定首次匹配的员工，详见 <a href="api.html?lang=zh">OA 接口</a>。</p>
+<p>员工 SSO 使用 OAuth2/OIDC 授权码登录。启用前在服务环境中配置 <code>OAUTH_ALLOWED_HOSTS</code>，填写 IdP 使用的精确主机名，以逗号分隔；默认空值拒绝外连。单次请求超时使用 <code>SSO_OAUTH_HTTP_TIMEOUT_SECONDS</code>（默认 15 秒）。旧供应商 OAuth 超时配置已移除。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>页面测试结果</th>
+<th>已确认的事实</th>
+<th>继续核对</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>邮件服务器已接受</td>
+<td>SMTP 服务器接受了测试邮件</td>
+<td>在目标邮箱确认收件及内容</td>
+</tr>
+<tr>
+<td>接收端已接受</td>
+<td>Webhook/IM 接收端接受了请求</td>
+<td>在目标系统确认消息或业务动作</td>
+</tr>
+<tr>
+<td>站内配置检查完成</td>
+<td>测试路径完成配置检查，未生成真实站内信</td>
+<td>触发实际业务事件并检查收件箱</td>
+</tr>
+<tr>
+<td>运行中、失败或未知</td>
+<td>尚无可认定的成功结果</td>
+<td>查看测试记录及错误，修正后重试</td>
+</tr>
+</tbody></table></div>
+<p>手动测试通知渠道或导出计划会执行实际投递，即使配置处于停用状态；测试不会自动启用配置，也不会推进正式导出计划的执行时间。编辑已有通知渠道且未输入新秘密时，“测试配置”使用已保存渠道；需要验证其他字段的改动，应先保存后再测试。</p>
+<p>当前 R09 的本地回归已完成，真实 SSO/OA、SMTP/Webhook/IM、供应商和本地推理服务联调暂缓。内测优先在 Linux 原生部署环境逐项验收并保存脱敏证据，Docker 部署后续另验。</p>
+<h3 id="zh-53-预算预警预付余额和品牌发布">5.3 预算预警、预付余额和品牌发布</h3>
+<p>在财务预算中核对预警来源和实际阈值。预算可沿用告警模板，也可单独指定比例。旧记录的 80% 若无法判断来源，页面会标为待确认，确认前沿用模板。财务可选择沿用模板或固定为 80%。零预算只在净成本大于零时触发，净成本回到零后按恢复规则处理。</p>
+<p>检查上游预付余额时，同时确认快照的更新时间和币种。缺少总额时可按指定币种设置金额阈值。过期或无法读取的快照不会解除已有告警。</p>
+<h4 id="zh-品牌图片和双因素认证">品牌图片和双因素认证</h4>
+<p>平台管理员可上传平台或企业素材，企业主可管理本企业素材。请使用单帧静态图片。长宽比按较长边除以较短边计算，尺寸按图片方向校正后的结果检查。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>素材</th>
+<th>可上传格式</th>
+<th>文件上限</th>
+<th>尺寸限制</th>
+<th>保存格式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Logo</td>
+<td>PNG、JPEG、WebP</td>
+<td>2 MiB</td>
+<td>宽至少 128 像素，最多 400 万像素，长宽比不超过 8</td>
+<td>透明 PNG</td>
+</tr>
+<tr>
+<td>网站图标</td>
+<td>PNG、WebP</td>
+<td>512 KiB</td>
+<td>正方形，边长 32 至 512 像素</td>
+<td>透明 PNG</td>
+</tr>
+<tr>
+<td>登录背景</td>
+<td>PNG、JPEG、WebP</td>
+<td>5 MiB</td>
+<td>至少 1280 × 720，最多 2000 万像素，长宽比不超过 4</td>
+<td>WebP</td>
+</tr>
+</tbody></table></div>
+<p>文件上限同时适用于原图和转码后文件。系统移除上传图片中的元数据。若提示素材无效，请检查真实格式、是否带动画和转正后的尺寸。已有素材可继续使用。</p>
+<p>双因素认证绑定二维码在本地生成。已绑定的用户可继续使用原验证器。新绑定时请使用验证器扫码，或手工录入页面显示的密钥。请勿转发二维码或密钥。</p>
+<p>保存组织品牌草稿后先检查预览。发布后品牌与登录入口标识同时生效。切换到历史版本前请核对目标版本的入口标识，切换后检查该入口能否打开。其他管理员已更新草稿时，先刷新再编辑。</p>
+<h3 id="zh-54-结束和关闭项目">5.4 结束和关闭项目</h3>
+<p>在「组织与项目 → 项目」选择「结束项目」，状态变为「结束中」。此时停止新授权和普通拨款。项目主可处理本人负责的项目。核对未结请求和预留后，再选择「关闭项目」，填写操作原因并确认。</p>
+<p>关账时，系统撤销仍待领取的授权，回收项目 Key 的未用额度，再将部门剩余额度退回项目、将项目余款退回原资金来源。已撤销或已过期授权的原操作人、原因和退款交易号保留。若有在途请求、未结预留或资金记录不一致，先核对结算和授权记录，处理完成后再试。</p>
+<p>从未拨款且没有分配、授权或消费记录的项目，可以在结束后直接关闭，无须先拨款。关账完成时状态为「已完成」。已结束的项目不能重新启动，继任项目需要单独启动。</p>
+<h2 id="zh-6-正式账单与成本对账">6. 正式账单与成本对账</h2>
+<p>“看起来相近”不等于已经对账。只有与同账号、同周期、同币种的正式账单核对，才能判断财务金额差异。余额变化还可能包含充值、退款和其他系统调用，不能直接作为本系统费用。</p>
+<p>在「对账管理 → 账单总额对账」执行：</p>
+<ol>
+<li>选择供应商账号及已经结束的账期。区间采用开始包含、结束不包含；按正式账单时区换算，避免漏算/重复。</li>
+<li>输入正式账单编号、原币总额和币种，选择账单原件计算 SHA-256，并确认来源确为正式账单。页面计算摘要不等于上传或归档原件，原件需由企业保存。</li>
+<li>选择 PAYG、订阅固定费或汇率差异。订阅需选择已经关闭的周期；必要时明确企业已发布的财务汇率。</li>
+<li>预览原账合计、目标合计、舍入/单价/汇率差异及调整行。核对预览后确认。</li>
+<li>系统使用冻结计划和幂等控制写调整记录，保留原始成本条目。确认后复核原币和本位币两个合计及调整来源。</li>
+</ol>
+<p>同一期间仍有未计价、未确定用量，或订阅尚未关闭时，应先处理未决项。已确认账期不能随意重复确认；预览过期或底层事实变化时重新预览。存在既有账单导入/匹配批次时，可以从批次的匹配视图进入调整预览。</p>
+<p>每笔成本的六位小数舍入与原币高精度总额可能产生尾差；有可信账单时可通过独立调整记录对齐。对账不修改原合同、不回写历史 Token 数、不冲减 QUOTA-EQ。</p>
+<p>例如上游网页逐行四舍五入展示的美元等值合计，与窗口高精度估值相差约 2%，并不能说明发生了等额现金损耗。Go 固定订阅应按实际固定费用和账期关闭后的分摊核账，不能把窗口估值差额直接平进财务账。</p>
+<h2 id="zh-7-失败时按链路检查">7. 失败时按链路检查</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>优先检查</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>无法登录</td>
+<td>密码、用户状态、企业归属、IP 白名单、Redis 和登录限流；不要反复猜密码</td>
+</tr>
+<tr>
+<td>401 或 Key 无效</td>
+<td>是否误用了管理 JWT/官方 Key；平台 Key 是否领取、过期、撤销；pepper 是否保留</td>
+</tr>
+<tr>
+<td>模型/别名不可解析</td>
+<td>客户端 model、协议、已发布别名、生效时间、企业集合状态</td>
+</tr>
+<tr>
+<td>没有可用账号/路由</td>
+<td>路由是否发布；同企业同供应商池成员；模型映射、账号/窗口状态、并发</td>
+</tr>
+<tr>
+<td>计价缺失</td>
+<td>原生规则范围和有效期、集合价格方案/档位/维度、成本版本、企业汇率</td>
+</tr>
+<tr>
+<td>项目已拨款却无法授权，或返回 403</td>
+<td>核对项目是否「进行中」、本部门分配是否「生效中」及在有效期内、操作人是否为该部门的部门主、员工是否属于该部门。按第 8 步排查</td>
+</tr>
+<tr>
+<td>内部额度不足</td>
+<td>企业/部门/项目/Key 可用余额、预留、周期、额度分配路径</td>
+</tr>
+<tr>
+<td>额度来源探测失败</td>
+<td>查询配置和周期校验、授权、DNS/代理、Poller；Go 失效 Key 重新绑定</td>
+</tr>
+<tr>
+<td>本地模型不可用</td>
+<td>从 API 所在网络验证 endpoint，检查白名单、模型审阅和冷启动</td>
+</tr>
+<tr>
+<td>请求已返回但报表未更新</td>
+<td>Poller 对应任务、outbox、恢复/补偿和 <code>unknown</code> 原因</td>
+</tr>
+<tr>
+<td>对账不能确认</td>
+<td>正式账单证据、已结束区间、未计价项目、订阅关闭、币种/汇率及重复账期</td>
+</tr>
+</tbody></table></div>
+<p>保留时间、接口、脱敏错误码、追踪 ID 和记录 ID；不要将完整请求正文、密码或 Key 发到普通日志。管理员可运行只读的 <code>python -m tools.audit_key_gateway_readiness</code> 辅助核对链路，结果仍需结合当次请求证据。</p>
+<p>诊断输出的 <code>collections[].route_protocol_details[]</code> 按路由和协议列出实际共享候选及排除原因；<code>runtime_limits_checked:false</code> 表示未执行动态容量准入，<code>routing_conditions_evaluated:false</code> 表示未代入具体 Key 请求条件。<code>--enterprise-id</code> 过滤集合明细，顶层 <code>summary_scope=all_enterprises</code> 汇总仍是全企业口径，不能将候选诊断当作成功调用承诺。</p>
+<h2 id="zh-8-本手册的核对来源">8. 本手册的核对来源</h2>
+<ul>
+<li><a href="../../frontend/src/router/navigation.js">前端导航</a>、<a href="../../frontend/src/views">页面实现</a>、<a href="../../frontend/src/api">前端 API</a>。</li>
+<li><a href="../../app/domains/platform/api/enterprises.py">企业创建</a>、<a href="../../app/domains/supply/provider_catalog.py">供应商目录</a>、<a href="../../app/domains/supply">供应与路由</a>。</li>
+<li><a href="../../app/domains/accounting">网关与归集</a>、<a href="../../app/domains/governance">额度治理</a>、<a href="../../app/domains/costing">成本与对账</a>。</li>
+<li><a href="../openapi/quota_eq_backend_openapi.json">正式接口快照</a>、<a href="../sql">SQL 发布文件</a>。</li>
+</ul>
+<h2 id="zh-当前额度与路由行为">当前额度与路由行为</h2>
+<p>额度查询统一使用公共 HTTP 组件；内置 OpenCode Go usage、DeepSeek 余额模板，支持自定义字段映射。Codex / Anthropic 专用响应头采集已删除，平台可用余额与上游明确返回的余量仍展示。路由必须显式保存并启用；集合来源和目标池必须明确，无企业路由不回退。</p>
+<h2 id="zh-当前-fast-与手动价格导入">当前 Fast 与手动价格导入</h2>
+<p>在模型与供应商中心打开「OpenAI 服务档位策略」，配置规则顺序、用户、账号范围和出站模型白名单，保存前可试算。空规则默认透传；过滤会删除 service_tier，缺省只由 missing + force_priority 升级。按实际接口约定配置可信响应，不能因为使用 API Key 就把反代视为官方接口。</p>
+<p>原价窗口首次打开即显示 JSON 模板，支持普通、普通加 Fast、含缓存示例及复制/下载，填入前保护已有内容。从 models.dev 导入时先选来源供应商，再筛选分页、勾选模型/档位/维度并关联企业集合。先显式选择企业集合；外部同名不会自动建立集合身份。预览核对旧新单价、USD 单位、来源快照、作用范围和错误；应用只写草稿，检查后手动发布。</p>
+<p>供应商规则可配置 Fast/Flex/Ultrafast 倍率并按模型覆盖。Fast 依次采用显式倍率、独立 Priority 价、基础 Token 价乘中性倍率 1；导入不改写倍率。请求与用量详情可核对原始、出站、响应和计费档位及来源。完整当前规则及历史迁移边界见<a href="../features/service-tier-pricing.md">专题</a>。</p>
+<h2 id="zh-1127-配置交互">1.12.7 配置交互</h2>
+<p>企业 owner 在集合工作区明确选择已确认的账号模型来源，设置企业内调用别名、直接基础价格和路由目标，复核后保存或启用；集合稳定身份贯穿价格、路由和账务。admin 只能按企业查看脱敏业务概览，不能代替 owner 发现、确认或写入业务配置。来源规则先预览，再带摘要保存；同名、同池或 models.dev 建议都不能自动授权来源。</p>
+<p>已启用方案中的空价格维度为 0；整个方案未配置则拒绝使用。价格导入按企业集合稳定代码映射，缺省维度首次保存补零，部分更新保留未提供字段，显式 null 清零。无独立档位方案或显式高级规则时使用基础价格与中性倍率 1。账号倍率、日历及既有高级规则仍可显式配置；预览和打开编辑不产生发布。</p>
+</article><article class="doc-panel" data-language="en" hidden><h1 id="en-bustoken-user-manual">Bustoken User Manual</h1>
+<p><a href="manual.html?lang=zh">简体中文</a> | <strong>English</strong></p>
+<p>Version <strong>1.12.10</strong>. These guides describe the code and locked dependencies in this repository.</p>
+<h2 id="en-1-identities-keys-and-units">1. Identities, keys and units</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>admin</td>
+<td>Manage organizations/authentication, enterprise overdraft policies and platform conversion settings; read-only supply/business overview</td>
+</tr>
+<tr>
+<td>enterprise_owner</td>
+<td>Operate the enterprise&#39;s supply, organization, routing, quotas, costs and reconciliation</td>
+</tr>
+<tr>
+<td>Project manager (<code>project_manager</code>)</td>
+<td>Allocate project funds to participating departments and approve their funding requests for assigned projects. This role cannot start projects or issue employee keys and top-ups.</td>
+</tr>
+<tr>
+<td>Department administrator (<code>department_admin</code>)</td>
+<td>Review requests from employees in the department and issue keys and top-ups from its own project allocation.</td>
+</tr>
+<tr>
+<td>Finance/operations administrators</td>
+<td>Maintain financial or operational resources; publishing rights differ</td>
+</tr>
+<tr>
+<td>employee</td>
+<td>Claim their platform key, call models and inspect their own usage</td>
+</tr>
+<tr>
+<td>Management JWT</td>
+<td>Authenticate management requests under <code>/api/v1</code></td>
+</tr>
+<tr>
+<td>Platform Access Key, prefix bt2_</td>
+<td>Authenticate model requests under <code>/v1</code></td>
+</tr>
+<tr>
+<td>Official provider key</td>
+<td>Authenticate server-to-provider traffic; store it on the enterprise provider account</td>
+</tr>
+</tbody></table></div>
+<p>QUOTA-EQ is an internal governance unit. Provider cash balances and time windows are availability evidence. Actual costs are monetary entries based on contracts, exchange rates and statements. Do not substitute one for another.</p>
+<p>Custom roles accept only <code>menu.&lt;navigation_name&gt;</code> and <code>function.&lt;route_name&gt;</code>. Menu access does not grant API operations. Empty custom roles and roles containing only retired permission keys no longer allow business operations by default; reassign current permissions to any such beta roles. Audit verification, retry and report creation have separate grants. Operations administrators are readers by default and need a custom role granting the specific operation to launch a task.</p>
+<h3 id="en-software-licensing-and-first-use">Software licensing and first use</h3>
+<p>An administrator checks License Management for verified status and the deployment-wide count of enabled, undeleted accounts. Administrators, enterprise owners and employees all count. Community defaults to five accounts; import a valid deployment-bound commercial file before growing beyond that limit. Grants license commercial components individually and do not replace roles or enterprise permissions.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Commercial component</th>
+<th>Grant key</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Scheduled report delivery</td>
+<td><code>reports.delivery_automation</code></td>
+</tr>
+<tr>
+<td>SLA operations</td>
+<td><code>operations.sla</code></td>
+</tr>
+<tr>
+<td>Compliance audit</td>
+<td><code>audit.compliance</code></td>
+</tr>
+<tr>
+<td>Enterprise SSO</td>
+<td><code>integrations.sso</code></td>
+</tr>
+<tr>
+<td>OA offboarding</td>
+<td><code>integrations.oa_offboarding</code></td>
+</tr>
+<tr>
+<td>Custom approval templates</td>
+<td><code>workflow.approval_templates</code></td>
+</tr>
+<tr>
+<td>Branding</td>
+<td><code>branding.customization</code></td>
+</tr>
+<tr>
+<td>Content safety governance</td>
+<td><code>security.content_safety</code></td>
+</tr>
+</tbody></table></div>
+<p>Gates apply to declared new actions while preserving history, accepted requests and financial closeout. Trials are issued on request with finite validity, without a fixed trial length, grace period or over-limit continuation. Only administrators see deployment counts and 30/seven-day expiry banners; ordinary users see capabilities and denial reasons. Expired commercial licensing does not fall back to Community. Preview and import a complete higher-revision file to recover; manually re-enable stopped report schedules. See <a href="../en/operations/licensing-lifecycle.md">licensing lifecycle</a>.</p>
+<p>For new model calls, HTTP 403 / <code>LICENSE_USER_LIMIT_EXCEEDED</code>, <code>LICENSE_EXPIRED</code> or <code>LICENSE_DOCUMENT_INVALID</code> requires administrator review of users, validity and signature status. HTTP 503 when licensing checks are unavailable requires dependency recovery, not rotating platform keys.</p>
+<h2 id="en-2-from-a-running-deployment-to-the-first-request">2. From a running deployment to the first request</h2>
+<p>Start with one inexpensive cloud model. Configure locally and use simulations before sending paid requests.</p>
+<h3 id="en-step-0-confirm-the-deployment">Step 0: Confirm the deployment</h3>
+<p>Run MySQL, Redis, the frontend and all five backend processes, including management API, gateway API, audit API, audit consumer and Poller; HTTP APIs do not run business consumer loops. Development normally uses <code>http://localhost:3000</code>. Backend <code>/health/live</code> checks process responsiveness; <code>/health/ready</code> checks completed startup, MySQL and Redis and returns 503 when the instance is unavailable. Check background task progress separately with Poller and audit-consumer <code>--health</code>; API readiness does not prove upstream requests work. See <a href="../en/health-checks.md">health-check operations</a>.</p>
+<p>The first system administrator login and password come from <code>INIT_ADMIN_USERNAME</code> and <code>INIT_ADMIN_PASSWORD</code>; both must be configured explicitly. Changing them does not rename or reset an existing active administrator. Demo users are no longer registered automatically. Check API readiness for HTTP 200 and run <code>python -m app.poller --check</code> for startup validation. Use <code>--health</code> for healthy expected tasks and <code>--status</code> for diagnostics, as described in <a href="deploy.html?lang=en">Deployment</a>. Do not treat disabled (no enabled tasks) as evidence that background work is running; bounded initial grace or retries appear as degraded.</p>
+<h3 id="en-step-1-create-the-enterprise-and-its-owner">Step 1: Create the enterprise and its owner</h3>
+<p>As admin, open Organization &amp; Projects → Enterprises, create an enterprise with a unique code, and create its enterprise_owner in User Management. The enterprise receives its own zero-balance root quota account, default operation reasons, built-in provider configurations and default pools.</p>
+<p>Sign out of admin and use the enterprise owner for the following business setup. Built-in providers are copied configuration templates, not shared system-owned upstream accounts. The current presets include DeepSeek, OpenCode Go, GLM, Kimi, Xiaomi MiMo and Bailian. They do not contain credentials. Enterprise CRUD remains subject to dependent-resource constraints.</p>
+<p>The enterprise creation form does not expose every financial field. Confirm base currency, financial timezone and rounding through the supported management capability before accumulating costs; do not patch existing financial data directly in SQL.</p>
+<h3 id="en-step-2-create-a-department-and-key-owner">Step 2: Create a department and key owner</h3>
+<p>Create a department, initially without a manager if necessary, then create an employee or department administrator and associate them with that department. To use project funds, assign a project manager, allocate funds to the department and have the enterprise owner or platform administrator start the project. See Step 8.</p>
+<p>Choose the actual user who will claim the test platform key. Testing through this user verifies ownership and reporting; an admin JWT is not a gateway credential.</p>
+<h3 id="en-step-3-plan-an-enterprise-collection">Step 3: Plan an enterprise collection</h3>
+<h3 id="en-step-4-connect-an-enterprise-provider-account">Step 4: Connect an enterprise provider account</h3>
+<p>As enterprise owner, open Supply &amp; Account Pools. Select the enterprise&#39;s DeepSeek configuration, check its endpoint and <code>openai_chat</code> protocol, and create an account with the official key and a default or custom pool.</p>
+<p>For standard API-key authentication, use the Authorization header with the <code>Bearer </code> prefix; enter only the raw official key in the key field. Keep it out of notes and logs.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Availability mode</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>prepaid_balance</td>
+<td>Bind and test the official balance query source</td>
+</tr>
+<tr>
+<td>quota_windows</td>
+<td>Bind the window source and refresh observations</td>
+</tr>
+<tr>
+<td>unlimited</td>
+<td>Skip this availability gate only; costs, budgets, routing and rate limits still apply</td>
+</tr>
+</tbody></table></div>
+<p>If account creation requires cost terms, enter an actual initial contract rate, currency, unit size and effective time to create the account, then complete all applicable dimensions in Step 6. Do not bypass required costs with a temporary zero rate.</p>
+<p>Balance &amp; Quota Queries manages enterprise configurations, read-only built-in templates and polling intervals in seconds. Copy a template into an enterprise configuration, edit its request/mapping, bind an account and test before enabling active HTTP collection. Sample preview uses the same parser without upstream access and does not verify a configuration. Delete is available only after account references are removed. Manual refresh/test bypasses scheduled cooldown while retaining account-state and concurrency protections; scheduled collection needs Poller. See the <a href="../features/enterprise-quota-queries.en.md">query guide</a>.</p>
+<p>Accounts, pools and memberships must belong to the same enterprise and provider. Default pools are managed resources; create custom pools for additional grouping.</p>
+<p>Open <strong>Accounts → Account health settings</strong> to manage one policy for the enterprise. Enterprise owners and operations administrators can edit; platform, finance and department administrators have read-only access. Each account retains independent failure counts and cooldown state. The initial form contains suggested values; <strong>protection starts only after saving</strong>, and unconfigured enterprises retain the existing account eligibility checks.</p>
+<p>The page controls enablement, consecutive-failure threshold, failure reset interval, transient-error cooldown, default 429 cooldown, 401 cooldown and maximum cooldown. Advanced settings cover the recovery-probe lease, health-state I/O timeout and retention. Suggested initial values are 3 failures, a 120-second reset interval, cooldowns of 30/60/300 seconds, a maximum of 86400 seconds, a 120-second probe lease, 200-millisecond I/O timeout and 86400-second retention. These values only populate the initial form; runtime settings come from the saved database policy.</p>
+<p>429 uses a valid upstream <code>Retry-After</code> seconds/date value bounded by the configured maximum, otherwise the configured fallback. 401 pauses the account for the configured duration. Connection/I/O failures, 408 and 5xx count toward the transient threshold; success resets the count, as does a gap exceeding the reset interval. Request/model-specific 400/403/404 errors, local pool saturation and client cancellation do not count as account failures.</p>
+<p>After cooldown, only one real request probes recovery. Success restores eligibility; transient failure reopens cooldown; cancellation or request-specific failure releases the probe. Streaming recovery requires a complete response without protocol errors, not just HTTP 200. Changing credentials or endpoints starts fresh observations. Automatic health handling does not alter manual status, retry budgets, consumption classification or accounting cleanup.</p>
+<p>Settings persist in <code>enterprises.config.account_health</code>, without new tables, columns, SQL migration or environment variables. Saved changes apply to subsequent requests without restarting. A new policy revision starts fresh observations and isolates old in-flight outcomes; unchanged saves preserve health state. Concurrent edits require refreshing before retrying. Settings and audit commit together while preserving other enterprise configuration.</p>
+<p>Short-lived counters and cooldowns remain in shared Redis. Expired or lost state restarts observations; failed health-state I/O falls back to existing checks without changing the concurrency-lease failure policy. No background probe job is added. <code>account_health_cooldown</code> logs record the reason and duration; local inference probe status remains separate.</p>
+<h3 id="en-step-5-configure-the-modelprovider-workspace">Step 5: Configure the model/provider workspace</h3>
+<p>Open Supply → Model &amp; Provider Center, or choose Configure Models &amp; Billing from a provider, account or pool row; a multi-provider ratio policy first requires choosing the concrete provider from its detail menu. The page must carry the current enterprise, provider and source-account context. Enterprise owners maintain collections, explicit account sources and aliases here; admin is read-only. See the <a href="../features/provider-configuration-workspace.md">model/provider workspace feature guide</a> for the detailed contract.</p>
+<ol>
+<li>Select a source account and run Discover Models. You may choose a source account or a source/target sync pair; each account uses its own connection settings. New discoveries add positive evidence and enter review. Recheck even a unique suggestion; ambiguous candidates stay unmapped, and manual disablement is not automatically undone. Local discovery runs as a background task; refresh the center when it completes.</li>
+<li>Check the enterprise collection, invocation alias, explicit sources and confirmed account-model bindings. <code>remote_model_id</code> is the name accepted by the upstream, not the enterprise collection ID.</li>
+<li>Choose account-contract or provider-default prices, save a workspace draft, preview shared mappings, per-account prices and failure rollback scope, then apply. Account sync only covers existing accounts in the same enterprise/provider; it does not copy credentials, endpoints, balances, cost history, limits, pools or routing.</li>
+<li>Before real traffic, run Readiness Check with a real platform key. It checks protocol, mappings, prices and routing; without a key the overall state cannot be shown as ready. The check does not send inference or reserve quota.</li>
+<li>The gateway uses the account binding&#39;s <code>remote_model_id</code> and rejects binding drift before dispatching normal or streaming requests.</li>
+</ol>
+<p><strong>Completion:</strong> published alias → enterprise collection → enterprise provider model → discovered and approved account model → readiness check passes with a real key.</p>
+<h3 id="en-step-6-configure-payg-and-actual-costs">Step 6: Configure PAYG and actual costs</h3>
+<p>Open QUOTA-EQ Catalogs or the billing workspace inside a supplier workspace. The Original prices, Supplier policy and Simulate/publish tabs retain the same enterprise and supplier context.</p>
+<ol>
+<li>Maintain one enterprise original-price catalog shared by all suppliers/accounts. Edit published prices and save a draft after reviewing the difference, or preview/import the <a href="../features/payg-original-prices.md">custom JSON format</a>. Matching model/tier/dimension entries update, new ones insert, identical values skip and omitted entries remain. Files are not retained.</li>
+<li>Keep CNY/USD original prices and explicit unit sizes, such as 2 USD per million input tokens. Central conversion settings calculate QUOTA-EQ; model and supplier forms do not ask for individual conversion rates. Blank or zero dimensions in an enabled price plan are free; a missing plan still blocks admission.</li>
+<li>Configure supplier multiplier M and per-dimension time factors H for each model/tier. An account contract overrides only M and inherits the supplier calendar.</li>
+<li>Choose an IANA timezone and weekly windows. Uncovered times use the default factors. Dated full-day exceptions and dated temporary windows must begin strictly after server publication time. Active exceptions cannot be edited or removed. An exception may begin later within the currently active weekly period.</li>
+<li>Simulate and publish the catalog and policy. The formula is <code>sum(quantity / unit_size * original_price * dimension H) * M * central_conversion</code>. Only newly admitted requests use a publication. Queues, retries, account failover, recovery and corrections retain admission evidence.</li>
+<li>Maintain actual supplier/subscription costs in their contractual currency and financial FX independently.</li>
+</ol>
+<p>Native credit/request billing is removed; all subscriptions use the shared original-price path. Supplier credits/counts remain observation units only. Old PAYG supplier rate lines, manual R, governance minimum charges and scalar modifiers are removed without a legacy compatibility path.</p>
+<h3 id="en-step-7-publish-routing">Step 7: Publish routing</h3>
+<p>In Smart Routing, create a policy matching the protocol, model and organizational scope. Choose an eligible enterprise pool, define ordering/fallback, simulate, then publish. With no effective routing policy, the gateway does not automatically choose from every account.</p>
+<p>An eligible route also needs active pool membership, provider/account availability, supported protocol, model mapping and effective cost/pricing configuration. A connection test proves only the connection it tests.</p>
+<h3 id="en-step-8-allocate-quota-eq-and-issue-a-platform-key">Step 8: Allocate QUOTA-EQ and issue a platform key</h3>
+<p>In Quota Governance → Quota Accounts, credit the enterprise root and allocate to the department, recording the operation reason and required comment. An illustrative test budget is 1,000 enterprise units, 100 department units and 10 units for a key; these are not cash or official free credits. Size the budget from the pricing simulation.</p>
+<p>In <strong>Quota Governance → Key Management</strong>, choose <strong>Authorize Key</strong>. Set the name, owner, scope, source account, amount, expiration, claim deadline and client protocols. Use a department key for an ordinary department budget. For a project budget, follow the steps below.</p>
+<h4 id="en-fund-and-start-a-project-then-issue-an-employee-key">Fund and start a project, then issue an employee key</h4>
+<p>Open <strong>Organization &amp; Projects → Projects</strong> to check the project status separately from its balance. This example starts with zero balances and uses QUOTA-EQ throughout.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Actor</th>
+<th>Action</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Enterprise owner or finance administrator</td>
+<td>Create a project with an active project manager in the enterprise. Choose <strong>Manage Quota → Allocate to Project</strong> and fund it with 20.</td>
+<td>The project has 20 available and remains <strong>Planned</strong>.</td>
+</tr>
+<tr>
+<td>Project manager</td>
+<td>Open <strong>Manage Quota</strong> for the assigned project. Use <strong>Allocate Project Quota to Department</strong> to transfer 15.</td>
+<td>The project retains 5. The department has 15 for this project. Its ordinary budget is unchanged.</td>
+</tr>
+<tr>
+<td>Enterprise owner or platform administrator</td>
+<td>Select <strong>Start project</strong> on the project row and confirm.</td>
+<td>The status becomes <strong>Active</strong>. Repeating this action leaves balances unchanged.</td>
+</tr>
+<tr>
+<td>Department administrator</td>
+<td>Check that the department allocation is <strong>Active</strong>. Select a project key, the project and that allocation. Authorize 10 for an employee in the department.</td>
+<td>The department retains 5 in its project allocation. The employee has a pending key authorization for 10.</td>
+</tr>
+<tr>
+<td>Employee</td>
+<td>Claim the key in <strong>My Keys</strong> and store it securely.</td>
+<td>The employee can spend 10 under the allowed protocols. Claiming the key causes no second debit.</td>
+</tr>
+</tbody></table></div>
+<p>Activation and department allocation can occur in either order. Both must be effective, and the employee must still belong to the department. If a funded project is still <strong>Planned</strong>, ask the enterprise owner or platform administrator to start it. No additional funding is required.</p>
+<p>The initial allocation funds the first budget. The owner can use the key after claiming it. Top-ups use the original source. If issuance times out, check the issuance record and retry with the same operation ID and parameters.</p>
+<p>Check the date, time zone, version and ratio total before publishing a provider cap. The server uses the nearest enabled account calendar, falling back to the first day of next month in the enterprise financial time zone. One-time grants retain their spend when a cap changes. Recurring budgets use the policy effective at the start of the period.</p>
+<p>Sign in as the owner and claim it in My Keys or their available key-management view. Copy the one-time secret into controlled client configuration. Unclaimed, expired or revoked keys are not ready for use.</p>
+<h3 id="en-step-9-send-a-minimal-request">Step 9: Send a minimal request</h3>
+<p>Use Base URL <code>http://localhost:3000/v1</code> in development or <code>https://YOUR_HOST/v1</code> in production. Supply the platform key and published alias.</p>
+<p>On Ubuntu, save this non-secret body as <code>request.json</code>, and supply the key through the controlled <code>BUSTOKEN_ACCESS_KEY</code> environment variable:</p>
+<pre><code class="language-json">{
+  &quot;model&quot;: &quot;YOUR_PUBLISHED_MODEL_ALIAS&quot;,
+  &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Reply OK only&quot;}],
+  &quot;max_tokens&quot;: 16,
+  &quot;stream&quot;: false
+}
+</code></pre>
+<pre><code class="language-bash">curl --fail-with-body http://localhost:3000/v1/chat/completions \
+  -H &quot;Authorization: Bearer $BUSTOKEN_ACCESS_KEY&quot; \
+  -H &#39;Content-Type: application/json&#39; \
+  --data-binary @request.json
+</code></pre>
+<p>Keep the same idempotency key and payload when retrying one logical request. Use a new value for an independent request. See <a href="api.html?lang=en">API</a> for Responses, Anthropic and streaming requirements.</p>
+<h3 id="en-enterprise-settings-quota-and-overdraft">Enterprise settings: quota and overdraft</h3>
+<p>Enterprise owners view and save their own policy in <strong>Enterprise Settings</strong>. Platform administrators must explicitly select an enterprise first. Employees and department, project, finance and operations administrators cannot use this page or API to change the policy or read another enterprise’s settings. The initial policy disables overdraft, with a 10% ratio, an absolute limit of 100 QUOTA-EQ per account and an 80% warning threshold. Initial form values do not mean protection is enabled.</p>
+<p>Each Access Key quota account has its own limit: <strong>min(current active cycle grant × overdraft ratio, absolute limit per account)</strong>. Without a current active cycle, the limit is zero; historical cumulative credits and other accounts’ balances are not the basis. The limit supplies admission headroom for new requests, without crediting the ledger. Explicit provider quota limits still apply.</p>
+<p>Saving includes the displayed policy version. A version conflict retains the form input, but requires refreshing and reviewing the intervening change before saving again. New requests use the latest committed version; accepted requests retain the policy and cycle frozen at admission. Lowering the limit or disabling overdraft does not erase consumption. Actual usage is recorded in full even when it exceeds the limit.</p>
+<p>The account table separates ledger balance, reserved/in-flight amount, pending settlement, actual debt, limit and effective available amount. <strong>Pending settlement is already included in reserved amounts and is not deducted twice</strong>. Known actual usage beyond the original reservation also remains occupied until settlement releases it. Effective available is <code>max(balance − reserved + limit, 0)</code>. Warnings apply independently to each account’s occupied overdraft; refresh to see new settlements.</p>
+<h3 id="en-step-10-verify-accounting-before-increasing-traffic">Step 10: Verify accounting before increasing traffic</h3>
+<p>Check Request Audit, Usage Details, Quota Transactions and Cost Management. Confirm enterprise, user, key, model, account, input/output/cache usage, reservation/settlement and cost status. Normal settlement remains synchronous by default. When explicitly enabled, normal deferred settlement can finish after the model response: Poller’s gateway-settlement consumes durable tasks and business-outbox handles subsequent projections. The separate audit consumer projects request audit records.</p>
+<p>A successful model response and completed financial processing are distinct outcomes. Investigate <code>pending</code> or <code>unknown</code> in runtime records/recovery; do not delete reservations or set unknown usage to zero. First-use acceptance requires a normal response, correct ownership, explainable dimensions, matching governance consumption and resolved or explicitly explained cost status.</p>
+<p>Request details distinguish the response header snapshot from final retention. <code>X-Request-Audit-Recording-At: response-start</code> identifies the observation time. <code>X-Request-Audit-Recording: durable</code> <strong>does not guarantee that the final audit record has been saved after the stream ends</strong>. In details, <code>not_confirmed</code> means no persisted terminal stage is confirmed, <code>recorded</code> means a terminal stage was persisted, and <code>recorded_with_gaps</code> means it was persisted with gaps. These states do not replace checking accounting status.</p>
+<p>Only platform administrators can view the recording panel at the top of <strong>Request Audit</strong> and <code>/api/v1/request-audit/recording-status</code>. Check unavailable instances, spool degradation, gap counts, database projection backlog and oldest age, and spool file counts. Retained producer checkpoints are timestamped snapshots, not live health guarantees for all instances. Enterprise owners can still view only their own request details. A failed status panel does not prevent independent request-list queries. Gateway readiness does not depend on audit storage health, so HTTP 200 readiness does not prove audit completeness. Investigate gaps using producer logs and operational alerts; never delete pending work to make counters zero.</p>
+<p>Expand the “Upstream attempts” and “Customer usage / settlement” rows in Request Audit details to inspect the policy, response observation, billing tier and price source frozen for that request. The gateway summary at the top shows only the saved client tier or rejection policy; it is not settled usage evidence. Missing historical fields remain unrecorded, without inventing a default tier.</p>
+<h2 id="en-3-opencode-go-subscriptions">3. OpenCode Go subscriptions</h2>
+<p>OpenCode Go here is an upstream subscription product. Bustoken software uses independent offline signed licensing; provider subscriptions and platform-key grants do not grant Bustoken commercial component entitlements.</p>
+<p>Create/publish an ordinary subscription version using actual contract currency, fixed fee, cycle and windows, then bind the account. Preset prices are templates, not an official quotation. Copy the OpenCode Go usage template into an enterprise query configuration; built-ins remain read-only.</p>
+<p>Save the official key through the account&#39;s standard API Key field and bind the enterprise configuration. The dedicated plugin binding button is removed. Test the configuration with the account, enable it on success and refresh quota. Complete model mapping, fixed costs, routing, governance pricing/budgets and a platform key before inference. Ordinary subscriptions publish native-currency procurement terms independently of governance conversion; request charging uses enterprise original prices and supplier multipliers.</p>
+<p>In the same account quota drawer, enable four-stage capacity estimation and select a resource reporting both the complete package total and remaining quota. Save and view 25%, 50%, 75% and 100% results there. A short rolling or weekly limit must not substitute for the full package total. Estimates compare observed native consumption after adoption with settled QUOTA-EQ over the same interval; in-flight or estimated usage waits for complete accounting. See <a href="../features/ordinary-subscriptions.en.md">ordinary subscriptions and capacity estimates</a>.</p>
+<p>Provider groups can collapse without changing filters or pagination. Click an account&#39;s quota area to open the right drawer. Upstream fields retain zero and fractional values; missing fields are unreported. No remaining quota, window start, reset time or suspected reset count is inferred.</p>
+<p>Separate platform totals cover rolling last 5h, today and this week from Monday 00:00 in Asia/Shanghai. They count actual dispatches and show tokens/native currency valuations without adopting upstream window boundaries. They do not replace fixed subscription costs or invoices. Details load only for the opened account. The same account drawer configures and displays four-band capacity estimates at 25%, 50%, 75% and 100%; see <a href="../features/ordinary-subscriptions.en.md">ordinary subscriptions</a>. See the <a href="../features/enterprise-quota-queries.en.md">query and upgrade guide</a>.</p>
+<h2 id="en-4-local-ollama">4. Local Ollama</h2>
+<p>Configure the enterprise network policy for the actual host/IP/CIDR and port, explicitly allowing loopback when needed. Create the service/node with endpoint, authentication, concurrency and weight, then run diagnostics. Synchronize models, wait for <code>local-model-sync</code>, review mappings and enable the selected model.</p>
+<p>Complete costs, pools, governance pricing, routing and key setup as for other supply. localhost refers to the API/Poller machine or container. Keep concurrency 1, allow reasonable cold-start time and use minimal output for limited hardware. Local inference still consumes internal quota/resources unless an explicit policy says otherwise.</p>
+<h2 id="en-5-routine-operations">5. Routine operations</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Workflow and evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Onboarding</td>
+<td>Create scoped user, authorize key, let the owner claim and verify usage</td>
+</tr>
+<tr>
+<td>Offboarding</td>
+<td>Disable user/revoke keys; preserve settlement for already dispatched work</td>
+</tr>
+<tr>
+<td>Budget changes</td>
+<td>Authorized adjustment/allocation with operation reason and matching entries</td>
+</tr>
+<tr>
+<td>Approval requests</td>
+<td>Submit and approve in Approvals; verify the resulting business action</td>
+</tr>
+<tr>
+<td>Credential replacement</td>
+<td>Bind/replace on the account, test and refresh availability</td>
+</tr>
+<tr>
+<td>Price changes</td>
+<td>New version, simulation, publication and effective-time verification</td>
+</tr>
+<tr>
+<td>Month close</td>
+<td>Resolve unknowns, close subscription cycles, allocate costs and reconcile statements</td>
+</tr>
+<tr>
+<td>Operations</td>
+<td>Check enterprise alerts, delivery destinations, SLA and per-item Poller outcomes</td>
+</tr>
+<tr>
+<td>Security/configuration</td>
+<td>Publish/test input safety, inspect request/audit evidence, configure branding and integrations</td>
+</tr>
+</tbody></table></div>
+<p>Current content safety primarily covers input masking/detection/review. Output detection remains a later capability. Internal review model usage is recorded separately from customer requests.</p>
+<h3 id="en-51-approval-actions-and-outcomes">5.1 Approval actions and outcomes</h3>
+<p>In <strong>Approvals</strong>, select the source and amount. For a new key, enter a name and client protocols. For a top-up, select an active key you own. Submit once. <strong>My Requests</strong> shows only your submissions. <strong>Pending My Approval</strong> shows requests you can decide at the current step. Both views support search and pagination and show filtered totals.</p>
+<ul>
+<li><strong>When funds are available</strong>, the department administrator reviews and approves the request. A new key becomes available to claim. A top-up credits the existing key directly.</li>
+<li><strong>If funds are short</strong>, the department administrator opens the original request and chooses <strong>Ask finance for funds</strong> for an ordinary department account or <strong>Ask project manager for funds</strong> for a project allocation. The system calculates the shortfall.</li>
+<li><strong>After funding</strong>, the department administrator refreshes pending tasks, opens the employee request and chooses <strong>Confirm original request</strong>. For example, a request for 10 against a balance of 6 generates a funding request for 4. The department holds 10 after funding. Confirmation transfers the 10 to the employee.</li>
+</ul>
+<p>Rejecting a funding request leaves the employee request open. Withdrawing the employee request cancels its pending funding request. If the shortfall or source changes, the department administrator should review the current balance before proceeding.</p>
+<p>A new request is <code>pending</code>. The configured approver for the current step may approve or reject it; the applicant or a system administrator may cancel a pending request. Intermediate approvals only advance the workflow. The final approval executes the quota change or cost-version publication. A business-action failure rolls back that approval transaction; investigate the cause before trying again.</p>
+<p>Check the request, approval records and resulting business state together. A credit to the enterprise root account records the applicant as operator and the final approver separately. An employee key authorization records the approving department administrator as issuer. Approved, rejected and cancelled requests cannot be approved, rejected or cancelled again. Refresh stale pages after concurrent actions. Disabling a template blocks new requests without cancelling existing pending ones.</p>
+<h4 id="en-check-usage-and-export-records">Check usage and export records</h4>
+<p>Calls and success rates use request time. A rate with no samples is unavailable. Usage uses accounting time. Actual cost uses posting time. An adjustment to earlier usage appears as a separate cost row in its posting period, with original usage determining visibility and filters.</p>
+<p>Incomplete evidence keeps the reservation open. At the deadline the estimate applies to the employee balance, provider cap and account windows together. In Usage Details, finance can enter a statement reference and native provider counters, preview the difference and confirm it once. The adjustment uses the original price and retains both the estimate and the correction. Revoking a key with unresolved metering or settlement first blocks new requests. Once reconciliation and settlement finish, retry revocation or project closure and check the refund.</p>
+<h4 id="en-export-and-receive-files">Export and receive files</h4>
+<p>Usage, audit log and compliance exports count authorized, filtered data rows, excluding the header. System administrators must select one enterprise before requesting a large export.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Export</th>
+<th>How to get the file</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Interactive, up to 100,000 records</td>
+<td>Download the file in the browser.</td>
+</tr>
+<tr>
+<td>Interactive, over 100,000 records</td>
+<td>The enterprise SMTP channel sends a ZIP to the requester&#39;s account email. Refresh the delivery notice to check progress.</td>
+</tr>
+<tr>
+<td>Scheduled usage, over 100,000 records</td>
+<td>Select an enabled SMTP channel. The ZIP goes to its configured recipient. Filenames include the enterprise and schedule IDs.</td>
+</tr>
+</tbody></table></div>
+<p>Check the mailbox after SMTP acceptance. If delivery is unconfirmed, look up the job ID in the mailbox and mail logs before requesting another copy. Save all volumes in one directory and open <code>.zip.001</code> with 7-Zip. Scheduled exports may span several numbered XLSX workbooks inside a ZIP. Include every workbook when totaling the report.</p>
+<h3 id="en-52-integration-configuration-and-delivery-tests">5.2 Integration configuration and delivery tests</h3>
+<p>Saved SSO/OA configurations, notification channels and export schedules represent persisted settings; enabled means the runtime switch is on. Follow the <a href="../en/operations/integration-acceptance.md">integration and business acceptance procedure</a> to verify the target environment.</p>
+<p>OA offboarding requires an email address. If supplied, the employee number must identify the same person in this enterprise. An absent or blank number selects by email alone. On an identity conflict, verify the details and submit a new event ID. Retrying a matched event remains tied to the original employee. See the <a href="api.html?lang=en">OA API</a>.</p>
+<p>Employee SSO uses the OAuth2/OIDC authorization-code flow. Before enabling it, set <code>OAUTH_ALLOWED_HOSTS</code> in the service environment to the comma-separated exact IdP hostnames; the empty default denies outbound requests. Set the per-request timeout with <code>SSO_OAUTH_HTTP_TIMEOUT_SECONDS</code> (default: 15 seconds). The retired provider OAuth timeout setting has been removed.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Test result</th>
+<th>What is established</th>
+<th>What remains to verify</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Mail server accepted</td>
+<td>SMTP accepted the test email</td>
+<td>Receipt and content in the target mailbox</td>
+</tr>
+<tr>
+<td>Endpoint accepted</td>
+<td>Webhook/IM endpoint accepted the request</td>
+<td>The message or business action in the target system</td>
+</tr>
+<tr>
+<td>In-app configuration checked</td>
+<td>The test checked configuration without generating an inbox message</td>
+<td>Trigger a real business event and inspect the inbox</td>
+</tr>
+<tr>
+<td>Running, failed or unknown</td>
+<td>Success has not been established</td>
+<td>Inspect the test record and errors before retrying</td>
+</tr>
+</tbody></table></div>
+<p>Manual channel or export-schedule tests perform real delivery even when the configuration is disabled. They do not enable it or advance the production export schedule. When editing an existing channel without entering a new secret, Test configuration uses the saved channel; save other field changes before testing them.</p>
+<p>R09 local regression is complete. Real SSO/OA, SMTP/Webhook/IM, provider and local-inference acceptance remains deferred. Verify each integration with redacted evidence in the Linux native beta deployment; Docker deployment will be verified separately later.</p>
+<h3 id="en-53-budget-alerts-prepaid-balances-and-branding">5.3 Budget alerts, prepaid balances and branding</h3>
+<p>Check the source and effective threshold on each financial budget. You can inherit the alert template or set a budget-specific percentage. An existing 80% with no recorded source follows the template until finance confirms the template or selects a fixed 80%. A zero budget triggers on positive net costs. Returning to zero starts normal recovery.</p>
+<p>Check the timestamp and currency of prepaid balances. If the total is unknown, use an amount in the specified currency. Stale and unavailable readings cannot clear an existing alert.</p>
+<h4 id="en-brand-images-and-two-factor-authentication">Brand images and two-factor authentication</h4>
+<p>System administrators can upload platform or enterprise assets. Enterprise owners can manage assets for their own enterprise. Use single-frame still images. Size checks use the corrected orientation. The aspect ratio is the longer side divided by the shorter side.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Asset</th>
+<th>Input formats</th>
+<th>File limit</th>
+<th>Dimensions</th>
+<th>Saved as</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Logo</td>
+<td>PNG, JPEG, WebP</td>
+<td>2 MiB</td>
+<td>At least 128 px wide, up to 4 million pixels, aspect ratio up to 8</td>
+<td>PNG with alpha</td>
+</tr>
+<tr>
+<td>Favicon</td>
+<td>PNG, WebP</td>
+<td>512 KiB</td>
+<td>Square, 32 to 512 px per side</td>
+<td>PNG with alpha</td>
+</tr>
+<tr>
+<td>Login background</td>
+<td>PNG, JPEG, WebP</td>
+<td>5 MiB</td>
+<td>At least 1280 × 720, up to 20 million pixels, aspect ratio up to 4</td>
+<td>WebP</td>
+</tr>
+</tbody></table></div>
+<p>Both the original and the re-encoded file must fit the file limit. The service strips metadata. If an image is rejected, check its actual format, animation and dimensions after rotation. Existing assets remain usable.</p>
+<p>Two-factor enrollment QR codes are generated locally. Existing authenticator bindings continue to work. When enrolling, scan the code with your authenticator or enter the displayed secret manually. Keep both private.</p>
+<p>Preview a saved brand draft before publishing. The login slug and brand change together on publication. Check the target slug before activating a previous version and verify the login link afterwards. Refresh before editing if another administrator has changed the draft.</p>
+<h3 id="en-54-end-and-close-a-project">5.4 End and close a project</h3>
+<p>In <strong>Organization &amp; Projects → Projects</strong>, choose <strong>End Project</strong>. The status becomes <strong>Closing</strong>, blocking new authorizations and ordinary funding. A project manager can end and close assigned projects. Check outstanding requests and reservations, then choose <strong>Close Project</strong>, supply the operation reason and confirm.</p>
+<p>Closure cancels pending authorizations and returns unused key quota to the department allocation. Remaining department funds return to the project and then to the original funding account. Cancelled and expired authorizations retain their original operator, reason and refund transaction ID. If requests are in flight, reservations remain unsettled or funding records disagree, resolve the outstanding items before retrying.</p>
+<p>A project that has never received funds and has no allocations, authorizations or usage can close without an initial transfer. Check for <strong>Completed</strong> after closure. An ended project cannot restart. Start any successor project separately.</p>
+<h2 id="en-6-statement-total-reconciliation">6. Statement-total reconciliation</h2>
+<p>Compare the same provider account, period and currency against a formal statement. Balance changes can include top-ups, refunds or external traffic and are not sufficient evidence on their own.</p>
+<ol>
+<li>Open Reconciliation → Statement Total Reconciliation; choose the account and a completed half-open period [start, end).</li>
+<li>Enter the official reference, native total and currency. Select the original file to calculate SHA-256 and confirm that it is an official statement. Hashing does not upload/archive the file; retain the original separately.</li>
+<li>Select PAYG, fixed subscription fee or FX adjustment. Subscription settlement requires a closed cycle. Select an eligible published enterprise FX rate when needed.</li>
+<li>Preview original/target totals, rounding, price and FX components and adjustment lines. Confirm only after reviewing the plan.</li>
+<li>Verify both native-currency and base-currency totals. Adjustments append evidence without rewriting the original cost entries, token usage, contract or QUOTA-EQ.</li>
+</ol>
+<p>Resolve unpriced/unknown items first. Repeated or overlapping confirmed periods and changed underlying facts are guarded; obtain a new preview when necessary. Existing imported batches provide a matching-to-preview path.</p>
+<p>Per-entry six-decimal rounding may create small tails that a trusted statement can settle. A roughly 2% gap between rounded website row values and high-precision window valuation does not establish cash loss. Fixed Go subscriptions must be reconciled against the actual fixed fee and closed-cycle allocation.</p>
+<h2 id="en-7-troubleshooting">7. Troubleshooting</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check first</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Login failure</td>
+<td>Password, active/locked status, enterprise, IP policy, Redis and login limits</td>
+</tr>
+<tr>
+<td>Invalid key</td>
+<td>Correct platform key/header, claim/expiry/revocation and retained pepper</td>
+</tr>
+<tr>
+<td>Unknown model</td>
+<td>Published alias, protocol, effective time and canonical identity</td>
+</tr>
+<tr>
+<td>No route/account</td>
+<td>Published policy, same-enterprise membership, mapping, protocol, windows and concurrency</td>
+</tr>
+<tr>
+<td>Missing price</td>
+<td>Native rule scope/time, collection price plan/tier/dimensions, cost version and financial FX</td>
+</tr>
+<tr>
+<td>Funded project unavailable for key issuance or HTTP 403</td>
+<td>Check that the project and department allocation are active and in date. Verify that the issuer manages the department and that the employee belongs to it. See Step 8.</td>
+</tr>
+<tr>
+<td>Insufficient budget</td>
+<td>Enterprise/department/project/key available balance and reservations</td>
+</tr>
+<tr>
+<td>Quota probe failure</td>
+<td>Source settings, interval, authorization, connectivity and Poller; rebind invalid Go credentials</td>
+</tr>
+<tr>
+<td>Local timeout</td>
+<td>Backend network origin, allowlist, reviewed model and cold start</td>
+</tr>
+<tr>
+<td>Delayed records</td>
+<td>Outbox, Poller task/item errors, recovery and unknown-usage state</td>
+</tr>
+<tr>
+<td>Settlement blocked</td>
+<td>Official evidence, finished period, complete costs, closed cycle, FX and duplicate periods</td>
+</tr>
+</tbody></table></div>
+<p>Diagnostic <code>collections[].route_protocol_details[]</code> lists shared candidates and exclusions per route/protocol. <code>runtime_limits_checked:false</code> means no dynamic capacity admission; <code>routing_conditions_evaluated:false</code> means no concrete Key request conditions were evaluated. <code>--enterprise-id</code> filters collection details, while top-level <code>summary_scope=all_enterprises</code> remains global. Candidate diagnostics do not guarantee a successful request.</p>
+<h2 id="en-current-quota-and-routing-behavior">Current quota and routing behavior</h2>
+<p>Quota queries use the shared HTTP component, with OpenCode Go usage and DeepSeek balance templates plus custom mappings. Codex / Anthropic quota-header collection is removed; available platform quota and explicitly reported upstream remaining balances are still displayed. Routing requires explicitly saved/enabled collection sources and pool targets; there is no fallback route.</p>
+<h2 id="en-current-service-tiers-and-manual-model-price-import">Current service tiers and manual model-price import</h2>
+<p>Use the OpenAI service-tier policy tab in the model/provider center to order rules, select users/accounts and match mapped outbound models. Dry-run before saving. Empty rules pass through; filter removes service_tier, and only missing + force_priority upgrades omitted parameters. Configure response trust from the actual interface contract, not the local authentication scheme.</p>
+<p>The JSON import dialog shows visible templates with copy/download and protected fill actions. For models.dev, choose a source provider, search and page, explicitly select model tiers and dimensions, map local enterprise collections, confirm the enterprise collection explicitly, and preview the old/new USD prices. Apply writes a draft; publish manually. Provider rules use explicit Fast multipliers, independent Priority prices, or base Token prices with neutral multiplier 1 in that order. Import never edits multipliers. Request/usage details expose the chosen tier and pricing evidence.</p>
+<p>1.12.7 is fresh-schema-only; historical increments do not upgrade existing business databases into it. See the <a href="../sql/README.md">SQL guide</a> and <a href="../features/service-tier-pricing.md">implementation detail</a>.</p>
+<h2 id="en-1127-configuration-workflow">1.12.7 configuration workflow</h2>
+<p>The enterprise owner explicitly selects confirmed account-model sources, invocation aliases, direct base prices and route targets in the collection workspace, then reviews and saves or enables the collection. Stable collection identity connects pricing, routing and accounting. Administrators can view redacted enterprise business information but cannot discover, confirm or write business configuration. Source rules require a fresh preview digest; matching names, shared pools and models.dev suggestions never authorize sources automatically.</p>
+<p>Blank dimensions of an enabled price plan are zero; an entirely missing plan fails closed. Price import maps enterprise stable collection codes. Initial omitted dimensions become zero, partial updates preserve omitted fields, and explicit null clears a dimension. Without an independent tier plan or explicit advanced rule, base prices and neutral multiplier 1 apply. Account multipliers, calendars and existing advanced rules remain explicit options; previewing or opening an editor does not publish.</p>
+</article><footer><span data-zh="后端 app 目录 Git 树" data-en="Backend app Git tree">后端 app 目录 Git 树</span> <code>19d1cb6b12e5</code><p><span data-zh="文档核对日期" data-en="Documentation reviewed on">文档核对日期</span> 2026-12-22</p><p data-zh="正文以 Markdown 维护 · 本站可离线阅读" data-en="Maintained in Markdown · Available offline">正文以 Markdown 维护 · 本站可离线阅读</p></footer></main></div></body></html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>正常手动升级 · Normal manual updates | Bustoken</title><link rel="stylesheet" href="assets/docs.css"><script src="assets/docs.js" defer></script></head><body><a class="skip-link" href="#main">跳到正文 / Skip to content</a><header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">B</span>Bustoken <span class="brand-caption">DOCS</span></a><div class="top-actions"><span class="version">v1.12.10</span><button id="language-toggle" type="button" aria-label="Switch language">English</button><button id="print-page" type="button" data-zh="打印" data-en="Print">打印</button></div></header><div class="layout"><aside><details class="navigation" open><summary data-zh="文档导航" data-en="Navigation">文档导航</summary><label class="search-label" for="doc-search" data-zh="查找页面或章节" data-en="Find page or section">查找页面或章节</label><input id="doc-search" type="search" autocomplete="off" placeholder="搜索 / Search"><nav aria-label="Documentation"><a class="page-link" href="overview.html" data-zh="项目说明" data-en="Overview">项目说明</a>
+<a class="page-link" href="manual.html" data-zh="用户手册" data-en="User manual">用户手册</a>
+<a class="page-link" href="deploy.html" data-zh="部署与启用" data-en="Deployment">部署与启用</a>
+<a class="page-link active" href="update.html" data-zh="正常手动升级" data-en="Normal manual updates" aria-current="page">正常手动升级</a>
+<a class="page-link" href="dev.html" data-zh="开发指南" data-en="Development">开发指南</a>
+<a class="page-link" href="architecture.html" data-zh="架构设计" data-en="Architecture">架构设计</a>
+<a class="page-link" href="db.html" data-zh="数据库设计" data-en="Database">数据库设计</a>
+<a class="page-link" href="api.html" data-zh="API 接口" data-en="API reference">API 接口</a>
+<a class="page-link" href="security.html" data-zh="安全与运营" data-en="Security">安全与运营</a></nav><div class="section-heading" data-zh="本页目录" data-en="On this page">本页目录</div><div class="section-links" data-language="zh"><a class="section-link depth-2" href="#zh-1-沿用原配置并取得固定入口">1. 沿用原配置并取得固定入口</a><a class="section-link depth-2" href="#zh-2-只读预览正常升级">2. 只读预览正常升级</a><a class="section-link depth-2" href="#zh-3-执行同一目标并验收">3. 执行同一目标并验收</a><a class="section-link depth-2" href="#zh-4-失败后定位">4. 失败后定位</a></div><div class="section-links" data-language="en" hidden><a class="section-link depth-2" href="#en-1-reuse-the-profile-and-obtain-a-pinned-entry">1. Reuse the profile and obtain a pinned entry</a><a class="section-link depth-2" href="#en-2-preview-the-normal-upgrade">2. Preview the normal upgrade</a><a class="section-link depth-2" href="#en-3-apply-the-same-target-and-verify">3. Apply the same target and verify</a><a class="section-link depth-2" href="#en-4-investigate-failures">4. Investigate failures</a></div></details></aside><main id="main" tabindex="-1"><article class="doc-panel" data-language="zh"><h1 id="zh-已有环境正常升级">已有环境正常升级</h1>
+<p><strong>简体中文</strong> | <a href="update.html?lang=en">English</a></p>
+<p><a href="update.html?lang=en">English</a> · <a href="../operations/linux-deploy.md">完整部署指南及参数</a></p>
+<p>日常使用 <code>deploy.sh</code>，默认 <code>--mode upgrade</code>：保留数据库、Redis 数据、用户、业务与审计记录、待办、日志、配置和密钥，也不主动废止现有登录 token。它不装载一次性重置或清理流程，不执行全库重建。当前升级入口只接受经过验证的 <strong>1.12.10 及以上五角色基线</strong>，之后按登记的前向迁移升级。</p>
+<p>旧 1.12.8 不属于这个升级基线。本次经单独授权的内测清空见<a href="../operations/beta-reset.md">一次性重置</a>；不能因为正常升级预检失败就改用重置。源码合并和本文更新不代表目标环境已部署。</p>
+<p>若本次已经完全手工重建为当前五角色，但部署记录仍停留在旧版本，先按<a href="../operations/linux-deploy.md#已完成手工部署的核验与登记">手工部署核验与登记</a>检查实际安装，全部通过后才 <code>verify-current --record</code>。它只核验并登记，不替你升级，不允许靠修改 state 版本跳过检查。日常正常 upgrade 沿用已有文件日志、unit、配置文件及引用路径。</p>
+<h2 id="zh-1-沿用原配置并取得固定入口">1. 沿用原配置并取得固定入口</h2>
+<p>先按<a href="../operations/linux-deploy.md">部署准备</a>确认独立的 <code>JWT_REFRESH_SECRET_KEY</code> 已在所有实例配置一致。共享访问令牌密钥签发的刷新令牌、缺少签发时间或认证版本的令牌，以及缺少提供方、认证版本或二次验证策略的 SSO 票据不再生效。通知受影响用户重新登录。</p>
+<p>已有 profile 不重新 <code>init</code>。先进入现有仓库根目录，使用仓库所有者 fetch；不要先 pull 或覆盖被 Git 跟踪的 <code>deploy.sh</code>。从经过审阅的完整目标 SHA 取得外置入口，逐条检查命令成功再继续。占位 <code>REVIEWED_FINAL_MAIN_FULL_SHA</code> 必须替换为包含这次入口修正的最终 main 完整提交。</p>
+<pre><code class="language-bash">BUSTOKEN_REPO=&quot;$(pwd)&quot;
+BUSTOKEN_OWNER=&quot;$(stat -c &#39;%U&#39; &quot;$BUSTOKEN_REPO&quot;)&quot;
+BUSTOKEN_TARGET=&#39;REVIEWED_FINAL_MAIN_FULL_SHA&#39;
+
+sudo -u &quot;$BUSTOKEN_OWNER&quot; git -C &quot;$BUSTOKEN_REPO&quot; fetch --no-tags origin
+umask 077
+BUSTOKEN_ENTRY_DIR=&quot;$(mktemp -d /tmp/bustoken-entry.XXXXXXXX)&quot;
+sudo -u &quot;$BUSTOKEN_OWNER&quot; git -C &quot;$BUSTOKEN_REPO&quot; show \
+  &quot;$BUSTOKEN_TARGET:deploy.sh&quot; &gt; &quot;$BUSTOKEN_ENTRY_DIR/deploy.sh&quot;
+
+sudo env BUSTOKEN_DEPLOY_PYTHON=python3.12 bash &quot;$BUSTOKEN_ENTRY_DIR/deploy.sh&quot; \
+  show-config --repo &quot;$BUSTOKEN_REPO&quot;
+</code></pre>
+<p>不指定 <code>--config</code> 时，所有命令沿用 Git 本地 <code>bustoken.deployConfig</code>，不必重新填写路径。<code>show-config</code> 只显示路径和服务，不读取环境值。只有非默认 profile 才给各命令一致追加 <code>--config /实际原路径/deploy.json</code>，文件仍留在原位置。可选 <code>set-default --repo &quot;$BUSTOKEN_REPO&quot; --config /实际原路径/deploy.json</code> 保存原路径。不要 source 环境文件或把密码放入命令。</p>
+<h2 id="zh-2-只读预览正常升级">2. 只读预览正常升级</h2>
+<pre><code class="language-bash">sudo env BUSTOKEN_DEPLOY_PYTHON=python3.12 bash &quot;$BUSTOKEN_ENTRY_DIR/deploy.sh&quot; \
+  plan --repo &quot;$BUSTOKEN_REPO&quot; --mode upgrade --ref &quot;$BUSTOKEN_TARGET&quot;
+</code></pre>
+<p>检查目标 SHA、当前版本及 schema 基线、五角色、待执行的前向迁移、原配置/服务/静态路径与健康检查。升级不运行 full/seed，不清空 schema 或 Redis，不清理历史日志、上传数据或待办，也不提高 <code>AUTH_TOKEN_NOT_BEFORE</code>。原 <code>.env</code>、密码、密钥、证书、配置路径及现有用户继续使用；必要非敏感参数按目标角色逐项核对，不覆盖整份环境文件。</p>
+<p>当前基线不符合或迁移链不完整时停止，先核对实际部署和结构。不要伪造版本回执、重复初始化或把旧版迁移文件批量重放。此流程不自动生成备份；这不授权删除已有数据或备份。</p>
+<h2 id="zh-3-执行同一目标并验收">3. 执行同一目标并验收</h2>
+<pre><code class="language-bash">sudo env BUSTOKEN_DEPLOY_PYTHON=python3.12 bash &quot;$BUSTOKEN_ENTRY_DIR/deploy.sh&quot; \
+  apply --repo &quot;$BUSTOKEN_REPO&quot; --mode upgrade --ref &quot;$BUSTOKEN_TARGET&quot;
+</code></pre>
+<p>使用计划中的相同 SHA。维护期间处理准入、在途请求和待办责任，不能通过删除账务事实绕过一致性检查。完成后验证管理、网关、审计查询、审计消费者和业务 Poller，核对真实静态 HTTP、现有用户登录、模型请求和审计查询。普通升级保留现有 Nginx 分流、域名、TLS 和静态路径，不需要每次重新切换代理。</p>
+<h2 id="zh-4-失败后定位">4. 失败后定位</h2>
+<pre><code class="language-bash">sudo env BUSTOKEN_DEPLOY_PYTHON=python3.12 bash &quot;$BUSTOKEN_ENTRY_DIR/deploy.sh&quot; \
+  status --repo &quot;$BUSTOKEN_REPO&quot; --ref &quot;$BUSTOKEN_TARGET&quot;
+</code></pre>
+<p>保留失败日志、业务数据与待办，用 <code>status</code> 和失败运行回执核对准确 run ID 与阶段；控制器区分以下情况：</p>
+<ul>
+<li>**准备阶段失败，尚未触及服务或数据库：**回执必须明确记录 <code>services_touched=false</code>、<code>database_changed=false</code>。修正原因后可重新执行普通 plan/apply；原部署基线保留并重新核验，不能只凭 failed 标签认定可重试。</li>
+<li>**服务已停止，但尚未记录应用 SQL 执行意图：**回执必须明确保持 <code>database_changed=false</code>。可显式 <code>--retry-run EXACT_RUN_ID</code>，保持原模式、固定目标、原 profile/环境和数据库身份/结构，重新执行正常部署全流程，包括计划中的应用 SQL；这一分支不会跳过 SQL。</li>
+<li>**数据库已核验，随后发布或健康检查失败：**回执必须记录 <code>database_verified=true</code>。普通 plan/apply 可携带 <code>--retry-run EXACT_RUN_ID</code>，重新构建、发布并检查同一目标，不重放应用 full/seed 或迁移 SQL。必须保持原操作模式、固定目标 SHA、原 profile/环境文件内容与路径、数据库 UUID 和已核验 schema；身份与结构检查仍然执行，不是恢复旧版本。</li>
+<li>**已记录 SQL 执行意图，但 DDL 未核验、部分执行或状态不明：**拒绝重试。保留现场，核对实际 schema 与迁移回执，制定经审阅的前向修复；不要手工修改 state 或回执把 pending 伪装成成功。</li>
+</ul>
+<p>对于符合上述两种显式重试条件的失败<strong>升级</strong>，将 <code>EXACT_RUN_ID</code> 替换为失败回执中的准确 ID，<code>BUSTOKEN_TARGET</code> 保持原固定 SHA；先检查重试计划，再执行：</p>
+<pre><code class="language-bash">BUSTOKEN_FAILED_RUN=&#39;EXACT_RUN_ID&#39;
+
+sudo env BUSTOKEN_DEPLOY_PYTHON=python3.12 bash &quot;$BUSTOKEN_ENTRY_DIR/deploy.sh&quot; \
+  plan --repo &quot;$BUSTOKEN_REPO&quot; --mode upgrade --ref &quot;$BUSTOKEN_TARGET&quot; \
+  --retry-run &quot;$BUSTOKEN_FAILED_RUN&quot;
+
+sudo env BUSTOKEN_DEPLOY_PYTHON=python3.12 bash &quot;$BUSTOKEN_ENTRY_DIR/deploy.sh&quot; \
+  apply --repo &quot;$BUSTOKEN_REPO&quot; --mode upgrade --ref &quot;$BUSTOKEN_TARGET&quot; \
+  --retry-run &quot;$BUSTOKEN_FAILED_RUN&quot;
+</code></pre>
+<p>新装失败只有控制器接受对应重试分支时才可同样操作，并保持原 <code>--mode install</code>，不能改变原操作模式。任何身份或输入检查不通过都应停止排查。代码回退不撤销 DDL；<code>reset-beta.sh</code>、清 Redis、清日志及旧回滚命令都不是正常部署失败的恢复手段。</p>
+</article><article class="doc-panel" data-language="en" hidden><h1 id="en-normal-updates-of-an-existing-installation">Normal updates of an existing installation</h1>
+<p><a href="update.html?lang=zh">简体中文</a> | <strong>English</strong></p>
+<p><a href="update.html?lang=zh">中文</a> · <a href="../en/operations/linux-deploy.md">Full deployment guide and options</a></p>
+<p>Use <code>deploy.sh</code> for routine updates. Its default is <code>--mode upgrade</code>: preserve database and Redis data, users, business/audit records, pending work, logs, configuration and keys without proactively invalidating existing login tokens. It does not load the one-time reset or cleanup workflow or rebuild the database. Normal upgrades require a verified <strong>1.12.10 or later five-role baseline</strong>, followed by registered forward migrations.</p>
+<p>The old 1.12.8 beta is outside that baseline. Its separately authorized <a href="../en/operations/beta-reset.md">one-time reset</a> is a different operation; a rejected upgrade is not permission to reset. Merged source and updated documentation do not establish deployment on a target server.</p>
+<p>If a current five-role installation was completed entirely by hand while deployment metadata still shows the old version, first follow <a href="../en/operations/linux-deploy.md#verify-and-register-a-completed-manual-installation">manual installation verification and registration</a>. Only after all checks pass may verify-current --record register the observed state. It does not deploy or permit editing state versions to bypass validation. Routine upgrades retain existing file logs, units and private configuration references.</p>
+<h2 id="en-1-reuse-the-profile-and-obtain-a-pinned-entry">1. Reuse the profile and obtain a pinned entry</h2>
+<p>Follow the <a href="../en/operations/linux-deploy.md">deployment prerequisites</a> to check that every instance uses the same independent <code>JWT_REFRESH_SECRET_KEY</code>. Users must sign in again if their refresh token used the access key for signing, their token lacks an issue time or authentication version, or their SSO ticket lacks its provider, authentication version or two-factor policy.</p>
+<p>Do not initialize an existing profile again. Enter the existing checkout root and fetch as its owner; do not pull first or overwrite tracked <code>deploy.sh</code>. Extract the reviewed complete target SHA outside the checkout. Check every command before proceeding. Replace <code>REVIEWED_FINAL_MAIN_FULL_SHA</code> with the final main commit containing this corrected entry.</p>
+<pre><code class="language-bash">BUSTOKEN_REPO=&quot;$(pwd)&quot;
+BUSTOKEN_OWNER=&quot;$(stat -c &#39;%U&#39; &quot;$BUSTOKEN_REPO&quot;)&quot;
+BUSTOKEN_TARGET=&#39;REVIEWED_FINAL_MAIN_FULL_SHA&#39;
+
+sudo -u &quot;$BUSTOKEN_OWNER&quot; git -C &quot;$BUSTOKEN_REPO&quot; fetch --no-tags origin
+umask 077
+BUSTOKEN_ENTRY_DIR=&quot;$(mktemp -d /tmp/bustoken-entry.XXXXXXXX)&quot;
+sudo -u &quot;$BUSTOKEN_OWNER&quot; git -C &quot;$BUSTOKEN_REPO&quot; show \
+  &quot;$BUSTOKEN_TARGET:deploy.sh&quot; &gt; &quot;$BUSTOKEN_ENTRY_DIR/deploy.sh&quot;
+
+sudo env BUSTOKEN_DEPLOY_PYTHON=python3.12 bash &quot;$BUSTOKEN_ENTRY_DIR/deploy.sh&quot; \
+  show-config --repo &quot;$BUSTOKEN_REPO&quot;
+</code></pre>
+<p>Without <code>--config</code>, commands reuse Git-local <code>bustoken.deployConfig</code>; no path needs to be re-entered. <code>show-config</code> displays paths and services without reading environment values. Only for a non-default profile, append <code>--config /actual/original/deploy.json</code> consistently; the file stays in place. Optional <code>set-default --repo &quot;$BUSTOKEN_REPO&quot; --config /actual/original/deploy.json</code> saves that original path. Never source the environment file or put passwords in arguments.</p>
+<h2 id="en-2-preview-the-normal-upgrade">2. Preview the normal upgrade</h2>
+<pre><code class="language-bash">sudo env BUSTOKEN_DEPLOY_PYTHON=python3.12 bash &quot;$BUSTOKEN_ENTRY_DIR/deploy.sh&quot; \
+  plan --repo &quot;$BUSTOKEN_REPO&quot; --mode upgrade --ref &quot;$BUSTOKEN_TARGET&quot;
+</code></pre>
+<p>Review the target SHA, verified version/schema baseline, five roles, pending forward migrations, existing configuration/service/static paths and health checks. Upgrade does not execute full/seed, clear schema or Redis, delete historical logs/uploads/pending work or raise <code>AUTH_TOKEN_NOT_BEFORE</code>. Keep the original environment file, passwords, keys, certificates, reference paths and users. Review necessary non-secret role settings individually without replacing the environment file.</p>
+<p>Stop for an unsupported baseline or incomplete migration chain and verify actual deployment and schema. Never forge receipts, reinitialize the installation or replay historical migration files in bulk. This workflow does not automatically create backups; that does not authorize deleting existing data or backups.</p>
+<h2 id="en-3-apply-the-same-target-and-verify">3. Apply the same target and verify</h2>
+<pre><code class="language-bash">sudo env BUSTOKEN_DEPLOY_PYTHON=python3.12 bash &quot;$BUSTOKEN_ENTRY_DIR/deploy.sh&quot; \
+  apply --repo &quot;$BUSTOKEN_REPO&quot; --mode upgrade --ref &quot;$BUSTOKEN_TARGET&quot;
+</code></pre>
+<p>Use the same SHA as the plan. Account for admission, in-flight requests and pending liability during maintenance; never delete accounting facts to bypass consistency checks. Verify management, gateway, audit query, audit consumer and business Poller, real static HTTP, existing-user login, model requests and audit queries. Routine upgrades retain existing Nginx routing, domain, TLS and static paths without repeating proxy cutover.</p>
+<h2 id="en-4-investigate-failures">4. Investigate failures</h2>
+<pre><code class="language-bash">sudo env BUSTOKEN_DEPLOY_PYTHON=python3.12 bash &quot;$BUSTOKEN_ENTRY_DIR/deploy.sh&quot; \
+  status --repo &quot;$BUSTOKEN_REPO&quot; --ref &quot;$BUSTOKEN_TARGET&quot;
+</code></pre>
+<p>Keep failure logs, business data and pending work. Use <code>status</code> and the failed run journal to identify its exact run ID and stage; the controller distinguishes these cases:</p>
+<ul>
+<li><strong>Preparation failed before services or database changes:</strong> the journal must explicitly record <code>services_touched=false</code> and <code>database_changed=false</code>. After correcting the cause, use a new normal plan/apply; the previous baseline is retained and verified again. A failed phase label alone does not establish safety.</li>
+<li><strong>Services were stopped, but no application SQL intent was recorded:</strong> the journal must explicitly retain <code>database_changed=false</code>. Use <code>--retry-run EXACT_RUN_ID</code> with the same operation mode, fixed target, original profile/environment and database identity/schema. This retries the full normal deployment, including its planned application SQL; it is not the SQL-skipping case.</li>
+<li><strong>Publication or health failed after database verification:</strong> the journal must record <code>database_verified=true</code>. A normal plan/apply with <code>--retry-run EXACT_RUN_ID</code> can rebuild, publish and recheck the same target without replaying application full/seed or migration SQL. It must retain the failed run&#39;s mode, fixed target SHA, original profile/environment contents and paths, database UUID and verified schema. Identity/schema checks still run; this does not restore an earlier version.</li>
+<li><strong>SQL intent was recorded but DDL is unverified, partial or uncertain:</strong> retry is rejected. Inspect the actual schema and receipts, retain the scene and establish a reviewed forward repair. Never edit state or receipts to make a pending run appear successful.</li>
+</ul>
+<p>For either accepted explicit-retry case of a failed <strong>upgrade</strong>, replace <code>EXACT_RUN_ID</code> with that failed journal&#39;s ID and keep <code>BUSTOKEN_TARGET</code> at its original fixed SHA. Review the retry plan before applying it:</p>
+<pre><code class="language-bash">BUSTOKEN_FAILED_RUN=&#39;EXACT_RUN_ID&#39;
+
+sudo env BUSTOKEN_DEPLOY_PYTHON=python3.12 bash &quot;$BUSTOKEN_ENTRY_DIR/deploy.sh&quot; \
+  plan --repo &quot;$BUSTOKEN_REPO&quot; --mode upgrade --ref &quot;$BUSTOKEN_TARGET&quot; \
+  --retry-run &quot;$BUSTOKEN_FAILED_RUN&quot;
+
+sudo env BUSTOKEN_DEPLOY_PYTHON=python3.12 bash &quot;$BUSTOKEN_ENTRY_DIR/deploy.sh&quot; \
+  apply --repo &quot;$BUSTOKEN_REPO&quot; --mode upgrade --ref &quot;$BUSTOKEN_TARGET&quot; \
+  --retry-run &quot;$BUSTOKEN_FAILED_RUN&quot;
+</code></pre>
+<p>For a failed fresh installation, use the corresponding retry procedure only when accepted by the controller and retain <code>--mode install</code>; never change the original operation mode. If any identity or input check fails, stop and investigate. Reverting code does not undo DDL. <code>reset-beta.sh</code>, Redis flushes, log deletion and legacy rollback commands are not recovery for normal deployment failures.</p>
+</article><footer><span data-zh="后端 app 目录 Git 树" data-en="Backend app Git tree">后端 app 目录 Git 树</span> <code>19d1cb6b12e5</code><p><span data-zh="文档核对日期" data-en="Documentation reviewed on">文档核对日期</span> 2026-12-22</p><p data-zh="正文以 Markdown 维护 · 本站可离线阅读" data-en="Maintained in Markdown · Available offline">正文以 Markdown 维护 · 本站可离线阅读</p></footer></main></div></body></html>

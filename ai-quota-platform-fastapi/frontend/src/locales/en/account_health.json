@@ -1,0 +1,40 @@
+{
+  "accountHealth": {
+    "title": "Account health settings",
+    "description": "One policy for all accounts in this enterprise; failures and cooldowns are tracked separately for each account.",
+    "back": "Back to accounts",
+    "enabled": "Enable account health protection",
+    "enabledHelp": "When disabled, use the existing account eligibility checks.",
+    "notConfigured": "Not configured: these are suggested initial values. Save to apply them to this enterprise.",
+    "advanced": "Advanced settings",
+    "saveHelp": "Changes apply to subsequent requests without a restart and start fresh health observations. In-flight requests finish under their original policy.",
+    "saved": "Enterprise account health settings saved",
+    "loadFailed": "Could not load settings. Please retry.",
+    "saveFailed": "Could not save settings. Please retry.",
+    "conflict": "The configuration changed or could not be read. Refresh before editing again.",
+    "invalidNumbers": "Enter whole numbers within each allowed range.",
+    "invalidDurations": "Maximum cooldown must cover all cooldowns. Retention must cover cooldown, reset interval and probe lease. I/O timeout must be less than a third of the probe lease.",
+    "fields": {
+      "failure_threshold": "Consecutive failures",
+      "failure_window_seconds": "Failure reset interval (seconds)",
+      "cooldown_seconds": "Transient error cooldown (seconds)",
+      "rate_limit_seconds": "Default 429 cooldown (seconds)",
+      "auth_cooldown_seconds": "401 cooldown (seconds)",
+      "max_cooldown_seconds": "Maximum cooldown (seconds)",
+      "probe_lease_seconds": "Recovery probe lease (seconds)",
+      "redis_timeout_ms": "Health state I/O timeout (milliseconds)",
+      "state_retention_seconds": "Health state retention (seconds)"
+    },
+    "help": {
+      "failure_threshold": "Pause an account after this many connection/I/O failures, 408 or 5xx responses. Success resets the count.",
+      "failure_window_seconds": "Restart the count when the gap between failures exceeds this interval.",
+      "cooldown_seconds": "Pause duration after the failure threshold is reached.",
+      "rate_limit_seconds": "Use upstream Retry-After when valid; otherwise use this duration.",
+      "auth_cooldown_seconds": "Pause after an authentication failure without changing the manual account status.",
+      "max_cooldown_seconds": "Cap upstream Retry-After; must cover the three cooldown durations above.",
+      "probe_lease_seconds": "Only one real request probes recovery after cooldown. The lease renews while it runs.",
+      "redis_timeout_ms": "On timeout, skip this health state operation and continue the existing account checks.",
+      "state_retention_seconds": "Must cover the maximum cooldown, failure reset interval and probe lease."
+    }
+  }
+}

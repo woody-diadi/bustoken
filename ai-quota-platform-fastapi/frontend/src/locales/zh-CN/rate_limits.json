@@ -1,0 +1,29 @@
+{
+  "rateLimits": {
+    "title": "用户限流配置",
+    "description": "集中调整每分钟请求数和最大并发数，支持逐行保存与批量应用。",
+    "openUsers": "返回用户管理",
+    "searchPlaceholder": "搜索用户名、邮箱或工号",
+    "roleFilter": "角色筛选",
+    "enterpriseFilter": "企业筛选",
+    "user": "用户",
+    "enterprise": "所属企业",
+    "role": "角色",
+    "requestsPerMinute": "每分钟请求数",
+    "maxConcurrency": "最大并发数",
+    "unlimited": "不限",
+    "zeroHint": "填写 0 表示不限。表格内修改后点击“保存”，也可以勾选多名用户进行批量调整。",
+    "batchAdjust": "批量调整",
+    "batchReset": "批量设为不限",
+    "batchDialogTitle": "批量调整限流",
+    "batchDialogHint": "将对选中的 {count} 个用户应用已勾选的字段。未勾选字段保持原值。",
+    "applyBatch": "应用调整",
+    "selectAtLeastOne": "请至少勾选一个要调整的字段",
+    "batchConfirm": "确认调整选中的 {count} 个用户吗？",
+    "batchSaved": "已更新 {count} 个用户的限流配置",
+    "batchResetDone": "已将选中用户设为不限",
+    "resetConfirm": "确认将选中的 {count} 个用户设为不限吗？",
+    "saved": "限流配置已保存",
+    "invalidValue": "{field}必须填写 0 到 {maximum} 的整数；不接受负数或空值，0 表示不限。"
+  }
+}

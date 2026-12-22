@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<!-- 用 html 组织此区域的内容层级与展示边界 --><html lang="zh-CN">
+<!-- 用 head 组织此区域的内容层级与展示边界 --><head>
+    <!-- 用 meta 组织此区域的内容层级与展示边界 --><meta charset="utf-8">
+    <!-- 用 meta 组织此区域的内容层级与展示边界 --><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 用 style 组织此区域的内容层级与展示边界 --><style>
+        /* 将下列呈现约束限定到 body，避免影响其他区域 */
+        body {
+            /* 保持此区域的文字层级与排版节奏，便于扫描和阅读 */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+            /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+            background: #f5f5f5;
+            /* 控制与相邻内容的外部间距，维持此布局的对齐关系 */
+            margin: 0;
+            /* 预留内容与边界之间的内部空间，保持阅读和交互间距 */
+            padding: 20px;
+            /* 保持此区域的文字层级与排版节奏，便于扫描和阅读 */
+            line-height: 1.6;
+            /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+            color: #333;
+        }
+        /* 将下列呈现约束限定到 .container，避免影响其他区域 */
+        .container {
+            /* 约束元素尺寸，使此区域遵守容器的空间分配 */
+            max-width: 600px;
+            /* 控制与相邻内容的外部间距，维持此布局的对齐关系 */
+            margin: 0 auto;
+            /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+            background: #fff;
+            /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+            border-radius: 8px;
+            /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            /* 定义内容超出可用区域时的呈现边界，保持布局可控 */
+            overflow: hidden;
+        }
+        /* 将下列呈现约束限定到 .header，避免影响其他区域 */
+        .header {
+            /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+            color: #fff;
+            /* 预留内容与边界之间的内部空间，保持阅读和交互间距 */
+            padding: 24px 28px;
+            /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+            display: flex;
+            /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+            align-items: center;
+            /* 统一布局成员之间的间隔，避免各项自行补齐间距 */
+            gap: 16px;
+        }
+        /* 将下列呈现约束限定到 .header-logo，避免影响其他区域 */
+        .header-logo {
+            /* 约束元素尺寸，使此区域遵守容器的空间分配 */
+            width: 48px;
+            /* 约束元素尺寸，使此区域遵守容器的空间分配 */
+            height: 48px;
+            /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+            border-radius: 8px;
+            /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+            background: rgba(255,255,255,0.2);
+            /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+            display: flex;
+            /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+            align-items: center;
+            /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+            justify-content: center;
+            /* 规定此区域的布局与对齐方式，使子项按声明规则分配空间 */
+            flex-shrink: 0;
+        }
+        /* 将下列呈现约束限定到 .header-logo img，避免影响其他区域 */
+        .header-logo img {
+            /* 约束元素尺寸，使此区域遵守容器的空间分配 */
+            width: 40px;
+            /* 约束元素尺寸，使此区域遵守容器的空间分配 */
+            height: 40px;
+            /* 固定此区域的 object-fit 呈现规则，保持组件样式契约一致 */
+            object-fit: contain;
+            /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+            border-radius: 4px;
+        }
+        /* 将下列呈现约束限定到 .header-text h2，避免影响其他区域 */
+        .header-text h2 {
+            /* 控制与相邻内容的外部间距，维持此布局的对齐关系 */
+            margin: 0;
+            /* 保持此区域的文字层级与排版节奏，便于扫描和阅读 */
+            font-size: 18px;
+            /* 保持此区域的文字层级与排版节奏，便于扫描和阅读 */
+            font-weight: 600;
+        }
+        /* 将下列呈现约束限定到 .header-text .subtitle，避免影响其他区域 */
+        .header-text .subtitle {
+            /* 保持此区域的文字层级与排版节奏，便于扫描和阅读 */
+            font-size: 13px;
+            /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+            opacity: 0.9;
+            /* 控制与相邻内容的外部间距，维持此布局的对齐关系 */
+            margin-top: 4px;
+        }
+        /* 将下列呈现约束限定到 .content，避免影响其他区域 */
+        .content {
+            /* 预留内容与边界之间的内部空间，保持阅读和交互间距 */
+            padding: 28px;
+        }
+        /* 将下列呈现约束限定到 .info-table，避免影响其他区域 */
+        .info-table {
+            /* 约束元素尺寸，使此区域遵守容器的空间分配 */
+            width: 100%;
+            /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+            border-collapse: collapse;
+            /* 控制与相邻内容的外部间距，维持此布局的对齐关系 */
+            margin: 20px 0;
+            /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+            border: 1px solid #eee;
+            /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+            border-radius: 4px;
+            /* 定义内容超出可用区域时的呈现边界，保持布局可控 */
+            overflow: hidden;
+        }
+        /* 将下列呈现约束限定到 .info-table td，避免影响其他区域 */
+        .info-table td {
+            /* 预留内容与边界之间的内部空间，保持阅读和交互间距 */
+            padding: 12px 16px;
+            /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+            border-bottom: 1px solid #eee;
+        }
+        /* 将下列呈现约束限定到 .info-table td:first-child，避免影响其他区域 */
+        .info-table td:first-child {
+            /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+            background: #f8f9fa;
+            /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+            color: #666;
+            /* 约束元素尺寸，使此区域遵守容器的空间分配 */
+            width: 140px;
+            /* 保持此区域的文字层级与排版节奏，便于扫描和阅读 */
+            font-weight: 500;
+        }
+        /* 将下列呈现约束限定到 .info-table tr:last-child td，避免影响其他区域 */
+        .info-table tr:last-child td {
+            /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+            border-bottom: none;
+        }
+        /* 将下列呈现约束限定到 .footer，避免影响其他区域 */
+        .footer {
+            /* 预留内容与边界之间的内部空间，保持阅读和交互间距 */
+            padding: 20px 28px;
+            /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+            background: #f8f9fa;
+            /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+            border-top: 1px solid #eee;
+            /* 保持此区域的文字层级与排版节奏，便于扫描和阅读 */
+            font-size: 12px;
+            /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+            color: #999;
+            /* 保持此区域的文字层级与排版节奏，便于扫描和阅读 */
+            text-align: center;
+        }
+        /* 将下列呈现约束限定到 .attachment-info，避免影响其他区域 */
+        .attachment-info {
+            /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+            background: #e8f4fd;
+            /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+            border-radius: 4px;
+            /* 预留内容与边界之间的内部空间，保持阅读和交互间距 */
+            padding: 12px 16px;
+            /* 控制与相邻内容的外部间距，维持此布局的对齐关系 */
+            margin: 16px 0;
+            /* 保持此区域的文字层级与排版节奏，便于扫描和阅读 */
+            font-size: 13px;
+            /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+            color: #0c5460;
+        }
+        /* 将下列呈现约束限定到 .attachment-info strong，避免影响其他区域 */
+        .attachment-info strong {
+            /* 用视觉边界区分此元素及其状态，保持组件层级清晰 */
+            color: #0a3040;
+        }
+    </style>
+</head>
+<!-- 用 body 组织此区域的内容层级与展示边界 --><body>
+    <!-- 用 div 组织此区域的内容层级与展示边界 --><div class="container">
+        <!-- 用 div 组织此区域的内容层级与展示边界 --><div class="header">
+            {logo_html}
+            <!-- 用 div 组织此区域的内容层级与展示边界 --><div class="header-text">
+                <!-- 用 h2 组织此区域的内容层级与展示边界 --><h2>{title}</h2>
+                <!-- 用 div 组织此区域的内容层级与展示边界 --><div class="subtitle">{company_name} - 定时报表</div>
+            </div>
+        </div>
+        <!-- 用 div 组织此区域的内容层级与展示边界 --><div class="content">
+            <!-- 用 p 组织此区域的内容层级与展示边界 --><p>您好，</p>
+            <!-- 用 p 组织此区域的内容层级与展示边界 --><p>{content}</p>
+            <!-- 用 table 组织此区域的内容层级与展示边界 --><table class="info-table">
+                <!-- 用 tr 组织此区域的内容层级与展示边界 --><tr><!-- 用 td 组织此区域的内容层级与展示边界 --><td>报表类型</td><!-- 用 td 组织此区域的内容层级与展示边界 --><td>{report_type}</td></tr>
+                <!-- 用 tr 组织此区域的内容层级与展示边界 --><tr><!-- 用 td 组织此区域的内容层级与展示边界 --><td>统计周期</td><!-- 用 td 组织此区域的内容层级与展示边界 --><td>{period}</td></tr>
+                <!-- 用 tr 组织此区域的内容层级与展示边界 --><tr><!-- 用 td 组织此区域的内容层级与展示边界 --><td>生成时间</td><!-- 用 td 组织此区域的内容层级与展示边界 --><td>{generated_at}</td></tr>
+            </table>
+            <!-- 用 div 组织此区域的内容层级与展示边界 --><div class="attachment-info">
+                <!-- 用 strong 组织此区域的内容层级与展示边界 --><strong>附件说明：</strong>报表文件已作为附件添加到本邮件中，请下载查看详细数据。{split_info}
+            </div>
+        </div>
+        <!-- 用 div 组织此区域的内容层级与展示边界 --><div class="footer">
+            {copyright_html}
+            <!-- 用 p 组织此区域的内容层级与展示边界 --><p>如需帮助，请联系系统管理员。</p>
+        </div>
+    </div>
+</body>
+</html>

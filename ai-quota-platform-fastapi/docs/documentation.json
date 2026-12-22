@@ -1,0 +1,95 @@
+{
+  "version": "1.12.10",
+  "reviewed_on": "2026-12-22",
+  "application_tree": "19d1cb6b12e53df9052c5a3c15bc0eaa39b70d1e",
+  "deployed_commit": null,
+  "repository_application_path": "ai-quota-platform-fastapi",
+  "pages": [
+    {
+      "id": "overview",
+      "zh": "项目说明文档.md",
+      "en": "en/overview.md",
+      "titles": [
+        "项目说明",
+        "Overview"
+      ]
+    },
+    {
+      "id": "manual",
+      "zh": "用户手册.md",
+      "en": "en/manual.md",
+      "titles": [
+        "用户手册",
+        "User manual"
+      ]
+    },
+    {
+      "id": "deploy",
+      "zh": "部署文档.md",
+      "en": "en/deploy.md",
+      "titles": [
+        "部署与启用",
+        "Deployment"
+      ]
+    },
+    {
+      "id": "update",
+      "zh": "operations/manual-update.md",
+      "en": "en/operations/manual-update.md",
+      "titles": [
+        "正常手动升级",
+        "Normal manual updates"
+      ]
+    },
+    {
+      "id": "dev",
+      "zh": "开发文档.md",
+      "en": "en/dev.md",
+      "titles": [
+        "开发指南",
+        "Development"
+      ]
+    },
+    {
+      "id": "architecture",
+      "zh": "架构设计文档.md",
+      "en": "en/architecture.md",
+      "titles": [
+        "架构设计",
+        "Architecture"
+      ]
+    },
+    {
+      "id": "db",
+      "zh": "数据库设计文档.md",
+      "en": "en/db.md",
+      "titles": [
+        "数据库设计",
+        "Database"
+      ]
+    },
+    {
+      "id": "api",
+      "zh": "API接口文档.md",
+      "en": "en/api.md",
+      "titles": [
+        "API 接口",
+        "API reference"
+      ]
+    },
+    {
+      "id": "security",
+      "zh": "安全合规文档.md",
+      "en": "en/security.md",
+      "titles": [
+        "安全与运营",
+        "Security"
+      ]
+    }
+  ],
+  "contract_sha256": {
+    "ai-quota-platform-fastapi/docs/openapi/quota_eq_backend_openapi.json": "700bcfa96651ec78764b340673eac0d626c741355a9f3ed42659e7349cea9cab",
+    "ai-quota-platform-fastapi/docs/sql/full/initial_schema.sql": "4695d427230e03673f96a9c1df14721e64d8ae127732187e89faf7e589c647f7"
+  },
+  "source_status": "source_distribution"
+}

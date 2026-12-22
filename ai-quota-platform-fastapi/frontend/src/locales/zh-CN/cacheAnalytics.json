@@ -1,0 +1,53 @@
+{
+  "cacheAnalytics": {
+    "title": "缓存诊断 · 查询完整时间窗口",
+    "scopeHelp": "使用上方企业、时间、供应商、部门、项目和请求筛选；按尝试准备时间统计完整窗口（最多 31 天），不受列表分页和用量质量筛选影响。修改条件后重新查询。 模型集合标识稳定的企业模型；远端模型精确匹配上游部署名称，与客户端请求别名区分。",
+    "accessKey": "访问 Key",
+    "protocol": "协议",
+    "model": "上游实际模型（精确匹配）",
+    "status": "尝试状态",
+    "evidence": "缓存证据",
+    "observations": {
+      "known": "已知",
+      "unknown": "未知",
+      "hit": "已知且有缓存读取",
+      "miss": "已知且缓存读取为零"
+    },
+    "query": "查询缓存诊断",
+    "needsQuery": "选择条件后查询；历史缺少原生证据时显示未知。",
+    "invalidWindow": "请选择有效的开始和截止时间，窗口不超过 31 天。",
+    "window": "统计窗口（截止时间不包含）",
+    "attemptTitle": "全部上游尝试",
+    "requestTitle": "去重逻辑请求",
+    "requestHelp": "同一请求只计一次。只有全局最后一次尝试位于筛选内、请求已完成结算且缓存证据完整时，才计为已知；账务修正不会增加请求数。",
+    "requestCoverage": "已知请求覆盖率",
+    "requestCounts": "已知 / 未知 / 全部请求",
+    "requestHitRatio": "已知请求缓存命中率",
+    "hitRequests": "至少读取一个缓存 Token 的已知请求数",
+    "statuses": {
+      "prepared": "已准备",
+      "dispatching": "正在发送",
+      "succeeded": "成功",
+      "failed_pre_first_byte": "首字节前失败",
+      "failed_post_first_byte": "首字节后失败",
+      "partial": "部分完成",
+      "unknown_usage": "用量未知",
+      "cancelled": "已取消"
+    },
+    "readField": "上游缓存读取字段",
+    "writeField": "上游缓存写入字段",
+    "writeTokens": "可确认的缓存写入 Token",
+    "present": "已提供",
+    "absent": "未提供",
+    "unknownField": "原生证据未知",
+    "diagnosticsTitle": "诊断证据与时延",
+    "diagnosticsHelp": "账号匿名分组不代表供应商缓存域。前缀标识仅关联系统指令与工具等静态内容，不等于上游完整缓存键。首内容时延仅在流中观测到文本或工具增量时提供；未知显示 —。",
+    "selectionMs": "账号选择耗时（毫秒）",
+    "ttftMs": "首内容时延（毫秒）",
+    "sessionIdentity": "会话关联标识",
+    "prefixIdentity": "静态前缀关联标识",
+    "accountIdentity": "账号匿名分组",
+    "collection": "稳定模型集合",
+    "actualPool": "实际目标账号池"
+  }
+}

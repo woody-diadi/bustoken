@@ -1,0 +1,95 @@
+{
+  "enterpriseAlerting": {
+    "title": "Enterprise Alerts",
+    "description": "Create enterprise policies from built-in business scenarios and select enterprise users per channel.",
+    "enterprisePlaceholder": "Select an enterprise",
+    "operationalNotice": "Enterprise alerts now run from built-in scenario templates. Policies, recipients, and SMTP channels are enterprise-isolated; custom scenarios remain closed.",
+    "tabs": {
+      "templates": "Scenario Templates",
+      "policies": "Enterprise Policies",
+      "channels": "Email Channels",
+      "events": "Alert Events"
+    },
+    "actions": {
+      "applyTemplate": "Use Template",
+      "createChannel": "New SMTP Channel",
+      "edit": "Edit",
+      "remove": "Delete",
+      "savePolicy": "Save Policy",
+      "refresh": "Refresh"
+    },
+    "labels": {
+      "builtin": "Built-in",
+      "skeleton": "Evaluator pending",
+      "ready": "Ready",
+      "source": "Data source",
+      "defaultSettings": "Template defaults",
+      "configurableConditions": "Configurable conditions",
+      "policyName": "Policy name",
+      "scenario": "Scenario",
+      "severity": "Severity",
+      "cooldown": "Repeat notification interval",
+      "notificationMode": "Notification method",
+      "notifyRecovery": "Notify on recovery",
+      "enabled": "Enable policy",
+      "inAppUsers": "In-app recipients",
+      "emailUsers": "Email recipients",
+      "emailChannel": "SMTP channel",
+      "recipients": "Recipients",
+      "status": "Status",
+      "createdAt": "Created",
+      "channelName": "Channel name",
+      "channelCode": "Channel code",
+      "host": "SMTP host",
+      "port": "Port",
+      "username": "Username",
+      "password": "Password",
+      "sender": "Sender",
+      "useSsl": "Use direct SSL",
+      "startTls": "Use STARTTLS",
+      "smtpSecurity": "SMTP security",
+      "eventTitle": "Title",
+      "subject": "Subject",
+      "lastSeen": "Last seen",
+      "stale": "Upstream observation stale or unavailable",
+      "notComputable": "Missing total or matching currency threshold"
+    },
+    "placeholders": {
+      "selectUsers": "Select enterprise users",
+      "selectEmailUsers": "Only users with an email address are selectable",
+      "selectChannel": "Select an active SMTP channel",
+      "passwordEdit": "Leave blank to keep the current password"
+    },
+    "options": {
+      "inAppOnly": "In-app only",
+      "emailOnly": "Email only",
+      "inAppAndEmail": "In-app + email",
+      "everyEvaluation": "Every evaluation (no cooldown)",
+      "fiveMinutes": "5 minutes",
+      "fifteenMinutes": "15 minutes",
+      "thirtyMinutes": "30 minutes",
+      "oneHour": "1 hour",
+      "sixHours": "6 hours",
+      "twelveHours": "12 hours",
+      "oneDay": "1 day",
+      "threeDays": "3 days",
+      "sevenDays": "7 days"
+    },
+    "inbox": {
+      "title": "Alert inbox",
+      "empty": "No alert messages"
+    },
+    "messages": {
+      "policySaved": "Enterprise alert policy saved",
+      "policyRemoved": "Enterprise alert policy deleted",
+      "channelSaved": "SMTP channel saved",
+      "removeConfirm": "Delete this enterprise alert policy?",
+      "selectEnterprise": "Select an enterprise first",
+      "selectScenario": "Select a scenario template",
+      "emailChannelRequired": "An SMTP channel is required when email recipients are selected",
+      "recipientRequired": "Select at least one recipient before enabling the policy",
+      "channelSecretRequired": "A password is required for a new active SMTP channel",
+      "noEmail": "No email configured"
+    }
+  }
+}

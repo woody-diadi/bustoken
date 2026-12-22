@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>架构设计 · Architecture | Bustoken</title><link rel="stylesheet" href="assets/docs.css"><script src="assets/docs.js" defer></script></head><body><a class="skip-link" href="#main">跳到正文 / Skip to content</a><header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">B</span>Bustoken <span class="brand-caption">DOCS</span></a><div class="top-actions"><span class="version">v1.12.10</span><button id="language-toggle" type="button" aria-label="Switch language">English</button><button id="print-page" type="button" data-zh="打印" data-en="Print">打印</button></div></header><div class="layout"><aside><details class="navigation" open><summary data-zh="文档导航" data-en="Navigation">文档导航</summary><label class="search-label" for="doc-search" data-zh="查找页面或章节" data-en="Find page or section">查找页面或章节</label><input id="doc-search" type="search" autocomplete="off" placeholder="搜索 / Search"><nav aria-label="Documentation"><a class="page-link" href="overview.html" data-zh="项目说明" data-en="Overview">项目说明</a>
+<a class="page-link" href="manual.html" data-zh="用户手册" data-en="User manual">用户手册</a>
+<a class="page-link" href="deploy.html" data-zh="部署与启用" data-en="Deployment">部署与启用</a>
+<a class="page-link" href="update.html" data-zh="正常手动升级" data-en="Normal manual updates">正常手动升级</a>
+<a class="page-link" href="dev.html" data-zh="开发指南" data-en="Development">开发指南</a>
+<a class="page-link active" href="architecture.html" data-zh="架构设计" data-en="Architecture" aria-current="page">架构设计</a>
+<a class="page-link" href="db.html" data-zh="数据库设计" data-en="Database">数据库设计</a>
+<a class="page-link" href="api.html" data-zh="API 接口" data-en="API reference">API 接口</a>
+<a class="page-link" href="security.html" data-zh="安全与运营" data-en="Security">安全与运营</a></nav><div class="section-heading" data-zh="本页目录" data-en="On this page">本页目录</div><div class="section-links" data-language="zh"><a class="section-link depth-2" href="#zh-1-运行结构">1. 运行结构</a><a class="section-link depth-2" href="#zh-当前热路径与资源边界">当前热路径与资源边界</a><a class="section-link depth-2" href="#zh-2-领域边界">2. 领域边界</a><a class="section-link depth-2" href="#zh-3-租户身份与授权">3. 租户、身份与授权</a><a class="section-link depth-2" href="#zh-4-三账与供给观测">4. 三账与供给观测</a><a class="section-link depth-2" href="#zh-5-一次请求的生命周期">5. 一次请求的生命周期</a><a class="section-link depth-2" href="#zh-6-模型和定价解析">6. 模型和定价解析</a><a class="section-link depth-2" href="#zh-7-成本与账单总额调整">7. 成本与账单总额调整</a><a class="section-link depth-2" href="#zh-8-一致性与后台恢复">8. 一致性与后台恢复</a><a class="section-link depth-3" href="#zh-项目启动和资金流向">项目启动和资金流向</a><a class="section-link depth-3" href="#zh-审批事务边界">审批事务边界</a><a class="section-link depth-3" href="#zh-大文件导出和通知">大文件导出和通知</a><a class="section-link depth-2" href="#zh-9-安全审计和外部网络">9. 安全、审计和外部网络</a><a class="section-link depth-2" href="#zh-10-代码导航与扩展原则">10. 代码导航与扩展原则</a></div><div class="section-links" data-language="en" hidden><a class="section-link depth-2" href="#en-1-runtime-structure">1. Runtime structure</a><a class="section-link depth-2" href="#en-current-hot-path-and-resource-boundaries">Current hot path and resource boundaries</a><a class="section-link depth-2" href="#en-2-domains">2. Domains</a><a class="section-link depth-2" href="#en-3-tenant-and-identity-boundaries">3. Tenant and identity boundaries</a><a class="section-link depth-2" href="#en-4-three-ledgers-and-observations">4. Three ledgers and observations</a><a class="section-link depth-2" href="#en-5-request-lifecycle">5. Request lifecycle</a><a class="section-link depth-2" href="#en-6-models-and-pricing">6. Models and pricing</a><a class="section-link depth-2" href="#en-7-cost-and-statement-settlement">7. Cost and statement settlement</a><a class="section-link depth-2" href="#en-8-durability-and-recovery">8. Durability and recovery</a><a class="section-link depth-3" href="#en-project-activation-and-quota-transfers">Project activation and quota transfers</a><a class="section-link depth-3" href="#en-approval-transaction-boundary">Approval transaction boundary</a><a class="section-link depth-3" href="#en-large-exports-and-notifications">Large exports and notifications</a><a class="section-link depth-2" href="#en-9-security-and-extension-points">9. Security and extension points</a></div></details></aside><main id="main" tabindex="-1"><article class="doc-panel" data-language="zh"><h1 id="zh-bustoken-架构设计">Bustoken 架构设计</h1>
+<p><strong>简体中文</strong> | <a href="architecture.html?lang=en">English</a></p>
+<p>当前版本 <strong>1.12.10</strong>。安装、使用和开发步骤以本仓库代码与固定依赖为准。</p>
+<h2 id="zh-1-运行结构">1. 运行结构</h2>
+<p>浏览器访问 Vue 控制台，使用管理 JWT 调用 FastAPI <code>/api/v1</code>。模型客户端持平台 Access Key 调用 <code>/v1</code>；网关从企业账号池选择上游，用服务端解密的官方凭据派发请求。MySQL 保存事实与状态；Redis 提供临时状态和协调所需的辅助能力。</p>
+<p>独立审计消费者与业务 Poller 同 HTTP 角色共享应用模型和数据库，按角色处理持久任务。<code>app.main</code> 不在每个 Web worker 中启动业务循环；<code>app.bootstrap</code> 专门承载发布初始化。前端静态资源由 Vite（开发）或反向代理（生产）提供。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>入口</th>
+<th>责任</th>
+<th>不负责</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>app/management.py</td>
+<td>管理路由和角色资源</td>
+<td>模型派发、审计消费</td>
+</tr>
+<tr>
+<td>app/gateway.py</td>
+<td>三个模型端点和在线请求资源</td>
+<td>管理页面、后台任务</td>
+</tr>
+<tr>
+<td>app/audit.py</td>
+<td>审计查询与记录状态</td>
+<td>后台审计消费</td>
+</tr>
+<tr>
+<td>app/audit_consumer.py</td>
+<td>四类审计任务、独立健康和资源</td>
+<td>业务结算、HTTP 查询</td>
+</tr>
+<tr>
+<td>app/main.py</td>
+<td>按进程角色装配单一 HTTP 服务的路由和中间件</td>
+<td>自动建表、启动业务 Poller</td>
+</tr>
+<tr>
+<td>app/bootstrap.py</td>
+<td>配置与结构检查后的初始化写入</td>
+<td>持续后台处理</td>
+</tr>
+<tr>
+<td>app/poller.py</td>
+<td>业务任务（含正常结算）的租约、执行、重试和关闭</td>
+<td>提供管理 UI</td>
+</tr>
+<tr>
+<td>frontend/src/main.js</td>
+<td>Vue 应用、路由、状态和国际化</td>
+<td>服务端权限裁决</td>
+</tr>
+</tbody></table></div>
+<h2 id="zh-当前热路径与资源边界">当前热路径与资源边界</h2>
+<p>HTTP 接收层区分完整请求预算与输入准备预算：前者覆盖 SSE、断开与收尾；后者默认 8、模型排队 32、最多等待 15 秒，响应头释放准备名额但保留体字节预算直到清理。管理/上传不采用模型等待队列。连接等待、队列等待、首字与完整流期限分别处理，不能用 DB_POOL_TIMEOUT=60 延长输入等待。</p>
+<p>定价材料通过有界、拷贝隔离的缓存复用；集合候选当前执行批量 SQL，不使用应用层候选缓存；调用方仍先核对当前发布状态、归属和版本。缓存不存 Session/ORM、凭据、余额或可变授权状态。并发重载有独立预算，不能通过无界缓存或缓存即时权限换吞吐。代码见 <a href="../../app/core/snapshot_cache.py">snapshot_cache</a>、<a href="../../app/domains/accounting/pricing_resolver.py">定价解析</a>、<a href="../../app/domains/supply/collection_candidates.py">集合候选解析</a>。</p>
+<p>恢复与审计处理保留业务幂等和每项财务原子性；取消时未知提交不能自动当作失败后重试。输入分页只限制每页大小，累计状态仍可能随输出维度增长。容量配置与实测边界见<a href="../operations/resource-capacity.md">容量指南</a>。</p>
+<h2 id="zh-2-领域边界">2. 领域边界</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>领域</th>
+<th>所有权与职责</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>platform</td>
+<td>企业、部门、项目、用户、认证、角色及权限范围</td>
+</tr>
+<tr>
+<td>configuration</td>
+<td>系统配置、集成配置、品牌及配置秘密</td>
+</tr>
+<tr>
+<td>credentials</td>
+<td>凭据加密、密钥版本、认证材料及生命周期</td>
+</tr>
+<tr>
+<td>supply</td>
+<td>企业供应商、账号、池、路由、上游窗口、本地推理、订阅产品</td>
+</tr>
+<tr>
+<td>governance</td>
+<td>QUOTA-EQ 账户、流水、预留、Key 授权、周期及项目额度</td>
+</tr>
+<tr>
+<td>accounting</td>
+<td>网关请求、上游尝试、用量归一化、定价证据和归集</td>
+</tr>
+<tr>
+<td>costing</td>
+<td>成本版本、财务汇率、订阅分摊、账单与调整</td>
+</tr>
+<tr>
+<td>analytics</td>
+<td>用量、成本和 SLA 查询投影与统计</td>
+</tr>
+<tr>
+<td>alerting</td>
+<td>企业预警、接收人、投递和收件箱</td>
+</tr>
+<tr>
+<td>integrations</td>
+<td>输入内容安全、请求审计及相关集成流程</td>
+</tr>
+<tr>
+<td>archival</td>
+<td>保留策略、归档生命周期、清单和恢复工具边界</td>
+</tr>
+</tbody></table></div>
+<p>API 层解析身份和输入，应用服务组织用例，领域规则执行业务校验，仓储承担查询及事务持久化。跨域调用经显式服务/契约传递，不通过前端页面状态替代后端约束。模型由 <code>app.domains.load_domain_models</code> 统一注册；新增 ORM 不能只增加文件而不注册。</p>
+<h2 id="zh-3-租户身份与授权">3. 租户、身份与授权</h2>
+<p>企业是资源数据边界。admin 创建企业时注入企业自己的供应商配置和默认池，没有可以共享企业凭据的“系统供应商”实体。集合与调用别名属于企业；平台折算参数不授予其他企业供应权限。</p>
+<p>用户角色限定功能，企业/部门/项目范围限定数据，Key 的所有者、授权范围和期限进一步限定代理请求。前端导航用于提示可见入口；实际权限由后端依赖、权限目录、资源归属和服务校验共同执行。</p>
+<p>员工登录 SSO 使用 OAuth/OIDC 授权码流程；供给接入使用供应商 API Key，不提供供应商账号 OAuth 授权或刷新入口。平台 Key 使用摘要校验及 pepper；上游秘密使用凭据加密体系。JWT、平台 Key 和官方 Key 不可互换。</p>
+<h2 id="zh-4-三账与供给观测">4. 三账与供给观测</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>数据</th>
+<th>事实或规则</th>
+<th>修改方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>治理账</td>
+<td>QUOTA-EQ 的分配、预留、结算、回收</td>
+<td>有原因、权限、幂等和流水的业务操作</td>
+</tr>
+<tr>
+<td>用量账</td>
+<td>请求、尝试、原生 usage、归一化维度和冻结规则</td>
+<td>归集、补证、恢复，保留原始关联</td>
+</tr>
+<tr>
+<td>成本账</td>
+<td>合同单价、实际原币/本位币成本、订阅分摊及账单调整</td>
+<td>发布版本和追加调整；不改历史用量</td>
+</tr>
+<tr>
+<td>供给观测</td>
+<td>余额、时间窗口、刷新和重置观测</td>
+<td>受租约保护的查询及带来源快照</td>
+</tr>
+</tbody></table></div>
+<p>治理折算率 R 将规则中的原生消耗折算为内部单位；企业财务汇率将实际货币成本折为本位币。二者用途、版本及生效选择分离。页面上的窗口估值不是现金账本。</p>
+<h2 id="zh-5-一次请求的生命周期">5. 一次请求的生命周期</h2>
+<ol>
+<li>请求审计记录入口及后续阶段，包括鉴权前失败。</li>
+<li>协议入口读取平台 Key，验证 JSON 与协议必要字段。</li>
+<li>验证 Key、所有者、企业范围、IP/限流和使用期限。</li>
+<li>按协议及生效时刻在 Key 企业内解析调用别名与集合，应用输入脱敏和安全校验。</li>
+<li>选择已发布路由及同企业候选池/账号，检查协议、模型映射、成本配置和上游可用性。</li>
+<li>绑定治理计价与相关冻结证据，进行额度预留和并发/原生使用上限控制。</li>
+<li>建立上游尝试并派发；协议适配器处理普通 JSON 或 SSE 流。</li>
+<li>提取原生用量及缓存等证据，归一化并记录，完成适用的额度结算和释放。</li>
+<li>通过事务事件和 Poller 处理成本、统计、订阅与审计后续工作。</li>
+</ol>
+<p>这是职责顺序图，不意味着所有步骤在一个长数据库事务内运行。上游网络调用具有不可回滚的外部效果；发生断流、超时或用量未知时，需要持久状态与恢复流程，不能把异常一律视为未发生调用。</p>
+<p>一条逻辑请求可能包含多个上游尝试。幂等标识、请求 ID、尝试 ID、usage ID 与追踪 ID 用于不同关联层次，不能仅按模型名或时间窗口去重。相同幂等键和请求体的重试与不同内容的独立请求必须区分。</p>
+<p>所有新基础模型请求在路由与额度预占前，用独立授权池的新读事务核对当前签名、时效与人数；已有幂等键先校验载荷并按原状态重放或报冲突。授权读取不提交调用方业务事务，也不中断已接纳流。详见<a href="../flowcharts/02-网关请求与内容安全.md">网关流程图</a>。</p>
+<h2 id="zh-6-模型和定价解析">6. 模型和定价解析</h2>
+<p>客户端别名指向企业集合，集合显式授权具体账号模型绑定及端点；供应商目录只聚合展示，账号绑定给出真实 <code>remote_model_id</code>。自动发现只产生候选数据，本地模型还需要审阅。所有层的启用和协议条件必须满足。</p>
+<p>模型与供应商中心把企业供应商、来源账号、集合、调用别名、直接价格和明确账号模型绑定编排在同一工作区。草稿与预览阶段不改变已发布事实；应用阶段按共享映射和逐账号价格执行，并以操作回执记录部分失败和回滚范围。模型发现只追加正面来源证据，歧义候选保持待审核；就绪检查同时验证协议、映射、价格、路由和真实平台 Key，避免仅凭页面配置宣称可用。</p>
+<p>普通按量计费采用企业模型原价目录，供应商/账号不保存模型基础单价。目录的模型/档位/维度原币种价格与单位基数，经供应商 M、各维度时段 H 和部署统一 QUOTA-EQ 折算计算。账号合同只覆盖 M，继承供应商日历；所有订阅统一使用此计费路径，次数/积分专用计费及账本已移除；实际采购成本仍独立分摊。四档容量观测复用 Poller，与请求扣额无写入关联。</p>
+<p>目录、供应商倍率、分维度周历、未来日期豁免以及试算发布集中在同一工作区。日期临时时段优先于日期全天，其次是周历和默认值；区间左闭右开，支持跨夜与 IANA 夏令时。日期边界的不存在/重复本地时刻必须修正后发布。详见<a href="../features/payg-original-prices.md">完整计费契约</a>。</p>
+<p>准入与发布按“统一换算策略行 → 企业行”共享/排他锁排序，并在取得锁后读取 MySQL UTC 时钟。准入冻结所有候选路线的目录价格、换算版本、供应商/账号规则、时段选择及估算。排队、重试、故障转移、恢复和结算只读取该快照；无有效价格时拒绝请求，不回退到旧计费路径。目录调价生成完整新版本，草稿基线校验防止覆盖其他已发布版本。缓存命中与输入的归一化规则继续避免重复计费。</p>
+<h2 id="zh-7-成本与账单总额调整">7. 成本与账单总额调整</h2>
+<p>请求维度成本使用有效成本版本、可计费维度与财务汇率。模型/档位专用条款与默认条款依解析规则选择，缺失应进入明确待处理状态，不能静默计零。固定订阅在周期关闭后按已记录使用依据分摊，空闲/未分配部分仍需保留。</p>
+<p>账单总额对账验证正式来源、完整账期、币种和原账状态，预览生成冻结计划。确认时重新校验事实、使用幂等和锁写入追加调整，并校验原币及本位币控制总额。舍入、价格和汇率差异保留不同解释，不覆盖合同或原成本条目。</p>
+<p>这可以处理有正式账单依据的尾差，不能将窗口估算误差自动变成现金差额，也不能替代保存账单原件。</p>
+<h2 id="zh-8-一致性与后台恢复">8. 一致性与后台恢复</h2>
+<p>MySQL 是额度、成本和请求事实的权威存储。余额、成本和统计投影用于高效读取，不应通过手工 UPDATE 代替账本业务动作。唯一约束、事务、行锁、版本校验及幂等键共同维护一致性。</p>
+<p>业务事件和审计 outbox 使提交后的异步工作可恢复。后台任务使用持久租约、claim fencing 和重试；旧执行者不能在失去所有权后继续提交有效结果。未知用量、预留到期、网关恢复、订阅关闭和成本补偿是不同任务，按各自责任处理。</p>
+<p>API 健康检查、Poller 心跳、任务轮次结果和单个业务项状态是不同证据。扩容要同时考虑总数据库连接、租约时长、执行耗时和外部限额。</p>
+<h3 id="zh-项目启动和资金流向">项目启动和资金流向</h3>
+<p><a href="../../app/domains/governance/project_quota.py">项目额度服务</a>分别管理项目阶段、项目余额和部门分配。拨款不会自动启动项目。企业主或平台管理员启动时，服务锁定项目并检查项目主，首次从 <code>planned</code> 转为 <code>active</code> 时记录 <code>project.activate</code>。重复启动进行中的项目不重复记账或写入启动事件。</p>
+<p>项目主将项目额度分给部门。部门主为本部门员工发放项目 Key 时，<a href="../../app/domains/governance/key_lifecycle.py">授权服务</a>校验项目有效期、部门分配和成员归属，在授权时从指定的项目部门账户划拨。员工领取时不再扣款。项目进入 <code>closing</code> 后不能重新启动，关账须先处理未结算的请求和预留。</p>
+<h3 id="zh-审批事务边界">审批事务边界</h3>
+<p><a href="../../app/domains/platform/services/approval_service.py">审批服务</a>通过 <code>_lock_family</code> 锁定决定涉及的申请。处理关联补额单时先锁员工原单，再锁补额单。撤回原单时也按这个顺序取消待处理的补额单。行锁查询使用 <code>SELECT ... FOR UPDATE</code> 和 <code>populate_existing=True</code>，在最新状态上检查步骤、版本和当前审批权限。</p>
+<p>部门主申请补额时，系统在原单锁内计算缺口，同一原单最多有一笔待处理的补额单。财务或项目主批准后，资金转入对应的部门账户，原单更新版本并保留 <code>pending</code> 状态。部门主须读取新版本再确认。只有原单通过时才创建待领取的员工 Key 授权，或给已有 Key 追加额度。</p>
+<p>最终批准、业务操作和审批记录在同一事务中提交。对同一申请重试 <code>decision_id</code> 时，操作人、动作、意见、步骤和版本都相同才复用原决定。复用标识但改变输入，或用过期版本提交新决定，均返回 HTTP 409。</p>
+<h3 id="zh-大文件导出和通知">大文件导出和通知</h3>
+<p>手动导出超过 100,000 条时，<a href="../../app/domains/export_delivery.py">导出服务</a>将任务写入 outbox。Poller 生成 ZIP，并在发送每个分卷之前复核任务归属、申请人权限、邮箱和 SMTP 配置。生成阶段的临时故障可重试。发送阶段未获确认时，任务转为 <code>unconfirmed</code>，系统不会自动重发附件。只有原申请人在仍有相应权限时才能查询任务状态。</p>
+<p>通知队列的认领、退避和终止状态仍由后台投递流程维护。管理页面的即时结果、提示和历史记录统一使用 <a href="../../frontend/src/utils/deliveryTestDisplay.js">deliveryTestDisplay</a>解释传输结果：SMTP/接收端接受与业务收件需要分别确认，站内手动测试不创建 inbox。真实外部链路验收范围见<a href="../operations/integration-acceptance.md">验收规程</a>。</p>
+<h2 id="zh-9-安全审计和外部网络">9. 安全、审计和外部网络</h2>
+<p>凭据通过 local KEK 或 Vault Transit 管理，秘密不放进通用 JSON 返回。上游查询、本地推理、员工 SSO（OAuth/OIDC）、通知等出站网络各有配置和信任边界；不能因为用户拥有企业管理权就允许任意内网访问。</p>
+<p>请求审计与用量账互补：早期拒绝可能没有 usage，但仍应能被追踪。内容审核自身的模型使用与客户调用分开。审计链与独立检查点用于验证完整性；仅有数据库内哈希不能等同于外部可信存证。</p>
+<h2 id="zh-10-代码导航与扩展原则">10. 代码导航与扩展原则</h2>
+<ul>
+<li>组合根：<a href="../../app/main.py">main.py</a>、<a href="../../app/bootstrap.py">bootstrap.py</a>、<a href="../../app/poller.py">poller.py</a>。</li>
+<li>网关入口：<a href="../../app/domains/accounting/proxy_api.py">proxy_api.py</a>；业务实现见 <a href="../../app/domains/accounting">accounting</a>。</li>
+<li>三账：<a href="../../app/domains/governance">governance</a>、<a href="../../app/domains/costing">costing</a>；供给：<a href="../../app/domains/supply">supply</a>。</li>
+<li>后台：<a href="../../app/background">background</a>；身份：<a href="../../app/domains/platform">platform</a>；凭据：<a href="../../app/domains/credentials">credentials</a>。</li>
+</ul>
+<p>新增供应商时验证协议、归一化维度、缓存证据、可用性探测和凭据边界；新增财务规则时验证原币、汇率、精度及调整幂等；新增页面时同步权限、国际化、API 契约和文档。不要让某个上游适配器绕开三账与企业隔离。</p>
+</article><article class="doc-panel" data-language="en" hidden><h1 id="en-bustoken-architecture">Bustoken Architecture</h1>
+<p><a href="architecture.html?lang=zh">简体中文</a> | <strong>English</strong></p>
+<p>Version <strong>1.12.10</strong>. These guides describe the code and locked dependencies in this repository.</p>
+<h2 id="en-1-runtime-structure">1. Runtime structure</h2>
+<p>Browsers use the Vue console and a management JWT to call FastAPI <code>/api/v1</code>. Model clients use platform keys on <code>/v1</code>. The gateway selects an enterprise-owned upstream account, decrypts its official credentials server-side and dispatches through a protocol adapter. MySQL holds authoritative facts and state; Redis supports temporary authentication and coordination needs.</p>
+<p>The separate audit consumer and business Poller share models and storage with the HTTP roles. API startup does not create tables or run business loops; <code>app.bootstrap</code> performs release initialization. Vite serves development pages, while production uses a static/reverse-proxy host.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>app/management.py</td>
+<td>Management routes and role-specific resources</td>
+</tr>
+<tr>
+<td>app/gateway.py</td>
+<td>Three model endpoints and online request resources</td>
+</tr>
+<tr>
+<td>app/audit.py</td>
+<td>Audit queries and recording-status endpoints</td>
+</tr>
+<tr>
+<td>app/audit_consumer.py</td>
+<td>Four audit jobs with independent health and resources</td>
+</tr>
+<tr>
+<td>app/main.py</td>
+<td>Assemble routes and middleware for one HTTP role per process</td>
+</tr>
+<tr>
+<td>app/bootstrap.py</td>
+<td>Validate and perform initialization writes</td>
+</tr>
+<tr>
+<td>app/poller.py</td>
+<td>Claim, run, retry and stop business jobs, including normal settlement</td>
+</tr>
+<tr>
+<td>frontend/src/main.js</td>
+<td>Compose Vue, state, navigation and localization</td>
+</tr>
+</tbody></table></div>
+<h2 id="en-current-hot-path-and-resource-boundaries">Current hot path and resource boundaries</h2>
+<p>The HTTP layer separates whole-request capacity (through SSE, disconnect and cleanup) from input preparation (8 active, model queue 32, wait at most 15 seconds). Response headers release preparation slots; retained body bytes stay charged through cleanup. Management/upload paths do not use the model queue. DB pool wait, input wait, first-content and full-stream deadlines are distinct; DB_POOL_TIMEOUT=60 does not extend input wait.</p>
+<p>Pricing materials use bounded, copy-isolated caches. Collection candidates currently use batched SQL without an application-level candidate cache. Callers still verify current publication, ownership and version before constructing cache keys. Caches contain neither Session/ORM objects, credentials, balances nor mutable authorization. Concurrent reloads have independent bounds. See <a href="../../app/core/snapshot_cache.py">snapshot cache</a>, <a href="../../app/domains/accounting/pricing_resolver.py">pricing resolver</a> and <a href="../../app/domains/supply/collection_candidates.py">collection candidates</a>.</p>
+<p>Recovery and audit preserve business idempotency and per-item financial atomicity; an uncertain cancelled commit is not an automatic retryable failure. Paging bounds each input page, not all accumulated output state. See <a href="../en/resource-capacity.md">capacity</a> for actual settings and measurement boundaries.</p>
+<h2 id="en-2-domains">2. Domains</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>Ownership</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>platform</td>
+<td>Enterprises, departments, projects, users, authentication and permissions</td>
+</tr>
+<tr>
+<td>configuration</td>
+<td>System/integration settings, branding and configuration secrets</td>
+</tr>
+<tr>
+<td>credentials</td>
+<td>Encryption, key versions and credential lifecycle</td>
+</tr>
+<tr>
+<td>supply</td>
+<td>Enterprise providers, accounts, pools, routing, windows, local inference and subscription products</td>
+</tr>
+<tr>
+<td>governance</td>
+<td>QUOTA-EQ accounts, entries, reservations, key authorization and cycles</td>
+</tr>
+<tr>
+<td>accounting</td>
+<td>Gateway requests, attempts, normalization and frozen pricing evidence</td>
+</tr>
+<tr>
+<td>costing</td>
+<td>Contract cost versions, financial FX, subscription allocation, statements and adjustments</td>
+</tr>
+<tr>
+<td>analytics</td>
+<td>Scoped usage/cost/SLA read models</td>
+</tr>
+<tr>
+<td>alerting</td>
+<td>Enterprise policies, recipients, deliveries and inbox</td>
+</tr>
+<tr>
+<td>integrations</td>
+<td>Input safety, request audit and associated integration flows</td>
+</tr>
+<tr>
+<td>archival</td>
+<td>Retention, archive manifests and lifecycle tools</td>
+</tr>
+</tbody></table></div>
+<p>API adapters validate transport and identity; application services organize use cases; domain rules enforce invariants; repositories handle persistence and transaction boundaries. Cross-domain access uses explicit contracts. Register new model modules in <code>app.domains.load_domain_models</code> so metadata and release SQL remain complete.</p>
+<h2 id="en-3-tenant-and-identity-boundaries">3. Tenant and identity boundaries</h2>
+<p>Enterprise creation injects enterprise-owned provider configuration and default pools. Collections and invocation aliases belong to the enterprise; platform conversion settings grant no access to another enterprise&#39;s supply. Backend role and resource-scope checks remain authoritative regardless of UI visibility.</p>
+<p>Management JWT, platform key and official provider key represent different identities. Platform keys additionally restrict owner, organizational scope, protocol and lifetime. Employee SSO uses the OAuth/OIDC authorization-code flow; provider access uses API keys, with no provider-account OAuth authorization or refresh entry point.</p>
+<h2 id="en-4-three-ledgers-and-observations">4. Three ledgers and observations</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Meaning</th>
+<th>Change mechanism</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Governance</td>
+<td>Internal allocation, reservation, settlement and reclaim</td>
+<td>Authorized, reasoned, idempotent ledger operations</td>
+</tr>
+<tr>
+<td>Accounting</td>
+<td>Requests, attempts, native usage, dimensions and frozen rules</td>
+<td>Ingestion, evidence completion and recovery</td>
+</tr>
+<tr>
+<td>Costing</td>
+<td>Native/base monetary accrual, allocation and statement adjustments</td>
+<td>Published versions and appended adjustment entries</td>
+</tr>
+<tr>
+<td>Supply observations</td>
+<td>Balance/window snapshots and reset evidence</td>
+<td>Leased queries with source attribution</td>
+</tr>
+</tbody></table></div>
+<p>Governance R converts native rule consumption into internal QUOTA-EQ. Financial FX converts monetary costs into the enterprise base currency. Their configuration and effective-version selection are independent. Dashboard window valuation is not cash cost.</p>
+<h2 id="en-5-request-lifecycle">5. Request lifecycle</h2>
+<ol>
+<li>Capture request-audit entry and stages, including failures before authentication.</li>
+<li>Parse the protocol credential and required body fields.</li>
+<li>Validate the platform key, owner, enterprise, IP/rate policy and lifetime.</li>
+<li>Resolve enterprise-scoped aliases/collections and apply input masking/safety.</li>
+<li>Select effective routing and eligible enterprise pools/accounts, protocols and mappings.</li>
+<li>Bind pricing evidence, reserve governance quota and enforce account/native-use controls.</li>
+<li>Persist an upstream attempt and dispatch JSON or SSE through the adapter.</li>
+<li>Extract native usage/cache evidence, normalize and perform applicable settlement/releases.</li>
+<li>Process cost, statistics, subscriptions and audit through durable events and Poller.</li>
+</ol>
+<p>This is a responsibility sequence, not a single long database transaction. Upstream execution is not rollbackable. Timeouts, disconnected streams and unknown usage require persisted recovery rather than assuming no work occurred.</p>
+<p>A logical request may contain multiple provider attempts. Idempotency keys, request IDs, attempt IDs, usage IDs and trace IDs serve different relationships. Reusing one idempotency key with different content is not a valid retry.</p>
+<p>Every new base-model request checks current signature, validity and user count in a fresh transaction on the independent licensing pool before routing or quota reservation. Existing idempotency keys first retain payload validation and replay/conflict semantics. License reads do not commit the caller&#39;s business transaction or interrupt accepted streams; see the <a href="../flowcharts/02-网关请求与内容安全.md">gateway flow</a>.</p>
+<h2 id="en-6-models-and-pricing">6. Models and pricing</h2>
+<p>A client alias resolves to an enterprise collection, whose explicit sources authorize account-model bindings and endpoints; provider catalogs only aggregate display, and account bindings supply exact remote IDs. Discovery produces candidates, and local discovery requires review. Eligibility includes active states and protocol support at all relevant levels.</p>
+<p>The model/provider workspace orchestrates providers, source accounts, collections, invocation aliases, direct prices and explicit account-model sources. Draft and preview stages do not alter published facts; apply records shared mappings, per-account prices and operation receipts for partial failure or rollback scope. Discovery adds only positive source evidence, while ambiguous candidates remain pending review. Readiness checks protocol, mapping, pricing, routing and a real platform key before declaring an account usable.</p>
+<p>PAYG now reads one enterprise original-price catalog shared by all suppliers/accounts. Supplier policy stores M and per-dimension calendars; account contracts override only M. Central QUOTA-EQ conversion is frozen with original prices. All subscriptions use this charging path; native credit/request ledgers are removed. Procurement allocation remains separate. Four-band capacity observations reuse Poller without changing request charges.</p>
+<p>The billing workspace keeps originals, weekly calendars, dated exemptions and simulation/publication in one context. Dated timed windows override dated full-day windows, then weekly and default factors. Intervals are half-open and support overnight periods and IANA DST; ambiguous or nonexistent dated boundaries are rejected.</p>
+<p>Admission and publication take the conversion-policy row followed by the enterprise row, in shared/exclusive mode, then read the MySQL UTC clock. Admission freezes every candidate route, catalog/version/checksum, original prices, conversion version, supplier/account rule and selected period. Queues, retries, failover, recovery and corrections keep this evidence. No old PAYG fallback remains. Catalog draft publication also checks its base version. See the <a href="../features/payg-original-prices.md">complete contract</a>.</p>
+<h2 id="en-7-cost-and-statement-settlement">7. Cost and statement settlement</h2>
+<p>PAYG uses effective account costs, billable dimensions and financial FX. Missing rates enter an explicit unresolved state rather than silently valuing at zero. Fixed subscriptions allocate after cycle closing and retain idle/unallocated cost.</p>
+<p>Statement totals require official evidence, complete periods, matching currency and eligible original entries. A preview freezes the plan. Confirmation checks current facts, locks/idempotency and both native/base controls before appending adjustments. Rounding, price and FX components remain explainable without rewriting contracts or original usage.</p>
+<h2 id="en-8-durability-and-recovery">8. Durability and recovery</h2>
+<p>MySQL is authoritative for money, quota and request facts. Read projections improve performance but must not be manually patched to simulate ledger settlement. Transactions, unique constraints, row locks, version checks and idempotency jointly enforce invariants.</p>
+<p>Outboxes retain post-commit work. Poller leases and fencing prevent stale workers from committing after ownership loss. Reservation expiry, unknown-usage deadlines, gateway recovery, subscription closing and costing compensation have distinct responsibilities.</p>
+<p>API health, Poller heartbeats, task-round completion and per-item success are different observations. Scale with database connections, lease/execution times, shared audit storage and upstream limits in mind.</p>
+<h3 id="en-project-activation-and-quota-transfers">Project activation and quota transfers</h3>
+<p>The <a href="../../app/domains/governance/project_quota.py">project service</a> tracks lifecycle, balance and department allocations separately. Funding does not activate a project. When an enterprise owner or system administrator starts it, the service locks the project and checks the project manager. The first transition from <code>planned</code> to <code>active</code> records <code>project.activate</code>. Repeating the action on an active project creates no extra audit event or transfer.</p>
+<p>The project manager allocates quota to departments. When a department administrator authorizes a project key for a member, the <a href="../../app/domains/governance/key_lifecycle.py">key service</a> checks the project dates, allocation and department membership. Authorization debits the selected project department account once. Claiming the key does not debit it again. A project in <code>closing</code> cannot restart. Outstanding requests and reservations must settle before closure.</p>
+<h3 id="en-approval-transaction-boundary">Approval transaction boundary</h3>
+<p>The <a href="../../app/domains/platform/services/approval_service.py">approval service</a> uses <code>_lock_family</code> to lock the requests involved in a decision. It locks the employee request before its linked funding request. Withdrawal follows the same order when cancelling pending funding. Queries use <code>SELECT ... FOR UPDATE</code> and <code>populate_existing=True</code> to refresh state before checking the step, version and current authority.</p>
+<p>While holding the lock on the original request, the service calculates the shortfall and permits only one pending funding request. Approval by finance or the project manager credits the appropriate department account. The original request remains <code>pending</code> with a new version. The department administrator must reload and confirm it to authorize a new key for the employee to claim or add quota to the existing key.</p>
+<p>The final decision, business action and approval record commit in one transaction. A retry with the same <code>decision_id</code> on a request reuses the decision only if the actor, action, comment, step and version match. Changed inputs or a new decision against a stale version return HTTP 409.</p>
+<h3 id="en-large-exports-and-notifications">Large exports and notifications</h3>
+<p>For interactive exports above 100,000 records, the <a href="../../app/domains/export_delivery.py">export service</a> queues an outbox job. The Poller builds a ZIP and checks job ownership, requester permissions, email address and SMTP configuration before sending each part. Transient failures during generation can be retried. An uncertain send becomes <code>unconfirmed</code> and the system does not automatically resend the attachment. Only the original requester with continuing access can read the job status.</p>
+<p>The notification worker still owns claiming, backoff and terminal delivery states. Immediate UI results, messages and history share <a href="../../frontend/src/utils/deliveryTestDisplay.js">deliveryTestDisplay</a>: SMTP/endpoint acceptance needs separate business receipt confirmation, and manual in-app tests do not create inbox messages. See the <a href="../en/operations/integration-acceptance.md">acceptance procedure</a> for deferred external verification.</p>
+<h2 id="en-9-security-and-extension-points">9. Security and extension points</h2>
+<p>Local KEKs or Vault Transit protect upstream secrets. Outbound quota queries, local inference, employee SSO (OAuth/OIDC) and notifications have explicit network boundaries. Request audit complements usage records; early failures need not have usage. Internal safety-review usage is separate. Database-local audit hashes need independent checkpoints for stronger evidence.</p>
+<p>Start at <a href="../../app/main.py">main</a>, <a href="../../app/bootstrap.py">bootstrap</a>, <a href="../../app/poller.py">poller</a>, <a href="../../app/domains/accounting/proxy_api.py">proxy routes</a>, <a href="../../app/domains">domains</a> and <a href="../../app/background">background</a>.</p>
+<p>New providers require protocol, normalization/cache, credential and availability verification. Financial changes require currency/precision/control-total and retry tests. UI changes require permissions, localization, API and documentation updates. Adapters must not bypass enterprise or ledger boundaries.</p>
+</article><footer><span data-zh="后端 app 目录 Git 树" data-en="Backend app Git tree">后端 app 目录 Git 树</span> <code>19d1cb6b12e5</code><p><span data-zh="文档核对日期" data-en="Documentation reviewed on">文档核对日期</span> 2026-12-22</p><p data-zh="正文以 Markdown 维护 · 本站可离线阅读" data-en="Maintained in Markdown · Available offline">正文以 Markdown 维护 · 本站可离线阅读</p></footer></main></div></body></html>

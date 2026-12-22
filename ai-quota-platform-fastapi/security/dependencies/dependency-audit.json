@@ -1,0 +1,722 @@
+{
+  "generated_at": "2026-12-22T09:42:04.801282+00:00",
+  "locks": {
+    "requirements.txt": "65eade5751ed709223a18b9b4a6cb8726bfe7ee3f8a617eea4d7dee588377da0",
+    "requirements-dev.txt": "df299d21d968665ed7da7267a2a740dad224e8ca11c84ac08fd3129ce65cefc5",
+    "requirements-build.txt": "b11f61a7c361c7853687748b32a6cfae79a93f4b2b82e15e544c57322e7b359d",
+    "frontend/package-lock.json": "30d68b4ec3575734a4adce8ab6a7e123076b6fe09401db09218ecb5db50bc2c9",
+    "docs/package-lock.json": "02dab1f79ee1d5df92c649d975abc0595f84c11c9e74def034802ac87820991c",
+    "docs/flowcharts/package-lock.json": "a77ad215b7ed6db13eb500c8394e42e52c6c8b6f4f23a43438c8cd75466d5a3f"
+  },
+  "components": 455,
+  "unique_python_versions": 78,
+  "python": [
+    {
+      "name": "Cython",
+      "version": "3.2.4",
+      "url": "https://pypi.org/pypi/Cython/3.2.4/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "aiomysql",
+      "version": "0.3.2",
+      "url": "https://pypi.org/pypi/aiomysql/0.3.2/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT"
+    },
+    {
+      "name": "aiosqlite",
+      "version": "0.22.1",
+      "url": "https://pypi.org/pypi/aiosqlite/0.22.1/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "NOASSERTION"
+    },
+    {
+      "name": "annotated-doc",
+      "version": "0.0.5",
+      "url": "https://pypi.org/pypi/annotated-doc/0.0.5/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT"
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "url": "https://pypi.org/pypi/annotated-types/0.8.0/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT"
+    },
+    {
+      "name": "anyio",
+      "version": "4.14.2",
+      "url": "https://pypi.org/pypi/anyio/4.14.2/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT"
+    },
+    {
+      "name": "ast-serialize",
+      "version": "0.11.2",
+      "url": "https://pypi.org/pypi/ast-serialize/0.11.2/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT"
+    },
+    {
+      "name": "cachetools",
+      "version": "7.2.0",
+      "url": "https://pypi.org/pypi/cachetools/7.2.0/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT"
+    },
+    {
+      "name": "cel-python",
+      "version": "0.5.0",
+      "url": "https://pypi.org/pypi/cel-python/0.5.0/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "NOASSERTION"
+    },
+    {
+      "name": "certifi",
+      "version": "2026.10.19",
+      "url": "https://pypi.org/pypi/certifi/2026.10.19/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MPL-2.0"
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "url": "https://pypi.org/pypi/cffi/2.1.1/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT-0"
+    },
+    {
+      "name": "click",
+      "version": "8.5.0",
+      "url": "https://pypi.org/pypi/click/8.5.0/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "colorama",
+      "version": "0.4.6",
+      "url": "https://pypi.org/pypi/colorama/0.4.6/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "NOASSERTION"
+    },
+    {
+      "name": "coverage",
+      "version": "7.16.1",
+      "url": "https://pypi.org/pypi/coverage/7.16.1/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "cryptography",
+      "version": "50.0.1",
+      "url": "https://pypi.org/pypi/cryptography/50.0.1/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "Apache-2.0 OR BSD-3-Clause"
+    },
+    {
+      "name": "et-xmlfile",
+      "version": "2.0.0",
+      "url": "https://pypi.org/pypi/et-xmlfile/2.0.0/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT"
+    },
+    {
+      "name": "fastapi",
+      "version": "0.141.1",
+      "url": "https://pypi.org/pypi/fastapi/0.141.1/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT"
+    },
+    {
+      "name": "google-re2",
+      "version": "1.1.20251105",
+      "url": "https://pypi.org/pypi/google-re2/1.1.20251105/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "NOASSERTION"
+    },
+    {
+      "name": "greenlet",
+      "version": "3.5.6",
+      "url": "https://pypi.org/pypi/greenlet/3.5.6/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT AND PSF-2.0"
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "url": "https://pypi.org/pypi/h11/0.16.0/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT"
+    },
+    {
+      "name": "httpcore",
+      "version": "1.0.9",
+      "url": "https://pypi.org/pypi/httpcore/1.0.9/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "httpcore2",
+      "version": "2.13.0",
+      "url": "https://pypi.org/pypi/httpcore2/2.13.0/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "httptools",
+      "version": "0.8.0",
+      "url": "https://pypi.org/pypi/httptools/0.8.0/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT"
+    },
+    {
+      "name": "httpx",
+      "version": "0.28.1",
+      "url": "https://pypi.org/pypi/httpx/0.28.1/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "httpx2",
+      "version": "2.13.0",
+      "url": "https://pypi.org/pypi/httpx2/2.13.0/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "httpx2-jsfetch",
+      "version": "1.0",
+      "url": "https://pypi.org/pypi/httpx2-jsfetch/1.0/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "idna",
+      "version": "3.20",
+      "url": "https://pypi.org/pypi/idna/3.20/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "iniconfig",
+      "version": "2.3.0",
+      "url": "https://pypi.org/pypi/iniconfig/2.3.0/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT"
+    },
+    {
+      "name": "jinja2",
+      "version": "3.1.6",
+      "url": "https://pypi.org/pypi/jinja2/3.1.6/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "NOASSERTION"
+    },
+    {
+      "name": "jmespath",
+      "version": "1.1.0",
+      "url": "https://pypi.org/pypi/jmespath/1.1.0/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT"
+    },
+    {
+      "name": "lark",
+      "version": "1.3.1",
+      "url": "https://pypi.org/pypi/lark/1.3.1/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT"
+    },
+    {
+      "name": "librt",
+      "version": "0.15.0",
+      "url": "https://pypi.org/pypi/librt/0.15.0/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT"
+    },
+    {
+      "name": "markupsafe",
+      "version": "3.0.3",
+      "url": "https://pypi.org/pypi/markupsafe/3.0.3/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "mypy",
+      "version": "2.3.1",
+      "url": "https://pypi.org/pypi/mypy/2.3.1/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT"
+    },
+    {
+      "name": "mypy-extensions",
+      "version": "1.1.0",
+      "url": "https://pypi.org/pypi/mypy-extensions/1.1.0/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "NOASSERTION"
+    },
+    {
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "url": "https://pypi.org/pypi/openpyxl/3.1.5/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT"
+    },
+    {
+      "name": "packaging",
+      "version": "26.3",
+      "url": "https://pypi.org/pypi/packaging/26.3/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "Apache-2.0 OR BSD-2-Clause"
+    },
+    {
+      "name": "pathspec",
+      "version": "1.1.1",
+      "url": "https://pypi.org/pypi/pathspec/1.1.1/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "NOASSERTION"
+    },
+    {
+      "name": "pendulum",
+      "version": "3.2.0",
+      "url": "https://pypi.org/pypi/pendulum/3.2.0/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT License"
+    },
+    {
+      "name": "pkgconfig",
+      "version": "1.6.0",
+      "url": "https://pypi.org/pypi/pkgconfig/1.6.0/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT"
+    },
+    {
+      "name": "pluggy",
+      "version": "1.6.0",
+      "url": "https://pypi.org/pypi/pluggy/1.6.0/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT"
+    },
+    {
+      "name": "prometheus-client",
+      "version": "0.26.0",
+      "url": "https://pypi.org/pypi/prometheus-client/0.26.0/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "Apache-2.0 AND BSD-2-Clause"
+    },
+    {
+      "name": "pycparser",
+      "version": "3.0",
+      "url": "https://pypi.org/pypi/pycparser/3.0/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "pydantic",
+      "version": "2.13.5",
+      "url": "https://pypi.org/pypi/pydantic/2.13.5/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT"
+    },
+    {
+      "name": "pydantic-core",
+      "version": "2.46.5",
+      "url": "https://pypi.org/pypi/pydantic-core/2.46.5/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT"
+    },
+    {
+      "name": "pydantic-settings",
+      "version": "2.15.0",
+      "url": "https://pypi.org/pypi/pydantic-settings/2.15.0/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT"
+    },
+    {
+      "name": "pygments",
+      "version": "2.21.0",
+      "url": "https://pypi.org/pypi/pygments/2.21.0/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "pyjwt",
+      "version": "2.15.0",
+      "url": "https://pypi.org/pypi/pyjwt/2.15.0/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT"
+    },
+    {
+      "name": "pymysql",
+      "version": "1.1.3",
+      "url": "https://pypi.org/pypi/pymysql/1.1.3/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT"
+    },
+    {
+      "name": "pypng",
+      "version": "0.20220715.0",
+      "url": "https://pypi.org/pypi/pypng/0.20220715.0/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT"
+    },
+    {
+      "name": "pytest",
+      "version": "9.1.1",
+      "url": "https://pypi.org/pypi/pytest/9.1.1/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT"
+    },
+    {
+      "name": "pytest-asyncio",
+      "version": "1.4.0",
+      "url": "https://pypi.org/pypi/pytest-asyncio/1.4.0/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "pytest-cov",
+      "version": "7.1.0",
+      "url": "https://pypi.org/pypi/pytest-cov/7.1.0/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT"
+    },
+    {
+      "name": "pytest-html",
+      "version": "4.2.0",
+      "url": "https://pypi.org/pypi/pytest-html/4.2.0/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MPL-2.0"
+    },
+    {
+      "name": "pytest-metadata",
+      "version": "3.1.1",
+      "url": "https://pypi.org/pypi/pytest-metadata/3.1.1/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "NOASSERTION"
+    },
+    {
+      "name": "python-dateutil",
+      "version": "2.9.0.post0",
+      "url": "https://pypi.org/pypi/python-dateutil/2.9.0.post0/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "Dual License"
+    },
+    {
+      "name": "python-dotenv",
+      "version": "1.2.3",
+      "url": "https://pypi.org/pypi/python-dotenv/1.2.3/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "python-multipart",
+      "version": "0.0.32",
+      "url": "https://pypi.org/pypi/python-multipart/0.0.32/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "pyvips",
+      "version": "3.2.0",
+      "url": "https://pypi.org/pypi/pyvips/3.2.0/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT"
+    },
+    {
+      "name": "pyvips-binary",
+      "version": "8.18.8",
+      "url": "https://pypi.org/pypi/pyvips-binary/8.18.8/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "LGPL-3.0-or-later"
+    },
+    {
+      "name": "pyyaml",
+      "version": "6.0.3",
+      "url": "https://pypi.org/pypi/pyyaml/6.0.3/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT"
+    },
+    {
+      "name": "qrcode",
+      "version": "8.2",
+      "url": "https://pypi.org/pypi/qrcode/8.2/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "BSD"
+    },
+    {
+      "name": "redis",
+      "version": "8.1.0",
+      "url": "https://pypi.org/pypi/redis/8.1.0/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT"
+    },
+    {
+      "name": "ruff",
+      "version": "0.16.8",
+      "url": "https://pypi.org/pypi/ruff/0.16.8/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT"
+    },
+    {
+      "name": "setuptools",
+      "version": "84.1.0",
+      "url": "https://pypi.org/pypi/setuptools/84.1.0/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT"
+    },
+    {
+      "name": "six",
+      "version": "1.17.0",
+      "url": "https://pypi.org/pypi/six/1.17.0/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT"
+    },
+    {
+      "name": "sqlalchemy",
+      "version": "2.0.54",
+      "url": "https://pypi.org/pypi/sqlalchemy/2.0.54/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT"
+    },
+    {
+      "name": "starlette",
+      "version": "1.6.0",
+      "url": "https://pypi.org/pypi/starlette/1.6.0/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "truststore",
+      "version": "0.10.4",
+      "url": "https://pypi.org/pypi/truststore/0.10.4/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT"
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "url": "https://pypi.org/pypi/typing-extensions/4.16.0/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "PSF-2.0"
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.4",
+      "url": "https://pypi.org/pypi/typing-inspection/0.4.4/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT"
+    },
+    {
+      "name": "tzdata",
+      "version": "2026.4",
+      "url": "https://pypi.org/pypi/tzdata/2026.4/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "uv",
+      "version": "0.13.4",
+      "url": "https://pypi.org/pypi/uv/0.13.4/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.53.0",
+      "url": "https://pypi.org/pypi/uvicorn/0.53.0/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "uvloop",
+      "version": "0.22.1",
+      "url": "https://pypi.org/pypi/uvloop/0.22.1/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT License"
+    },
+    {
+      "name": "watchfiles",
+      "version": "1.2.0",
+      "url": "https://pypi.org/pypi/watchfiles/1.2.0/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "MIT"
+    },
+    {
+      "name": "websockets",
+      "version": "17.1",
+      "url": "https://pypi.org/pypi/websockets/17.1/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "werkzeug",
+      "version": "3.1.9",
+      "url": "https://pypi.org/pypi/werkzeug/3.1.9/json",
+      "status": "queried",
+      "vulnerabilities": [],
+      "license": "BSD-3-Clause"
+    }
+  ],
+  "npm": [
+    {
+      "area": "frontend",
+      "status": "queried",
+      "result": {
+        "auditReportVersion": 2,
+        "vulnerabilities": {},
+        "metadata": {
+          "vulnerabilities": {
+            "info": 0,
+            "low": 0,
+            "moderate": 0,
+            "high": 0,
+            "critical": 0,
+            "total": 0
+          },
+          "dependencies": {
+            "prod": 99,
+            "dev": 81,
+            "optional": 52,
+            "peer": 0,
+            "peerOptional": 0,
+            "total": 179
+          }
+        }
+      }
+    },
+    {
+      "area": "docs",
+      "status": "queried",
+      "result": {
+        "auditReportVersion": 2,
+        "vulnerabilities": {},
+        "metadata": {
+          "vulnerabilities": {
+            "info": 0,
+            "low": 0,
+            "moderate": 0,
+            "high": 0,
+            "critical": 0,
+            "total": 0
+          },
+          "dependencies": {
+            "prod": 1,
+            "dev": 1,
+            "optional": 0,
+            "peer": 0,
+            "peerOptional": 0,
+            "total": 1
+          }
+        }
+      }
+    },
+    {
+      "area": "docs/flowcharts",
+      "status": "queried",
+      "result": {
+        "auditReportVersion": 2,
+        "vulnerabilities": {},
+        "metadata": {
+          "vulnerabilities": {
+            "info": 0,
+            "low": 0,
+            "moderate": 0,
+            "high": 0,
+            "critical": 0,
+            "total": 0
+          },
+          "dependencies": {
+            "prod": 1,
+            "dev": 144,
+            "optional": 28,
+            "peer": 0,
+            "peerOptional": 0,
+            "total": 144
+          }
+        }
+      }
+    }
+  ],
+  "findings": 0,
+  "errors": 0,
+  "passed": true
+}

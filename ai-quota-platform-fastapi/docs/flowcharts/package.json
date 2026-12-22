@@ -1,0 +1,21 @@
+{
+  "name": "bustoken-flowchart-atlas",
+  "private": true,
+  "type": "module",
+  "description": "Offline flowchart rendering only; no application runtime dependencies.",
+  "scripts": {
+    "build": "node render.mjs",
+    "check": "node render.mjs --check"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "marked": "17.0.5",
+    "mermaid": "11.17.2",
+    "playwright": "1.62.1"
+  },
+  "overrides": {
+    "dompurify": "3.5.0",
+    "katex": "0.18.2"
+  },
+  "license": "AGPL-3.0-only"
+}

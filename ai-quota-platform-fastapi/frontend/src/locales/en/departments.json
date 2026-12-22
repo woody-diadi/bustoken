@@ -1,0 +1,25 @@
+{
+  "departments": {
+    "title": "Department Management",
+    "searchPlaceholder": "Search department name",
+    "create": "Create Department",
+    "name": "Department Name",
+    "code": "Department Code",
+    "administrator": "Department Administrator",
+    "tenant": "Tenant",
+    "totalQuota": "Total Quota",
+    "budget": "Budget",
+    "createTitle": "Create Department",
+    "editTitle": "Edit Department",
+    "selectTenant": "Select tenant (required)",
+    "namePlaceholder": "Enter department name",
+    "codePlaceholder": "Enter department code (optional)",
+    "selectAdministrator": "Select department administrator (optional)",
+    "nameRequired": "Please enter a department name",
+    "tenantRequired": "Please select a tenant",
+    "created": "Department created successfully",
+    "updated": "Department updated successfully",
+    "deleteConfirm": "Are you sure you want to delete department {name}?",
+    "deleted": "Department deleted successfully"
+  }
+}

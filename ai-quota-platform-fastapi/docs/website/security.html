@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>安全与运营 · Security | Bustoken</title><link rel="stylesheet" href="assets/docs.css"><script src="assets/docs.js" defer></script></head><body><a class="skip-link" href="#main">跳到正文 / Skip to content</a><header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">B</span>Bustoken <span class="brand-caption">DOCS</span></a><div class="top-actions"><span class="version">v1.12.10</span><button id="language-toggle" type="button" aria-label="Switch language">English</button><button id="print-page" type="button" data-zh="打印" data-en="Print">打印</button></div></header><div class="layout"><aside><details class="navigation" open><summary data-zh="文档导航" data-en="Navigation">文档导航</summary><label class="search-label" for="doc-search" data-zh="查找页面或章节" data-en="Find page or section">查找页面或章节</label><input id="doc-search" type="search" autocomplete="off" placeholder="搜索 / Search"><nav aria-label="Documentation"><a class="page-link" href="overview.html" data-zh="项目说明" data-en="Overview">项目说明</a>
+<a class="page-link" href="manual.html" data-zh="用户手册" data-en="User manual">用户手册</a>
+<a class="page-link" href="deploy.html" data-zh="部署与启用" data-en="Deployment">部署与启用</a>
+<a class="page-link" href="update.html" data-zh="正常手动升级" data-en="Normal manual updates">正常手动升级</a>
+<a class="page-link" href="dev.html" data-zh="开发指南" data-en="Development">开发指南</a>
+<a class="page-link" href="architecture.html" data-zh="架构设计" data-en="Architecture">架构设计</a>
+<a class="page-link" href="db.html" data-zh="数据库设计" data-en="Database">数据库设计</a>
+<a class="page-link" href="api.html" data-zh="API 接口" data-en="API reference">API 接口</a>
+<a class="page-link active" href="security.html" data-zh="安全与运营" data-en="Security" aria-current="page">安全与运营</a></nav><div class="section-heading" data-zh="本页目录" data-en="On this page">本页目录</div><div class="section-links" data-language="zh"><a class="section-link depth-2" href="#zh-当前安全边界-2026-10-31">当前安全边界 · 2026-10-31</a><a class="section-link depth-2" href="#zh-1-身份与权限">1. 身份与权限</a><a class="section-link depth-2" href="#zh-2-秘密分类和存储">2. 秘密分类和存储</a><a class="section-link depth-2" href="#zh-3-入站与出站网络">3. 入站与出站网络</a><a class="section-link depth-2" href="#zh-4-内容安全和数据最小化">4. 内容安全和数据最小化</a><a class="section-link depth-2" href="#zh-5-审计与证据">5. 审计与证据</a><a class="section-link depth-3" href="#zh-集成测试证据与操作边界">集成测试证据与操作边界</a><a class="section-link depth-2" href="#zh-6-财务完整性">6. 财务完整性</a><a class="section-link depth-2" href="#zh-7-数据保留与恢复">7. 数据保留与恢复</a><a class="section-link depth-2" href="#zh-8-事件处置">8. 事件处置</a><a class="section-link depth-2" href="#zh-9-代码来源">9. 代码来源</a><a class="section-link depth-2" href="#zh-本地风险整改与公开材料">本地风险整改与公开材料</a></div><div class="section-links" data-language="en" hidden><a class="section-link depth-2" href="#en-current-security-boundary-2026-10-31">Current security boundary · 2026-10-31</a><a class="section-link depth-2" href="#en-1-identity-and-access">1. Identity and access</a><a class="section-link depth-2" href="#en-2-secret-classes">2. Secret classes</a><a class="section-link depth-2" href="#en-3-network-trust">3. Network trust</a><a class="section-link depth-2" href="#en-4-content-and-minimization">4. Content and minimization</a><a class="section-link depth-2" href="#en-5-audit-and-evidence">5. Audit and evidence</a><a class="section-link depth-3" href="#en-integration-evidence-and-test-actions">Integration evidence and test actions</a><a class="section-link depth-2" href="#en-6-financial-integrity">6. Financial integrity</a><a class="section-link depth-2" href="#en-7-retention-and-recovery">7. Retention and recovery</a><a class="section-link depth-2" href="#en-8-incident-workflow">8. Incident workflow</a><a class="section-link depth-2" href="#en-9-sources">9. Sources</a><a class="section-link depth-2" href="#en-local-hardening-and-public-material">Local hardening and public material</a></div></details></aside><main id="main" tabindex="-1"><article class="doc-panel" data-language="zh"><h1 id="zh-bustoken-安全与运营控制">Bustoken 安全与运营控制</h1>
+<p><strong>简体中文</strong> | <a href="security.html?lang=en">English</a></p>
+<h2 id="zh-当前安全边界-2026-10-31">当前安全边界 · 2026-10-31</h2>
+<p>已合并 1.12.10 源码仅从 ASGI <code>request.client</code> 读取客户端身份，由 Uvicorn 在进入应用前按代理信任配置处理。应用内不再用原始 <code>X-Real-IP</code>、<code>X-Forwarded-For</code> 覆盖该身份。后端监听应保持私有，仅信任实际代理，Nginx 必须覆盖客户端自带的转发头。</p>
+<p>请求校验 422 响应的 <code>detail</code> 项仅保留 <code>loc</code>、<code>type</code>、<code>msg</code>，不返回被拒绝的 <code>input</code> 或校验器 <code>ctx</code>。网关 <code>stream_invalid</code>、<code>stream_options_invalid</code> 使用固定的本地化文案。这是特定响应边界的脱敏，不代表所有供应商错误或自定义校验消息都不含秘密。源码：<a href="../../app/core/ip_utils.py">客户端 IP</a>、<a href="../../app/core/exceptions.py">校验错误</a>、<a href="../../app/domains/accounting/proxy_api.py">网关错误</a>。</p>
+<p>本仓库还已合入自愿 2FA 推荐、共享登录防滥用冷却及停用账号时撤销会话，见<a href="../features/authentication-protection.md">认证保护</a>。</p>
+<h2 id="zh-1-身份与权限">1. 身份与权限</h2>
+<p>管理台采用本地密码/JWT 和可配置员工 SSO。密码经哈希保存，登录失败、用户停用、锁定、企业状态、IP 策略和限流影响访问。首次 admin 由 bootstrap 及独立初始化密码建立，不存在公开默认生产口令。</p>
+<p>后端结合角色权限、企业以及部门/项目范围检查资源。菜单隐藏只改善体验，不能作为安全措施。自动化测试应覆盖同级不同企业、部门越权、资源 ID 替换、停用用户以及已撤销 Key。</p>
+<p>平台 Key 授权与领取分离，仅所有者在有效领取期内取得明文，后续不应通过普通查询回显。限制协议、有效期与预算，定期撤销不用的 Key。撤销阻断后续使用，已经派发的请求仍须归集和结算。</p>
+<p>双因素认证已实现，最终全量结构包含所需列；新库不执行旧增量，存量库依据实际结构核对归档前置条件。模型发现候选、草稿及未通过就绪检查的配置不能当作已经可用。</p>
+<p>软件授权与角色/租户权限分别校验。安装侧只持有公钥及签名社区策略，签发私钥不随源码包或客户安装包分发。账号增长、商业声明动作与基础模型新请求按当前签名、部署绑定、有效期和人数准入；无效商业文件不回落社区版。保留登录、安全撤销、历史读取、授权换发和已接纳工作收尾。授权备份与恢复须保留 deployment_id、签名原文和已接受修订高水位，详见<a href="../operations/licensing-lifecycle.md">生命周期</a>。</p>
+<h2 id="zh-2-秘密分类和存储">2. 秘密分类和存储</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>秘密</th>
+<th>保护方式与运维责任</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>登录签名密钥</td>
+<td>独立随机 SECRET/JWT/refresh 配置，生产替换模板</td>
+</tr>
+<tr>
+<td>平台 Key</td>
+<td>校验摘要与 pepper 版本；轮换保留旧验证材料</td>
+</tr>
+<tr>
+<td>供应商 API Key / 查询凭据</td>
+<td>凭据体系加密、版本化 KEK 或 Vault Transit</td>
+</tr>
+<tr>
+<td>SSO、通知等配置秘密</td>
+<td>专用秘密引用与域用途约束，不放普通配置返回</td>
+</tr>
+<tr>
+<td>数据库/Redis/备份密钥</td>
+<td>通过部署秘密管理注入，限制文件及账号权限</td>
+</tr>
+</tbody></table></div>
+<p>local keyring 与 JSON 配置二选一；文件必须按解析器要求使用安全路径和权限。轮换先加入新 active，并将旧版本按实际需求转为解密用途；验证新写入和旧读取后再按保留策略退役。不要删库重建来代替密钥轮换。</p>
+<p>日志、截图、Issue、文档、Git 和测试报告不应包含真实密码、Key、令牌、完整凭据 JSON 或敏感业务正文。环境模板中的占位符需保持不可直接作为真实凭据使用。</p>
+<h2 id="zh-3-入站与出站网络">3. 入站与出站网络</h2>
+<p>生产启用 HTTPS，API 置于受控反向代理后，CORS 指定实际前端 origin。仅信任已知代理 IP 提供的转发头，避免客户端伪造源 IP 绕过白名单。管理登录和模型网关的策略适用范围需分别核对。</p>
+<p>供应商查询、本地推理、员工 SSO、通知/Webhook 和导出目的地都是出站信任边界。使用各自允许的主机、地址、端口及协议配置，核对 DNS/内网访问规则和重定向；不要用全网白名单修复单个 endpoint。</p>
+<p>本地 Ollama 访问发生在 API/Poller 所在网络，loopback 需明确允许，容器宿主网络不可混淆。员工 SSO 的 IdP 凭据、授权码及回调身份不能作为供应商 API Key 使用；项目不提供供应商账号 OAuth 授权或刷新。SSO 使用 <code>SSO_OAUTH_HTTP_TIMEOUT_SECONDS</code>，<code>OAUTH_ALLOWED_HOSTS</code> 默认空，须显式配置 IdP 主机白名单。</p>
+<h2 id="zh-4-内容安全和数据最小化">4. 内容安全和数据最小化</h2>
+<p>当前输入链路支持脱敏和已发布规则/审核策略。按场景配置输入大小、文件类型、脱敏规则、检测动作及审核供应商，并用预览验证实际送往上游的内容。某些检测关闭不代表输入脱敏完全关闭，需读当前策略执行结果。</p>
+<p>云审核会将相应待审核内容交给外部服务，需要与普通模型调用一样纳入组织的数据使用决策。本地审核也需要网络与资源限制。内部审核用量独立记录，不应混入员工业务成本证明。</p>
+<p>输出内容检测尚属后续能力；现有输入校验不能保证模型输出满足所有业务规则。敏感内容查看、导出和保留权限需专门控制。</p>
+<h2 id="zh-5-审计与证据">5. 审计与证据</h2>
+<p>操作审计用于解释管理变更，请求审计覆盖进入其边界后的无效输入、鉴权失败、拦截和流式结束；外层容量或输入拒绝可能仅有汇总观测，不保证每个 TCP/HTTP 拒绝都有持久审计。用量账只记录相应业务事实，不能替代完整入口审计。</p>
+<p>数据库内链式摘要可发现部分篡改，但能同时修改记录和链头的数据库管理员仍可能影响本地证据。因此独立检查点、签名材料与外部保存位置必须分离，定期执行完整性验证并保存结果。</p>
+<p>请求审计 spool 是故障兜底数据，API 与 Poller 多节点需共享持久存储，设置权限、容量和保留政策。审计 outbox 或任务积压不应被当作“暂无访问”。</p>
+<p>账单页面的 SHA-256 证明被选文件的摘要，不证明账单真实性，也不自动保存原件。企业需保留可追溯原件和获取记录，确认账号、区间、币种后再执行财务调整。</p>
+<h3 id="zh-集成测试证据与操作边界">集成测试证据与操作边界</h3>
+<p>配置保存、启用、传输层接受和业务验收须分别记录。手动通知/导出测试可对停用配置执行实际投递，操作前确认目标地址和测试内容；它不会自动开启正式运行。SMTP 接受不保证目标邮箱收件，Webhook/IM 接受不证明接收方业务处理完成，站内配置测试不生成真实收件通知。</p>
+<p>当前本地 SSO 回归验证一次性 state/ticket、停用账户及绑定权限边界；它使用模拟 IdP，不能证明真实身份源、TLS、网络策略和客户角色映射已验收。真实 SSO/OA、通知和模型服务联调暂缓，按<a href="../operations/integration-acceptance.md">验收规程</a>保留配置引用、代码版本、脱敏事件/请求 ID、预期与实际结果以及复核人，不将密码、令牌或原始凭据提交到仓库。</p>
+<p>当前批准路径在额度交易记录实际最终批准人；历史空值未自动回填。历史审计核对需关联原审批记录并单独复核，不能把此次代码修复当作历史证据已经补全。</p>
+<h2 id="zh-6-财务完整性">6. 财务完整性</h2>
+<p>权限分离应覆盖成本草稿、发布、账期关闭与对账确认。实际现金成本、内部 QUOTA-EQ 和上游窗口观测互不替代。没有正式账单依据的窗口估值不能作为财务抹平依据。</p>
+<p>发布规则及请求证据保留原版本，金额使用十进制计算，调整通过有来源的追加记录处理。对账应检查未计价和未知用量、重复账期、币种、财务汇率、原币和本位币双重合计。</p>
+<h2 id="zh-7-数据保留与恢复">7. 数据保留与恢复</h2>
+<p>为请求内容、usage、财务、审计、上传文件、归档和备份分别制定保留期及访问范围。逻辑删除只隐藏活动记录，不意味着已从归档和备份擦除。需要法律保存或调查冻结时，先协调生命周期任务，再实施数据处理。</p>
+<p>恢复演练需同时验证数据库、各版本 KEK/pepper、部署配置、原件和审计检查点。恢复后执行登录、旧凭据解密、平台 Key 校验、后台补偿和一条受控模型调用。不要仅凭备份任务退出码认定可恢复。</p>
+<h2 id="zh-8-事件处置">8. 事件处置</h2>
+<ol>
+<li>用时间、追踪 ID、记录 ID 和脱敏错误界定影响范围；保护审计和账单原件。</li>
+<li>按实际泄露对象撤销用户会话/平台 Key、轮换官方凭据或停用受影响账号；保留已派发请求的归集路径。</li>
+<li>核对企业隔离、出站目的地、规则/路由发布及财务调整记录，避免只改前端可见状态。</li>
+<li>修复并进行针对性验证，记录恢复范围、未决用量、成本和需要跟进的任务。</li>
+</ol>
+<p>测试环境可以使用可丢弃账号与专用数据，但仍应避免把真实凭据写进仓库。安全回归不等于批准无限量真实模型请求或生产数据重置。</p>
+<h2 id="zh-9-代码来源">9. 代码来源</h2>
+<p><a href="../../app/core/config.py">配置校验</a> · <a href="../../app/core/deps.py">鉴权依赖</a> · <a href="../../app/domains/platform/permission_catalog.py">权限目录</a> · <a href="../../app/domains/credentials">凭据</a> · <a href="../../app/domains/integrations">内容与请求审计</a> · <a href="../../app/domains/archival">归档</a></p>
+<h2 id="zh-本地风险整改与公开材料">本地风险整改与公开材料</h2>
+<p>共享用户限流故障、过期续租、Redis 生命周期与缓存 API 已统一处理。源码和历史扫描输出脱敏元数据，公开交付使用不含运行材料和 Git 历史的源码导出；历史需按当前可访问 refs 单独扫描，不由旧扫描结果推定安全。固定依赖已生成 SBOM/原始许可通知并完成有日期的官方漏洞查询。具体证据、扫描限制与命令见 <a href="../operations/local-hardening.md">本地整改</a>，漏洞报告方式见仓库根目录 SECURITY.md。</p>
+</article><article class="doc-panel" data-language="en" hidden><h1 id="en-bustoken-security-and-operational-controls">Bustoken Security and Operational Controls</h1>
+<p><a href="security.html?lang=zh">简体中文</a> | <strong>English</strong></p>
+<h2 id="en-current-security-boundary-2026-10-31">Current security boundary · 2026-10-31</h2>
+<p>The merged 1.12.10 source reads client identity only from ASGI <code>request.client</code>; Uvicorn applies the configured proxy trust before the application runs. Raw <code>X-Real-IP</code> and <code>X-Forwarded-For</code> headers cannot override that identity inside the application. Keep backend listeners private, trust only the actual proxy and have Nginx overwrite client-supplied forwarding headers.</p>
+<p>Request-validation 422 responses retain <code>detail</code> entries with only <code>loc</code>, <code>type</code> and <code>msg</code>; rejected <code>input</code> and validator <code>ctx</code> are omitted. Gateway <code>stream_invalid</code> and <code>stream_options_invalid</code> use static localized messages. This is a scoped response-redaction boundary, not a guarantee that every provider error or custom validator message is secret-free. Sources: <a href="../../app/core/ip_utils.py">client IP</a>, <a href="../../app/core/exceptions.py">validation errors</a>, <a href="../../app/domains/accounting/proxy_api.py">gateway errors</a>.</p>
+<p>This repository also includes voluntary 2FA recommendations, shared login-abuse cooldowns and session revocation on account disablement; see <a href="../features/authentication-protection.en.md">authentication protection</a>.</p>
+<h2 id="en-1-identity-and-access">1. Identity and access</h2>
+<p>Management supports local passwords/JWT and configurable employee SSO. Passwords are hashed. Failed-login controls, disabled/locked users, enterprise state, IP policies and rate limits affect access. Bootstrap creates the first admin from an independently supplied password, not a public production default.</p>
+<p>Backend checks combine role/function permissions with enterprise and department/project scope. Hidden menus are not a security boundary. Regression coverage should include cross-tenant IDs, sibling departments, disabled users and revoked keys.</p>
+<p>Platform-key authorization and claiming are separate. Only the eligible owner can obtain the one-time secret during its claim period. Limit protocol, lifetime and budget and revoke unused keys. Already-dispatched requests still require accounting after revocation.</p>
+<p>Two-factor authentication is implemented and its fields are included in the final full schema. Fresh installations do not replay historical increments; assess existing databases using actual structure and archived prerequisites. Discovery candidates, drafts and configurations that fail readiness checks must not be treated as usable supply.</p>
+<p>Software licensing and role/tenant authorization are independent checks. Installations carry public keys and signed Community policy only; issuer private keys do not belong in source exports or customer packages. Account growth, declared commercial actions and new model calls check current signatures, deployment binding, validity and user counts. Invalid commercial documents do not fall back to Community. Authentication, safety revocation, historical reads, offline replacement and accepted-work closeout remain available under their existing permissions. Restore deployment_id, the signed document and accepted-revision high-water mark together; see <a href="../en/operations/licensing-lifecycle.md">licensing lifecycle</a>.</p>
+<h2 id="en-2-secret-classes">2. Secret classes</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Secret</th>
+<th>Control</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Login signing keys</td>
+<td>Independent strong secret/JWT/refresh material</td>
+</tr>
+<tr>
+<td>Platform keys</td>
+<td>Digests and versioned peppers; retain required verification versions</td>
+</tr>
+<tr>
+<td>Provider API keys / quota-query credentials</td>
+<td>Credential encryption with local KEK or Vault Transit</td>
+</tr>
+<tr>
+<td>Integration secrets</td>
+<td>Purpose-scoped secret references, not ordinary configuration responses</td>
+</tr>
+<tr>
+<td>Database/Redis/backup credentials</td>
+<td>Deployment secret injection and restricted identities/files</td>
+</tr>
+</tbody></table></div>
+<p>Choose exactly one local keyring JSON/file source. Use secure paths and permissions required by the parser. Rotation introduces new active material while retaining old decrypt/verify capability as needed; validate new writes and old reads before retirement.</p>
+<p>Do not place passwords, keys, tokens, full secret JSON or sensitive request content in logs, screenshots, issues, documentation or Git. Templates must remain placeholders rather than usable shared credentials.</p>
+<h2 id="en-3-network-trust">3. Network trust</h2>
+<p>Use production HTTPS, private backend listeners and explicit CORS origins. Trust forwarding headers only from actual proxies so client-controlled IP values cannot bypass policy. Verify management-login and gateway IP policies separately.</p>
+<p>Quota probes, local inference, employee SSO, notifications/webhooks and export destinations are outbound boundaries. Configure each integration&#39;s allowed hosts, addresses, ports, protocols and redirect behavior. An enterprise administrator is not implicitly authorized to access every internal address.</p>
+<p>Localhost means the API/Poller host/container; loopback needs explicit policy where applicable. Do not widen to all networks to fix one endpoint. Employee SSO IdP credentials, authorization codes and callback identities cannot serve as provider API keys; provider-account OAuth authorization and refresh are not exposed. SSO uses <code>SSO_OAUTH_HTTP_TIMEOUT_SECONDS</code>; <code>OAUTH_ALLOWED_HOSTS</code> defaults to empty and requires an explicit IdP host allowlist.</p>
+<h2 id="en-4-content-and-minimization">4. Content and minimization</h2>
+<p>The input path supports masking and published detection/review policies. Configure input size, file handling, masking rules, actions and review providers, then preview what is actually forwarded. Disabling a detector does not necessarily disable masking.</p>
+<p>Cloud review sends selected content to an external service and belongs in the organization&#39;s data-sharing decision. Local review still needs network/resource controls. Review usage is separate from customer gateway usage.</p>
+<p>Output detection remains a later capability. Input controls do not guarantee safe or policy-compliant generated output. Limit access, export and retention of sensitive content separately.</p>
+<h2 id="en-5-audit-and-evidence">5. Audit and evidence</h2>
+<p>Management audit explains configuration mutations; request audit covers phases including invalid input, auth rejection, blocking and stream completion. Usage records cannot replace pre-auth request evidence.</p>
+<p>Database-local hash chains detect some tampering but do not independently protect against an actor who can rewrite both entries and chain heads. Keep independent checkpoints/signing material separately and retain verification results.</p>
+<p>The request-audit spool is durable fallback data. Share it across the relevant nodes, restrict access and monitor capacity/retention. Outbox lag is not proof of no activity.</p>
+<p>Statement-file SHA-256 identifies selected bytes; it neither proves authenticity nor archives the original. Retain the original and its acquisition record, then verify account, period and currency before settlement.</p>
+<h3 id="en-integration-evidence-and-test-actions">Integration evidence and test actions</h3>
+<p>Record configuration persistence, activation, transport acceptance and business acceptance separately. Manual notification/export tests can deliver through disabled configurations; confirm the destination and test content before running them. They do not enable production execution. SMTP acceptance does not guarantee mailbox receipt, Webhook/IM acceptance does not prove downstream business completion, and in-app configuration tests create no inbox message.</p>
+<p>Local SSO regression verifies single-use state/tickets, disabled accounts and binding authorization using a simulated IdP. It does not establish real identity-source, TLS, network-policy or customer role-mapping acceptance. Real SSO/OA, notification and model-service integration remains deferred. Follow the <a href="../en/operations/integration-acceptance.md">acceptance procedure</a>, retaining configuration references, code revision, redacted event/request IDs, expected versus actual outcomes and reviewer details. Keep passwords, tokens and raw credentials out of the repository.</p>
+<p>The approval fix records the actual final approver on subsequent quota transactions; historical empty values are not backfilled. Historical audit review must correlate original approval records separately rather than assume this code change repaired past evidence.</p>
+<h2 id="en-6-financial-integrity">6. Financial integrity</h2>
+<p>Separate cost drafting, publication, cycle closing and settlement confirmation where the role model permits. QUOTA-EQ, upstream windows and monetary costs remain distinct. Unverified window estimates cannot justify cash adjustments.</p>
+<p>Keep published terms and frozen request evidence; calculate with decimals and append sourced adjustments. Confirm complete costs/usage, finished periods, currency, FX, duplicate protection and both native/base totals.</p>
+<h2 id="en-7-retention-and-recovery">7. Retention and recovery</h2>
+<p>Set distinct policies for request content, usage, financial records, audit, uploads, archives and backups. Logical deletion is not erasure from archives or backups. Coordinate holds or investigations with lifecycle tasks before processing retained evidence.</p>
+<p>Recovery tests need the database, required KEK/pepper versions, configuration, originals and independent checkpoints. Verify login, old-credential decryption, platform-key validation, background compensation and one controlled call after restoration. A successful backup exit code alone is insufficient.</p>
+<h2 id="en-8-incident-workflow">8. Incident workflow</h2>
+<ol>
+<li>Bound the incident using sanitized times, trace/record IDs and protected evidence.</li>
+<li>Revoke affected sessions/keys, rotate official credentials or disable supply as appropriate, retaining accounting for already-dispatched work.</li>
+<li>Review tenant access, outbound destinations, policy/routing publications and financial adjustments.</li>
+<li>Fix and validate the affected path; record restored scope, unresolved usage/costs and follow-up work.</li>
+</ol>
+<p>Disposable test accounts do not justify publishing real secrets, unlimited paid traffic or resetting an arbitrary production database.</p>
+<h2 id="en-9-sources">9. Sources</h2>
+<p><a href="../../app/core/config.py">Configuration</a> · <a href="../../app/core/deps.py">Auth dependencies</a> · <a href="../../app/domains/platform/permission_catalog.py">Permissions</a> · <a href="../../app/domains/credentials">Credentials</a> · <a href="../../app/domains/integrations">Integrations/audit</a> · <a href="../../app/domains/archival">Archival</a></p>
+<h2 id="en-local-hardening-and-public-material">Local hardening and public material</h2>
+<p>Shared user-limit failures, expired renewals, Redis cleanup and cache APIs are handled consistently. Source/history scans emit redacted metadata; public artifacts use source exports without runtime material or Git history. Scan currently reachable history independently before publication; old object counts or findings do not establish its current safety. Locked dependencies have a dated official audit and SBOM/original license notices. See <a href="../en/operations/local-hardening.md">local hardening</a> and root SECURITY.md for reporting.</p>
+</article><footer><span data-zh="后端 app 目录 Git 树" data-en="Backend app Git tree">后端 app 目录 Git 树</span> <code>19d1cb6b12e5</code><p><span data-zh="文档核对日期" data-en="Documentation reviewed on">文档核对日期</span> 2026-12-22</p><p data-zh="正文以 Markdown 维护 · 本站可离线阅读" data-en="Maintained in Markdown · Available offline">正文以 Markdown 维护 · 本站可离线阅读</p></footer></main></div></body></html>

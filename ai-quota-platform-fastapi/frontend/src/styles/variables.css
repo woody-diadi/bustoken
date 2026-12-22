@@ -1,0 +1,196 @@
+/* ============================================
+   全局 CSS 变量 - 主题配色
+   ============================================ */
+
+/* 组织当前选择器及其子节点的视觉状态。 */
+:root {
+  /* ============================================
+     设计令牌 - 间距阶梯
+     ============================================ */
+  --space-xs: 4px;
+  /* 固定此区域的 --space-sm 呈现规则，保持组件样式契约一致 */
+  --space-sm: 8px;
+  /* 固定此区域的 --space-md 呈现规则，保持组件样式契约一致 */
+  --space-md: 16px;
+  /* 固定此区域的 --space-lg 呈现规则，保持组件样式契约一致 */
+  --space-lg: 24px;
+  /* 固定此区域的 --space-xl 呈现规则，保持组件样式契约一致 */
+  --space-xl: 32px;
+
+  /* ============================================
+     设计令牌 - 圆角
+     ============================================ */
+  --radius-sm: 6px;
+  /* 固定此区域的 --radius-md 呈现规则，保持组件样式契约一致 */
+  --radius-md: 8px;
+  /* 固定此区域的 --radius-lg 呈现规则，保持组件样式契约一致 */
+  --radius-lg: 12px;
+
+  /* ============================================
+     设计令牌 - 字号
+     ============================================ */
+  --font-xs: 12px;
+  /* 固定此区域的 --font-sm 呈现规则，保持组件样式契约一致 */
+  --font-sm: 13px;
+  /* 固定此区域的 --font-md 呈现规则，保持组件样式契约一致 */
+  --font-md: 14px;
+  /* 固定此区域的 --font-lg 呈现规则，保持组件样式契约一致 */
+  --font-lg: 16px;
+  /* 固定此区域的 --font-xl 呈现规则，保持组件样式契约一致 */
+  --font-xl: 20px;
+  /* 固定此区域的 --font-2xl 呈现规则，保持组件样式契约一致 */
+  --font-2xl: 24px;
+
+  /* ============================================
+     设计令牌 - 阴影三级（浅色模式）
+     ============================================ */
+  --shadow-1: 0 1px 2px rgba(15, 23, 42, 0.05);
+  /* 固定此区域的 --shadow-2 呈现规则，保持组件样式契约一致 */
+  --shadow-2: 0 2px 8px rgba(15, 23, 42, 0.06);
+  /* 固定此区域的 --shadow-3 呈现规则，保持组件样式契约一致 */
+  --shadow-3: 0 8px 24px rgba(15, 23, 42, 0.12);
+
+  /* ============================================
+     Element Plus 全局覆盖 - 主色与基础圆角
+     主色从默认 #409EFF 微调到更耐看的 #3b82f6
+     ============================================ */
+  --el-color-primary: #3b82f6;
+  /* 固定此区域的 --el-color-primary-dark-2 呈现规则，保持组件样式契约一致 */
+  --el-color-primary-dark-2: #2f68c5;
+  /* 固定此区域的 --el-color-primary-light-3 呈现规则，保持组件样式契约一致 */
+  --el-color-primary-light-3: #76a8f9;
+  /* 固定此区域的 --el-color-primary-light-5 呈现规则，保持组件样式契约一致 */
+  --el-color-primary-light-5: #9dc1fb;
+  /* 固定此区域的 --el-color-primary-light-7 呈现规则，保持组件样式契约一致 */
+  --el-color-primary-light-7: #c4dafc;
+  /* 固定此区域的 --el-color-primary-light-8 呈现规则，保持组件样式契约一致 */
+  --el-color-primary-light-8: #d8e6fd;
+  /* 固定此区域的 --el-color-primary-light-9 呈现规则，保持组件样式契约一致 */
+  --el-color-primary-light-9: #ebf3fe;
+  /* 固定此区域的 --el-border-radius-base 呈现规则，保持组件样式契约一致 */
+  --el-border-radius-base: var(--radius-md);
+
+  /* 表格（EP 变量覆盖，配合 --app-row-hover） */
+  --el-table-header-bg-color: #fafafa;
+  /* 固定此区域的 --el-table-header-text-color 呈现规则，保持组件样式契约一致 */
+  --el-table-header-text-color: #606266;
+  /* 固定此区域的 --el-table-row-hover-bg-color 呈现规则，保持组件样式契约一致 */
+  --el-table-row-hover-bg-color: var(--app-row-hover);
+  /* 固定此区域的 --el-table-border-color 呈现规则，保持组件样式契约一致 */
+  --el-table-border-color: #ebeef5;
+
+  /* 侧边栏 - 浅色模式 */
+  --app-sidebar-bg: #ffffff;
+  /* 固定此区域的 --app-sidebar-border 呈现规则，保持组件样式契约一致 */
+  --app-sidebar-border: #e4e7ed;
+  /* 固定此区域的 --app-sidebar-text 呈现规则，保持组件样式契约一致 */
+  --app-sidebar-text: #606266;
+  /* 固定此区域的 --app-sidebar-active 呈现规则，保持组件样式契约一致 */
+  --app-sidebar-active: #3b82f6;
+  /* 固定此区域的 --app-sidebar-hover 呈现规则，保持组件样式契约一致 */
+  --app-sidebar-hover: #f5f7fa;
+
+  /* 顶栏 */
+  --app-header-bg: #ffffff;
+  /* 固定此区域的 --app-header-border 呈现规则，保持组件样式契约一致 */
+  --app-header-border: #e4e7ed;
+
+  /* 内容区 */
+  --app-content-bg: #f0f2f5;
+
+  /* 卡片和表面 */
+  --app-card-bg: #ffffff;
+  /* 固定此区域的 --app-card-bg-alt 呈现规则，保持组件样式契约一致 */
+  --app-card-bg-alt: #f5f7fa;
+  /* 固定此区域的 --app-card-bg-soft 呈现规则，保持组件样式契约一致 */
+  --app-card-bg-soft: #fafafa;
+
+  /* 文字 */
+  --app-text-primary: #303133;
+  /* 固定此区域的 --app-text-secondary 呈现规则，保持组件样式契约一致 */
+  --app-text-secondary: #606266;
+  /* 固定此区域的 --app-text-muted 呈现规则，保持组件样式契约一致 */
+  --app-text-muted: #909399;
+  /* 固定此区域的 --app-text-disabled 呈现规则，保持组件样式契约一致 */
+  --app-text-disabled: #c0c4cc;
+
+  /* 边框和阴影 */
+  --app-border-color: #e4e7ed;
+  /* 固定此区域的 --app-border-light 呈现规则，保持组件样式契约一致 */
+  --app-border-light: #ebeef5;
+  /* 固定此区域的 --app-shadow 呈现规则，保持组件样式契约一致 */
+  --app-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  /* 固定此区域的 --app-shadow-hover 呈现规则，保持组件样式契约一致 */
+  --app-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.1);
+
+  /* 表格行 hover 高亮（主表与固定列覆盖层共用，保证不错位） */
+  --app-row-hover: #f5f7fa;
+
+  /* 登录页渐变 */
+  --app-login-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* ============================================
+   深色主题 - 覆盖变量
+   ============================================ */
+/* 组织当前选择器及其子节点的视觉状态。 */
+html.dark {
+  /* 设计令牌 - 阴影三级（深色模式） */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  /* 固定此区域的 --shadow-2 呈现规则，保持组件样式契约一致 */
+  --shadow-2: 0 2px 8px rgba(0, 0, 0, 0.45);
+  /* 固定此区域的 --shadow-3 呈现规则，保持组件样式契约一致 */
+  --shadow-3: 0 8px 24px rgba(0, 0, 0, 0.55);
+
+  /* 表格（EP 变量覆盖 - 深色模式） */
+  --el-table-header-bg-color: #262626;
+  /* 固定此区域的 --el-table-header-text-color 呈现规则，保持组件样式契约一致 */
+  --el-table-header-text-color: #cfd3dc;
+  /* 固定此区域的 --el-table-border-color 呈现规则，保持组件样式契约一致 */
+  --el-table-border-color: #414243;
+
+  /* 侧边栏 - 深色模式 */
+  --app-sidebar-bg: #1d1e1f;
+  /* 固定此区域的 --app-sidebar-border 呈现规则，保持组件样式契约一致 */
+  --app-sidebar-border: #2d2e2f;
+  /* 固定此区域的 --app-sidebar-text 呈现规则，保持组件样式契约一致 */
+  --app-sidebar-text: #bfcbd9;
+  /* 固定此区域的 --app-sidebar-hover 呈现规则，保持组件样式契约一致 */
+  --app-sidebar-hover: #262626;
+
+  /* 顶栏 - 深色模式下也变深 */
+  --app-header-bg: #1d1e1f;
+  /* 固定此区域的 --app-header-border 呈现规则，保持组件样式契约一致 */
+  --app-header-border: #2d2e2f;
+
+  /* 内容区 */
+  --app-content-bg: #141414;
+
+  /* 卡片和表面 */
+  --app-card-bg: #1d1e1f;
+  /* 固定此区域的 --app-card-bg-alt 呈现规则，保持组件样式契约一致 */
+  --app-card-bg-alt: #262626;
+  /* 固定此区域的 --app-card-bg-soft 呈现规则，保持组件样式契约一致 */
+  --app-card-bg-soft: #2d2d2d;
+
+  /* 文字 */
+  --app-text-primary: #e5eaf3;
+  /* 固定此区域的 --app-text-secondary 呈现规则，保持组件样式契约一致 */
+  --app-text-secondary: #cfd3dc;
+  /* 固定此区域的 --app-text-muted 呈现规则，保持组件样式契约一致 */
+  --app-text-muted: #8d9095;
+  /* 固定此区域的 --app-text-disabled 呈现规则，保持组件样式契约一致 */
+  --app-text-disabled: #6c6e72;
+
+  /* 边框和阴影 */
+  --app-border-color: #414243;
+  /* 固定此区域的 --app-border-light 呈现规则，保持组件样式契约一致 */
+  --app-border-light: #4c4d4f;
+  /* 固定此区域的 --app-shadow 呈现规则，保持组件样式契约一致 */
+  --app-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  /* 固定此区域的 --app-shadow-hover 呈现规则，保持组件样式契约一致 */
+  --app-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.4);
+
+  /* 表格行 hover 高亮 - 深色模式 */
+  --app-row-hover: #262626;
+}

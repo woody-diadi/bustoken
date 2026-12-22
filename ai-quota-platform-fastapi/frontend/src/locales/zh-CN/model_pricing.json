@@ -1,0 +1,1 @@
+{"modelPricing":{"searchPlaceholder":"搜索模型名称","modelName":"模型名称","providerType":"厂商类型","currency":"币种","edit":"编辑定价","create":"新增定价","modelPlaceholder":"如 gpt-4、claude-3-opus","general":"通用（留空）","updated":"更新成功","created":"创建成功","operationFailed":"操作失败","deleteConfirm":"确认删除 {name} 的定价配置？","deleted":"删除成功","deleteFailed":"删除失败"}}

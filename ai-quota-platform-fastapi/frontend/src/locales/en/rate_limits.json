@@ -1,0 +1,29 @@
+{
+  "rateLimits": {
+    "title": "User Rate Limits",
+    "description": "Adjust requests per minute and maximum concurrency individually or in batches.",
+    "openUsers": "Back to User Management",
+    "searchPlaceholder": "Search username, email, or employee number",
+    "roleFilter": "Filter by role",
+    "enterpriseFilter": "Filter by enterprise",
+    "user": "User",
+    "enterprise": "Enterprise",
+    "role": "Role",
+    "requestsPerMinute": "Requests / minute",
+    "maxConcurrency": "Max concurrency",
+    "unlimited": "Unlimited",
+    "zeroHint": "Use 0 for unlimited. Save a row after editing, or select multiple users for a batch adjustment.",
+    "batchAdjust": "Batch adjust",
+    "batchReset": "Set selected to unlimited",
+    "batchDialogTitle": "Batch rate-limit adjustment",
+    "batchDialogHint": "The checked fields will be applied to {count} selected users. Unchecked fields keep their current values.",
+    "applyBatch": "Apply adjustment",
+    "selectAtLeastOne": "Select at least one field to adjust",
+    "batchConfirm": "Apply this adjustment to {count} selected users?",
+    "batchSaved": "Updated rate limits for {count} users",
+    "batchResetDone": "Selected users are now unlimited",
+    "resetConfirm": "Set the {count} selected users to unlimited?",
+    "saved": "Rate-limit configuration saved",
+    "invalidValue": "{field} must be an integer from 0 to {maximum}. Negative or empty values are not allowed; 0 means unlimited."
+  }
+}

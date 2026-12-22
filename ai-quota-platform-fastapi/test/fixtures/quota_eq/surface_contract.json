@@ -1,0 +1,928 @@
+{
+  "format_version": 1,
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/api/v1/access-key-issuances"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/access-key-issuances"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/access-key-issuances/{issuance_id}/cancel"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/access-key-issuances/{issuance_id}/claim"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/access-keys"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/access-keys"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/access-keys/{key_id}/revoke"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/account-pools"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/account-pools"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/account-pools/{pool_id}/capacity"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/account-pools/{pool_id}/memberships"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/account-pools/{pool_id}/memberships"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/alerts"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/alerts/{alert_id}/ack"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/alerts/{alert_id}/resolve"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/breakdown"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/overview"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/sla"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/trend"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/approval/requests"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/approval/requests"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/approval/requests/{request_id}"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/approval/requests/{request_id}/approve"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/approval/requests/{request_id}/cancel"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/approval/requests/{request_id}/reject"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/approval/tasks/my"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/approval/tasks/pending"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/approval/templates"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/approval/templates"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/approval/templates/{template_id}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/approval/templates/{template_id}"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/approval/templates/{template_id}"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/approval/templates/{template_id}/toggle"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/approval/workflows/status"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/approval/workflows/{code}/toggle"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/audit-logs/export"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/audit/logs"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/auth/change-password"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/logout"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/profile"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/refresh"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/reset-lock"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/sso/callback"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/sso/providers"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/sso/session/{ticket}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/sso/{provider_id}/login/start"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/balances"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/budget-accounts"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/budget-accounts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/dashboard/overview"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/departments"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/departments"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/departments/{department_id}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/enterprises"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/enterprises"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/health"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/integrations/oa/{config_id}/offboard"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ip-whitelist"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/ip-whitelist"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/ip-whitelist/{whitelist_id}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/ip-whitelist/{whitelist_id}"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/ip-whitelist/{whitelist_id}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/languages"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/management/archive-runs"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/management/archive-status"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/management/provider-models/sync"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/management/storage-settings"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/management/storage-settings"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/management/{resource_name}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/management/{resource_name}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/management/{resource_name}/{resource_id}"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/management/{resource_name}/{resource_id}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/operation-history"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/operation-history/{log_id}/diff"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects/{project_id}/close-to-enterprise"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects/{project_id}/close-to-manager"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/projects/{project_id}/department-allocations"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects/{project_id}/department-allocations"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects/{project_id}/end"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects/{project_id}/quota-adjustments"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/projects/{project_id}/quota-allocations"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/provider-accounts"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/provider-accounts"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/provider-accounts/{account_id}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/provider-accounts/{account_id}/oauth/chatgpt"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/provider-accounts/{account_id}/oauth/chatgpt/flows"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/provider-accounts/{account_id}/oauth/chatgpt/verify"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/provider-accounts/{account_id}/quota"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/provider-accounts/{account_id}/quota-adapter"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/provider-accounts/{account_id}/quota/refresh"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/provider-accounts/{account_id}/window-policies"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/provider-oauth-flows/{flow_id}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/provider-oauth-flows/{flow_id}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/provider-oauth-flows/{flow_id}/complete"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/provider-oauth-flows/{flow_id}/poll"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/provider-oauth/callback/chatgpt"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/provider-oauth/callback/chatgpt/result"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/provider-quota-adapters"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/provider-quota-connectors"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/provider-quota-connectors"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/providers"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/providers"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/providers/{provider_id}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/quota-grants"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/quota-grants"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/quota-pools"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/quota-pools"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/quota-reset-policies"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/quota-reset-policies"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/quota-reset-runs"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/quota-reset-runs/{run_id}/waiting-requests"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/quota-resets"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/quota-source-lots"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/quota-source-lots"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/rates"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/rates"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reconciliation/batches"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reconciliation/batches/{batch_id}/matches"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/roles"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/roles"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/roles/permissions"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/roles/{role_id}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/roles/{role_id}"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/roles/{role_id}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/usage"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/user/language"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/user/language"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/user/preferences/dashboard"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/user/preferences/dashboard"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/user/preferences/dashboard"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/limits/batch"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/users/{user_id}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/{user_id}"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/users/{user_id}"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/users/{user_id}/limits"
+    },
+    {
+      "method": "GET",
+      "path": "/metrics"
+    },
+    {
+      "method": "",
+      "path": "/uploads"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/chat/completions"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/messages"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/responses"
+    }
+  ],
+  "navigation": [
+    {
+      "path": "/dashboard",
+      "name": "AccountingOverview",
+      "component": "../views/accounting/AccountingOverview.vue"
+    },
+    {
+      "path": "/usage",
+      "name": "UsageExplorer",
+      "component": "../views/analytics/UsageExplorer.vue"
+    },
+    {
+      "path": "/operation-history",
+      "name": "OperationHistory",
+      "component": "../views/platform/OperationHistory.vue"
+    },
+    {
+      "path": "/audit-logs",
+      "name": "AuditLogs",
+      "component": "../views/platform/AuditLogs.vue"
+    },
+    {
+      "path": "/records",
+      "name": "RecordQuery",
+      "component": "../views/platform/RecordQuery.vue"
+    },
+    {
+      "path": "/my-keys",
+      "name": "MyAccessKeys",
+      "component": "../views/governance/QuotaGovernance.vue"
+    },
+    {
+      "path": "/supply",
+      "name": "SupplyManagement",
+      "component": "../views/supply/SupplyManagement.vue"
+    },
+    {
+      "path": "/quota-governance",
+      "name": "QuotaGovernance",
+      "component": "../views/governance/QuotaGovernance.vue"
+    },
+    {
+      "path": "/organization",
+      "name": "OrganizationManagement",
+      "component": "../views/governance/OrganizationManagement.vue"
+    },
+    {
+      "path": "/reconciliation",
+      "name": "ReconciliationAlerts",
+      "component": "../views/alerting/ReconciliationAlerts.vue"
+    },
+    {
+      "path": "/alert-settings",
+      "name": "AlertManagement",
+      "component": "../views/alerting/AlertManagement.vue"
+    },
+    {
+      "path": "/approvals",
+      "name": "ApprovalManagement",
+      "component": "../views/platform/ApprovalManagement.vue"
+    },
+    {
+      "path": "/users",
+      "name": "UserManagement",
+      "component": "../views/platform/UserManagement.vue"
+    },
+    {
+      "path": "/user-rate-limits",
+      "name": "UserRateLimitManagement",
+      "component": "../views/platform/UserRateLimitManagement.vue"
+    },
+    {
+      "path": "/roles",
+      "name": "Roles",
+      "component": "../views/platform/Roles.vue"
+    },
+    {
+      "path": "/ip-whitelist",
+      "name": "IpWhitelist",
+      "component": "../views/platform/IpWhitelist.vue"
+    },
+    {
+      "path": "/system-management",
+      "name": "DomainManagement",
+      "component": "../views/platform/DomainManagement.vue"
+    }
+  ],
+  "navigation_parity": [
+    {
+      "id": "UI-001",
+      "path": "/dashboard",
+      "capability": "AccountingOverview",
+      "action": "replace",
+      "target": "AccountingOverview：QUOTA-EQ 与 actual cost 分离",
+      "task": "FE-05",
+      "status": "done"
+    },
+    {
+      "id": "UI-002",
+      "path": "/usage",
+      "capability": "UsageExplorer",
+      "action": "replace",
+      "target": "UsageExplorer：request/attempt/usage 新事实",
+      "task": "FE-05",
+      "status": "done"
+    },
+    {
+      "id": "UI-003",
+      "path": "/operation-history",
+      "capability": "OperationHistory",
+      "action": "retain",
+      "target": "OperationHistory",
+      "task": "FE-06",
+      "status": "done"
+    },
+    {
+      "id": "UI-004",
+      "path": "/audit-logs",
+      "capability": "AuditLogs",
+      "action": "retain",
+      "target": "AuditLogs + 合规与完整性 Tab",
+      "task": "FE-06/AUDIT-COMPLIANCE-V2",
+      "status": "done"
+    },
+    {
+      "id": "UI-005",
+      "path": "/records",
+      "capability": "RecordQuery",
+      "action": "retain",
+      "target": "RecordQuery",
+      "task": "FE-06",
+      "status": "done"
+    },
+    {
+      "id": "UI-006",
+      "path": "/my-keys",
+      "capability": "MyAccessKeys",
+      "action": "replace",
+      "target": "QuotaGovernance employee 模式",
+      "task": "FE-02",
+      "status": "done"
+    },
+    {
+      "id": "UI-007",
+      "path": "/supply",
+      "capability": "SupplyManagement",
+      "action": "replace",
+      "target": "SupplyManagement 新供应模型",
+      "task": "FE-03",
+      "status": "done"
+    },
+    {
+      "id": "UI-008",
+      "path": "/quota-governance",
+      "capability": "QuotaGovernance",
+      "action": "replace",
+      "target": "QuotaGovernance QUOTA-EQ 治理",
+      "task": "FE-02",
+      "status": "done"
+    },
+    {
+      "id": "UI-009",
+      "path": "/organization",
+      "capability": "OrganizationManagement",
+      "action": "replace",
+      "target": "OrganizationManagement 新项目/部门资金链",
+      "task": "FE-02",
+      "status": "done"
+    },
+    {
+      "id": "UI-010",
+      "path": "/reconciliation",
+      "capability": "ReconciliationAlerts",
+      "action": "replace",
+      "target": "ReconciliationAlerts 新成本对账",
+      "task": "FE-05",
+      "status": "done"
+    },
+    {
+      "id": "UI-011",
+      "path": "/alert-settings",
+      "capability": "AlertManagement",
+      "action": "retain",
+      "target": "AlertManagement",
+      "task": "FE-06",
+      "status": "done"
+    },
+    {
+      "id": "UI-012",
+      "path": "/approvals",
+      "capability": "ApprovalManagement",
+      "action": "retain",
+      "target": "ApprovalManagement",
+      "task": "FE-06",
+      "status": "done"
+    },
+    {
+      "id": "UI-013",
+      "path": "/users",
+      "capability": "UserManagement",
+      "action": "retain",
+      "target": "UserManagement",
+      "task": "FE-06",
+      "status": "done"
+    },
+    {
+      "id": "UI-014",
+      "path": "/user-rate-limits",
+      "capability": "UserRateLimitManagement",
+      "action": "retain",
+      "target": "UserRateLimitManagement",
+      "task": "FE-06",
+      "status": "done"
+    },
+    {
+      "id": "UI-015",
+      "path": "/roles",
+      "capability": "Roles",
+      "action": "retain",
+      "target": "Roles",
+      "task": "FE-06",
+      "status": "done"
+    },
+    {
+      "id": "UI-016",
+      "path": "/ip-whitelist",
+      "capability": "IpWhitelist",
+      "action": "retain",
+      "target": "IpWhitelist",
+      "task": "FE-06",
+      "status": "done"
+    },
+    {
+      "id": "UI-017",
+      "path": "/system-management",
+      "capability": "DomainManagement",
+      "action": "retain",
+      "target": "DomainManagement",
+      "task": "FE-06",
+      "status": "done"
+    }
+  ],
+  "vue_files": [
+    "src/App.vue",
+    "src/components/ChangePasswordDialog.vue",
+    "src/components/EllipsisText.vue",
+    "src/components/LanguageSwitcher.vue",
+    "src/components/LazyRemoteSelect.vue",
+    "src/components/common/AppPagination.vue",
+    "src/components/common/ApprovalStatusTag.vue",
+    "src/components/common/BatchToolbar.vue",
+    "src/components/common/BooleanStatusTag.vue",
+    "src/components/common/BreadcrumbBar.vue",
+    "src/components/common/DateTimeText.vue",
+    "src/components/common/EmptyState.vue",
+    "src/components/common/FilterActions.vue",
+    "src/components/common/InlineError.vue",
+    "src/components/common/JsonPreview.vue",
+    "src/components/common/NumericInput.vue",
+    "src/components/common/PageContainer.vue",
+    "src/components/common/PageHeader.vue",
+    "src/components/common/PageSkeleton.vue",
+    "src/components/common/RoleSelect.vue",
+    "src/components/common/RoleTag.vue",
+    "src/components/common/TableToolbar.vue",
+    "src/components/dashboard/LineChart.vue",
+    "src/components/dashboard/widgets/DeptCompare.vue",
+    "src/components/dashboard/widgets/MetricCard.vue",
+    "src/components/dashboard/widgets/TrendChart.vue",
+    "src/layouts/AdminLayout.vue",
+    "src/layouts/Sidebar.vue",
+    "src/views/accounting/AccountingOverview.vue",
+    "src/views/alerting/AlertManagement.vue",
+    "src/views/alerting/ReconciliationAlerts.vue",
+    "src/views/analytics/UsageExplorer.vue",
+    "src/views/core/Login.vue",
+    "src/views/governance/OrganizationManagement.vue",
+    "src/views/governance/QuotaGovernance.vue",
+    "src/views/platform/ApprovalManagement.vue",
+    "src/views/platform/AuditLogs.vue",
+    "src/views/platform/DomainManagement.vue",
+    "src/views/platform/IpWhitelist.vue",
+    "src/views/platform/OperationHistory.vue",
+    "src/views/platform/RecordQuery.vue",
+    "src/views/platform/RoleDialog.vue",
+    "src/views/platform/Roles.vue",
+    "src/views/platform/StorageSettingsPanel.vue",
+    "src/views/platform/UserDialog.vue",
+    "src/views/platform/UserManagement.vue",
+    "src/views/platform/UserRateLimitManagement.vue",
+    "src/views/platform/WorkflowPanel.vue",
+    "src/views/supply/SupplyManagement.vue"
+  ],
+  "tests": [
+    "test/unit/test_account_pool_api.py",
+    "test/unit/test_account_probe_runner.py",
+    "test/unit/test_account_state_runtime.py",
+    "test/unit/test_account_wait_queue_runtime.py",
+    "test/unit/test_accounting_models.py",
+    "test/unit/test_accounting_runtime.py",
+    "test/unit/test_analytics_alerting_models.py",
+    "test/unit/test_analytics_api.py",
+    "test/unit/test_architecture_scan.py",
+    "test/unit/test_archival_runtime.py",
+    "test/unit/test_background_runtime.py",
+    "test/unit/test_configuration_models.py",
+    "test/unit/test_credential_config.py",
+    "test/unit/test_credential_crypto.py",
+    "test/unit/test_credential_vault.py",
+    "test/unit/test_cross_domain_schema.py",
+    "test/unit/test_cutover_runtime.py",
+    "test/unit/test_database_backup_tools.py",
+    "test/unit/test_declarative_quota_connector.py",
+    "test/unit/test_default_pools.py",
+    "test/unit/test_department_role_permissions.py",
+    "test/unit/test_domain_models.py",
+    "test/unit/test_governance_models.py",
+    "test/unit/test_management_api.py",
+    "test/unit/test_oauth2_client.py",
+    "test/unit/test_permission_catalog.py",
+    "test/unit/test_persistent_quota_refresh.py",
+    "test/unit/test_platform_workflows.py",
+    "test/unit/test_provider_oauth_runtime.py",
+    "test/unit/test_provider_protocol_routing.py",
+    "test/unit/test_quota_adapter_runtime.py",
+    "test/unit/test_quota_projection_persistence.py",
+    "test/unit/test_quota_refresh_coordinator.py",
+    "test/unit/test_quota_reset_runtime.py",
+    "test/unit/test_redis_account_slot_backend.py",
+    "test/unit/test_reservation_worker.py",
+    "test/unit/test_scheduler_snapshot_runtime.py",
+    "test/unit/test_schema_renderer_format.py",
+    "test/unit/test_seed_contract.py",
+    "test/unit/test_sql_release_validation.py",
+    "test/unit/test_supply_attempt_runtime.py",
+    "test/unit/test_supply_catalog_visibility.py",
+    "test/unit/test_supply_models.py",
+    "test/unit/test_supply_scheduler_runtime.py",
+    "test/unit/test_url_validator.py",
+    "test/unit/test_user_preferences.py",
+    "test/unit/test_user_request_limiter.py",
+    "test/unit/test_window_reservation_runtime.py"
+  ]
+}

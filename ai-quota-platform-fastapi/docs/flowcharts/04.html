@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>04 三账、事务与责任 · Bustoken</title><link rel="stylesheet" href="assets/atlas.css"><script src="assets/atlas.js" defer></script></head><body><header><a href="index.html"><strong>BUSTOKEN · 项目逻辑流程图册</strong></a><p>2026-12-22 · 后端 app 目录 Git 树 19d1cb6b12e5 · 20 幅矢量图 · 离线可读</p></header><div class="layout"><aside><nav><a href="index.html">图册总目录</a><a href="01.html">01-系统全景与管理入口</a><a href="02.html">02-网关请求与内容安全</a><a href="03.html">03-供给接入与调度</a><a class="active" href="04.html">04-额度计价与成本账本</a><a href="05.html">05-后台任务与运营闭环</a><a class="section" href="#1-三类事实与估值">1. 三类事实与估值</a><a class="section" href="#2-预留到结算或-unknown">2. 预留到结算或 unknown</a><a class="section" href="#3-在线与后台的锁责任">3. 在线与后台的锁责任</a><a class="section" href="#4-治理周期与实际成本关闭">4. 治理、周期与实际成本关闭</a><a class="section" href="#核查重点">核查重点</a></nav></aside><main><h1 id="04-三账事务与责任">04 三账、事务与责任</h1><p><strong>简体中文</strong> | <a href="en/04-accounting-and-responsibility.md">English</a></p>
+<p>当前版本 1.12.10，2026-10-31 按本仓库源码核对；实现与验证范围见<a href="../../../SUPPORT.md">维护指南</a>。本页不证明目标环境部署，历史验收仅覆盖各自记录的提交。普通订阅共用准入冻结的用量计费与四档容量估算，采购成本继续独立归集；当前公共 HTTP 查询提供额度观测。以下是现行 Python 财务与恢复边界。</p>
+<h2 id="1-三类事实与估值">1. 三类事实与估值</h2><figure class="diagram" id="figure-04-01"><div class="tools"><strong>图 04-01</strong><button data-zoom="out">− 缩小</button><button data-zoom="fit">适应宽度</button><button data-zoom="reset">100%</button><button data-zoom="in">＋ 放大</button><a href="svg/04-01.svg">打开 SVG ↗</a></div><div class="diagram-scroll"><img loading="lazy" src="svg/04-01.svg" alt="1. 三类事实与估值" data-width="1642.03125" style="width:1642.03125px"></div><details><summary>Mermaid 源图</summary><pre><code>flowchart LR
+  %% 上游观测、内部额度和货币成本有独立单位与来源。
+  Provider[&quot;上游原生用量、余额与窗口&quot;] --&gt; Raw[&quot;不可混同的供给观测&quot;]
+  Response[&quot;上游响应与消费证据&quot;] --&gt; Usage[&quot;规范化使用事实&quot;]
+  Admit[&quot;准入时刻：集合基础价、可选档位/倍率/日历与换算&quot;] --&gt; Materials[&quot;请求内复用已读材料；保留实际价格来源及覆盖解释&quot;]
+  Materials --&gt; Frozen[&quot;全部候选路线的不可变计费快照&quot;]
+  Frozen --&gt; Quota[&quot;原价 × 用量 × H，汇总后 × M × QUOTA-EQ 换算&quot;]
+  Usage --&gt; Quota
+  Quota --&gt; Ledger[&quot;治理额度分录&quot;]
+  Usage --&gt; Cost[&quot;实际成本与订阅归集&quot;]
+  Invoice[&quot;账单、成本版本与货币汇率&quot;] --&gt; Cost
+  Cost --&gt; Recon[&quot;对账差异及追加调整&quot;]
+  Raw --&gt; Supply[&quot;供给可用性与资源占用&quot;]
+  %% 对账不能篡改历史用量或回灌治理余额。
+  Recon --&gt; Audit[&quot;保留证据与审计&quot;]</code></pre></details></figure><p>源码：<a href="../../app/domains/accounting/application.py">accounting/application.py</a>、<a href="../../app/domains/accounting/model_prices.py">model_prices.py</a>、<a href="../../app/domains/accounting/payg_schedule.py">payg_schedule.py</a>、<a href="../../app/domains/accounting/pricing_resolver.py">pricing_resolver.py</a>、<a href="../../app/domains/governance/ledger.py">governance/ledger.py</a>、<a href="../../app/domains/costing/application.py">costing/application.py</a>。金额与 QUOTA-EQ 使用 Decimal 语义；费率/成本版本和证据不是可随意修改的展示值。</p>
+<h2 id="2-预留到结算或-unknown">2. 预留到结算或 unknown</h2><figure class="diagram" id="figure-04-02"><div class="tools"><strong>图 04-02</strong><button data-zoom="out">− 缩小</button><button data-zoom="fit">适应宽度</button><button data-zoom="reset">100%</button><button data-zoom="in">＋ 放大</button><a href="svg/04-02.svg">打开 SVG ↗</a></div><div class="diagram-scroll"><img loading="lazy" src="svg/04-02.svg" alt="2. 预留到结算或 unknown" data-width="837.0390625" style="width:837.0390625px"></div><details><summary>Mermaid 源图</summary><pre><code>flowchart TD
+  %% request 幂等与 attempt 资源占用分层，派发证据决定财务责任。
+  Admit[&quot;准入创建 request 并冻结全部候选计费；已有请求复用原快照&quot;] --&gt; Prepare[&quot;prepare attempt：读取准入快照，取得治理、cap、窗口和账号 lease&quot;]
+  Prepare --&gt; Dispatch[&quot;持久化 dispatching 后调用上游&quot;]
+  Dispatch --&gt; Evidence{&quot;消费结果&quot;}
+  Evidence -- 确认用量 --&gt; Fact[&quot;保存使用事实与冻结定价&quot;]
+  Fact --&gt; Settle[&quot;原子推进治理结算及相关事实/outbox&quot;]
+  Evidence -- 明确无消费 --&gt; Release[&quot;按当前状态释放预留&quot;]
+  Evidence -- 证据不完整或提交未知 --&gt; Unknown[&quot;unknown_usage，保留额度责任&quot;]
+  Unknown --&gt; Recovery[&quot;后台按请求身份重验与恢复&quot;]
+  Recovery --&gt; Known{&quot;恢复证据&quot;}
+  Known -- 确认用量 --&gt; Fact
+  Known -- 明确无消费 --&gt; Release
+  Known -- 仍未知且未到期 --&gt; Unknown
+  Known -- 仍未知且已到期 --&gt; Estimate[&quot;带估算标记的到期事实与结算&quot;]</code></pre></details></figure><p>源码：<a href="../../app/domains/accounting/gateway_runtime.py">gateway_runtime.py</a>、<a href="../../app/domains/accounting/gateway_production.py">gateway_production.py</a>、<a href="../../app/domains/accounting/gateway_workers.py">gateway_workers.py</a>、<a href="../../app/domains/governance/reset_runtime.py">reset_runtime.py</a>。图中的确认无消费必须有正面证据；取消、缺 usage、连接断开或 commit 结果不明均不能直接释放。估算与真实用量必须能区分，后续纠正按显式业务流程，不覆盖原记录。</p>
+<h2 id="3-在线与后台的锁责任">3. 在线与后台的锁责任</h2><figure class="diagram" id="figure-04-03"><div class="tools"><strong>图 04-03</strong><button data-zoom="out">− 缩小</button><button data-zoom="fit">适应宽度</button><button data-zoom="reset">100%</button><button data-zoom="in">＋ 放大</button><a href="svg/04-03.svg">打开 SVG ↗</a></div><div class="diagram-scroll"><img loading="lazy" src="svg/04-03.svg" alt="3. 在线与后台的锁责任" data-width="548.90625" style="width:548.90625px"></div><details><summary>Mermaid 源图</summary><pre><code>flowchart TD
+  %% 精确身份读取避免缺失键间隙锁，后台不能反转在线顺序。
+  Discover[&quot;只读发现租户与请求完整身份&quot;] --&gt; Fresh[&quot;结束发现事务，进入单请求写事务&quot;]
+  Fresh --&gt; Request[&quot;锁 request；重读当前身份与状态&quot;]
+  Request --&gt; Existing{&quot;已有 attempt？&quot;}
+  Existing -- 是 --&gt; Attempt[&quot;精确读取并刷新 attempt&quot;]
+  Existing -- 否 --&gt; NoGap[&quot;请求互斥下无锁探测缺失 attempt，不锁共享间隙&quot;]
+  NoGap --&gt; Resource[&quot;按 prepare 的资源锁序取得预留、cap、窗口与 lease&quot;]
+  Resource --&gt; Create[&quot;创建连续序号 attempt&quot;]
+  Attempt --&gt; Mutate[&quot;按终态动作持有必要账户/预留锁&quot;]
+  Create --&gt; Commit[&quot;事务提交，退出后才进入外部等待&quot;]
+  Mutate --&gt; Commit
+  Commit --&gt; Next[&quot;后台释放本请求锁后再处理下一请求&quot;]</code></pre></details></figure><p>源码：<a href="../../app/domains/accounting/request_locks.py">request_locks.py</a>、<a href="../../app/domains/accounting/gateway_production.py">gateway_production.py</a> 的 <code>_prepared_attempt</code>、<code>prepare_attempt</code>、<code>recovery_candidates</code>；<a href="../../app/domains/accounting/gateway_runtime.py">gateway_runtime.py</a> 的生命周期端口锁序约束。</p>
+<p>prepare 端口约定 request/quota reservation → provider cap projection → account windows → account lease → 新 provider attempt；已有 attempt 的幂等恢复使用其精确行。<strong>这不是宣称所有业务共用一条万能锁序</strong>：周期处理还有账户优先协议，见下图。事务中使用当前锁定行判定，不把发现阶段 ORM 快照当权威状态；后台候选使用短事务与跳过已锁定项，不一批持锁等待外部网络。</p>
+<p>价格锁另按意图区分：已冻结的中央策略共享锁配合企业共享（准入）或排他（草稿/发布）锁；中央配置写入排他。首次冻结的写入口直接选择中央排他，避免共享锁升级死锁；中央策略读取使用锁下当前读，不能受旧 RR 快照误导。外部价格抓取在锁外，进入写事务后重验版本。源码：<a href="../../app/domains/accounting/pricing_lock.py">pricing_lock.py</a>。</p>
+<h2 id="4-治理周期与实际成本关闭">4. 治理、周期与实际成本关闭</h2><figure class="diagram" id="figure-04-04"><div class="tools"><strong>图 04-04</strong><button data-zoom="out">− 缩小</button><button data-zoom="fit">适应宽度</button><button data-zoom="reset">100%</button><button data-zoom="in">＋ 放大</button><a href="svg/04-04.svg">打开 SVG ↗</a></div><div class="diagram-scroll"><img loading="lazy" src="svg/04-04.svg" alt="4. 治理、周期与实际成本关闭" data-width="821.0078125" style="width:821.0078125px"></div><details><summary>Mermaid 源图</summary><pre><code>flowchart TD
+  %% 治理命令与周期共享账户优先边界，历史事实不可由通用更新覆盖。
+  Command[&quot;分配、调整、回收、Key 或项目结束&quot;] --&gt; Guard{&quot;角色、范围、操作原因及幂等有效？&quot;}
+  Guard -- 否 --&gt; Refuse[&quot;拒绝，保持原余额&quot;]
+  Guard -- 是 --&gt; Accounts[&quot;锁完整账户集合及投影，稳定顺序&quot;]
+  Cycle[&quot;周期发现身份&quot;] --&gt; Accounts
+  Accounts --&gt; Binding{&quot;重读策略与归属仍匹配？&quot;}
+  Binding -- 否 --&gt; Conflict[&quot;冲突或重试，不追逐已变化账户&quot;]
+  Binding -- 是 --&gt; Liability{&quot;存在阻止关闭/回收的责任？&quot;}
+  Liability -- 是 --&gt; Pending[&quot;拒绝或等待责任完成，不能强行抹账&quot;]
+  Liability -- 否 --&gt; Ledger[&quot;单次原子分录及状态提交&quot;]
+  Statement[&quot;账单结算/对账&quot;] --&gt; CostTx[&quot;单笔财务事务&quot;]
+  CostTx --&gt; Append[&quot;追加成本差异；不回写治理消费&quot;]</code></pre></details></figure><p>源码：<a href="../../app/domains/governance/cycle_locks.py">cycle_locks.py</a>、<a href="../../app/domains/governance/ledger.py">ledger.py</a>、<a href="../../app/domains/governance/key_lifecycle.py">key_lifecycle.py</a>、<a href="../../app/domains/governance/project_quota.py">project_quota.py</a>、<a href="../../app/domains/costing/statement_settlement.py">statement_settlement.py</a>、<a href="../../app/domains/costing/reconciliation_mutations.py">reconciliation_mutations.py</a>。周期发现只携带标量身份，新写事务先锁完整账户集合，再锁策略与周期并核对绑定；一笔失败不能声称整批都成功或抹去前项已提交结果。</p>
+<h2 id="核查重点">核查重点</h2><p>重复请求、重复终态、恢复重跑不得重复记账；payload 冲突必须拒绝。锁等待/取消/commit 断线要核对最终事实，不能把“客户端没收到成功”当成回滚证据。跨租户查询、负值/精度、周期时区、未决责任及账单调整分别测试。</p>
+<footer>后端 app 目录 Git 树 19d1cb6b12e53df9052c5a3c15bc0eaa39b70d1e。静态源码核对；业务与部署测试结果另行记录。<br><a href="04-额度计价与成本账本.md">本页 Markdown 源文档</a> · <a href="manifest.json">图形与文件校验清单</a></footer></main></div></body></html>
