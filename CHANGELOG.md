@@ -4,6 +4,9 @@
 
 ## 1.12.10
 
+- Create development settings once with the new initializer. Debug API launchers bind to loopback, check signing keys and keep secrets out of configuration summaries. See the [development guide](ai-quota-platform-fastapi/docs/en/dev.md) for existing setups.
+- Separate release validation from historical comparison. Add a bilingual [code of conduct](CODE_OF_CONDUCT.en.md).
+
 - Replace Pillow 13.0.0 with pyvips 3.2.0 and pyvips-binary 8.18.8 for brand images and PyPNG for two-factor QR codes. Existing assets and authenticator enrollments remain valid. Follow the [deployment guide](ai-quota-platform-fastapi/docs/en/operations/linux-deploy.md) for offline installation and codec checks.
 - Add explicit project activation by an enterprise owner or system administrator. Project managers allocate quota to departments. Department administrators issue employee keys and quota. Closure retains cancellation and refund evidence.
 - Let employees submit once. Department administrators can request the shortfall and confirm the original request after funding. Fix applicant and approver visibility, pagination and totals.

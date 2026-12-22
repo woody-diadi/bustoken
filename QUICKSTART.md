@@ -11,9 +11,11 @@ python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install --require-hashes -r requirements-dev.txt
 python -m pip check
-cp .env.example .env
+python tools/init_dev_env.py
 npm --prefix frontend ci --ignore-scripts
 ```
+
+开发环境只需初始化一次。脚本以独占方式创建 `.env`，生成相互独立的应用密钥、访问令牌密钥、刷新令牌密钥和 API Key 摘要密钥。已有文件会原样保留。请为 `bustoken_dev` 配置专用数据库用户及密码，并指定隔离的 Redis 服务。不要提交配置文件。
 
 源码 ZIP 可以直接用于阅读和本地开发。解压后从应用目录执行创建虚拟环境及后续步骤。`deploy.sh` 和发布检查依赖 Git 元数据，请使用 Git 克隆的工作目录。
 

@@ -12,10 +12,13 @@
 python -m pip install --require-hashes -r requirements-dev.txt
 python -m pip check
 python tools/check_release_version.py --base-ref <已审核提交>
+python tools/quota_eq_be00_inventory.py check
 python tools/render_schema.py --check
 python tools/validate_seed_sql.py
 python tools/release_check.py
 ```
+
+`quota_eq_be00_inventory.py check` 是默认命令，校验当前接口、导航、表结构、种子引用和已审核的历史设计记录。只有追溯重构前的差异时才使用 `compare-baseline`。历史对比发现差异时会返回 1。发布时以当前校验为准。
 
 完整检查需要位于 PATH 的原生 `mysqld`、`mysql`、`redis-server` 和 Playwright Chromium。只使用专用测试服务；部分测试会创建并删除自有临时数据库或键空间。`--quick` 省略完整后端回归，`--require-clean` 要求已提交候选，均不代表目标环境部署完成。
 

@@ -2,10 +2,9 @@
 
 [简体中文](README.md) | **English**
 
-
 A self-hosted enterprise AI gateway and quota management platform built with Python / FastAPI and Vue 3. Connect model providers and manage organizations, API keys, model routing, internal budgets, usage auditing and monetary costs.
 
-[Documentation](ai-quota-platform-fastapi/docs/en/README.md) · [Development](ai-quota-platform-fastapi/docs/en/dev.md) · [Contributing](CONTRIBUTING.en.md) · [Security](SECURITY.en.md)
+[Quick start](QUICKSTART.en.md) · [Documentation](ai-quota-platform-fastapi/docs/en/README.md) · [Development](ai-quota-platform-fastapi/docs/en/dev.md) · [Contributing](CONTRIBUTING.en.md) · [Code of conduct](CODE_OF_CONDUCT.en.md) · [Security](SECURITY.en.md)
 
 ## Features
 

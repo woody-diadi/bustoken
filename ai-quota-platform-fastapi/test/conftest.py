@@ -10,6 +10,7 @@ import os
 
 # 装配 Path 依赖，使 conftest 使用标准接口完成其职责
 from pathlib import Path
+import secrets
 
 # 装配 sys 依赖，使 conftest 使用标准接口完成其职责
 import sys
@@ -66,8 +67,10 @@ Dedicated health integration fixtures override this with a private Redis process
     monkeypatch.setattr(account_health, "get_redis", AsyncMock(return_value=None))
 
 
-# 调用 setdefault 完成当前阶段的外部交互或状态处理。
+# Give the test process and its children shared, disposable keys, independent of developer credentials.
 os.environ.setdefault("DEBUG", "true")
+for _key_name in ("SECRET_KEY", "JWT_SECRET_KEY", "JWT_REFRESH_SECRET_KEY"):
+    os.environ[_key_name] = secrets.token_urlsafe(48)
 
 # 根据 sys.platform == 'win32' and 'pwd' not in sys.modules 选择对应业务分支。
 if sys.platform == "win32" and "pwd" not in sys.modules:

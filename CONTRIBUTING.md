@@ -4,6 +4,8 @@
 
 欢迎通过 Issue 反馈可复现的问题，或通过 Pull Request 提交改进。安全问题请使用 [安全报告流程](SECURITY.md)。
 
+参与项目交流时请遵守[社区行为准则](CODE_OF_CONDUCT.md)。
+
 ## 开发流程
 
 1. 从当前主分支创建工作分支，先阅读[开发指南](ai-quota-platform-fastapi/docs/开发文档.md)。

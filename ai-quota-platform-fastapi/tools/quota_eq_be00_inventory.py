@@ -1,14 +1,10 @@
-"""Read-only BE-00 inventory and parity generator.
+"""Validate the current release and inspect the frozen BE-00 design inventory.
 
-The command inventories the checked-out backend and frontend without writing
-files or connecting to MySQL.  It freezes the pre-refactor surface, applies
-the approved retain/replace/delete decisions, and validates the target Schema
-contract placeholders used by BE-01.
+The default check verifies current API, navigation and schema contracts.
+Use compare-baseline only to inspect differences with the pre-migration application.
+That report exits with status 1 when the old and current versions differ.
 """
 
-# 模块说明：实现 quota_eq_be00_inventory 的职责、边界和可观察行为。
-
-# 统一本模块的类型声明求值时机，支持前向引用而不提前加载依赖
 from __future__ import annotations
 
 # 装配 argparse 依赖，使 quota_eq_be00_inventory 使用标准接口完成其职责
@@ -450,10 +446,8 @@ def build_inventory() -> dict[str, Any]:
     return inventory
 
 
-# 业务意图：校验 方法 validate_inventory 负责的输入或发布约束，并在不满足时报告失败。
-def validate_inventory(inventory: dict[str, Any]) -> list[str]:
-    """校验 方法 validate_inventory 负责的输入或发布约束，并在不满足时报告失败。"""
-    # 准备 errors，作为当前流程的中间状态或输出数据。
+def validate_inventory(inventory: dict[str, Any], *, compare_baseline: bool = False) -> list[str]:
+    """Verify the inventory, keeping comparisons to the retired layout explicitly opt-in."""
     errors: list[str] = []
     # 准备 routes，作为当前流程的中间状态或输出数据。
     routes = inventory["routes"]
@@ -475,21 +469,22 @@ def validate_inventory(inventory: dict[str, Any]) -> list[str]:
         "frontend_unique_request_calls": len({(row["method"], row["path"]) for row in inventory["frontend_calls"]}),
         "schema_contract_required_tables": len(schema["existing_schema_contract"]["required_domain_tables"]),
     }
-    # 遍历 BASELINE_COUNTS.items()，逐项执行当前集合的处理逻辑。
+    # These four inventories are immutable parts of the distributed historical fixture.
+    frozen = {"fastapi_routes", "authenticated_navigation", "vue_files", "backend_test_files"}
     for key, expected in BASELINE_COUNTS.items():
-        # 调用 get 获取 actual，供后续业务分支继续处理。
-        actual = actual_counts.get(key)
-        # 根据 actual != expected 选择对应业务分支。
-        if actual != expected:
-            # 调用 append 完成当前阶段的外部交互或状态处理。
-            errors.append(f"{key}: expected {expected}, found {actual}")
+        if (compare_baseline or key in frozen) and actual_counts.get(key) != expected:
+            errors.append(f"{key}: expected {expected}, found {actual_counts.get(key)}")
+    if not compare_baseline:
+        for key in ("orm_tables", "ddl_tables", "production_seed_tables", "frontend_request_calls"):
+            if not actual_counts[key]:
+                errors.append(f"current inventory is empty: {key}")
 
     # 准备 baseline_route_pairs，作为当前流程的中间状态或输出数据。
     baseline_route_pairs = [(row["method"], row["path"]) for row in routes["baseline"]]
     # 准备 current_route_pairs，作为当前流程的中间状态或输出数据。
     current_route_pairs = [(row["method"], row["path"]) for row in routes["current"]]
     # 根据 baseline_route_pairs != current_route_pairs 选择对应业务分支。
-    if baseline_route_pairs != current_route_pairs:
+    if compare_baseline and baseline_route_pairs != current_route_pairs:
         # 调用 append 完成当前阶段的外部交互或状态处理。
         errors.append("current FastAPI route snapshot differs from the frozen 145-route baseline")
     # 准备 invalid_route_actions，作为当前流程的中间状态或输出数据。
@@ -514,7 +509,7 @@ def validate_inventory(inventory: dict[str, Any]) -> list[str]:
         errors.append(f"route deletes without design references: {unexplained_route_deletes}")
 
     # 根据 navigation['baseline'] != navigation['current'] 选择对应业务分支。
-    if navigation["baseline"] != navigation["current"]:
+    if compare_baseline and navigation["baseline"] != navigation["current"]:
         # 调用 append 完成当前阶段的外部交互或状态处理。
         errors.append("current authenticated navigation differs from the frozen 17-item baseline")
     # 准备 parity_by_path，作为当前流程的中间状态或输出数据。
@@ -537,11 +532,11 @@ def validate_inventory(inventory: dict[str, Any]) -> list[str]:
         errors.append(f"invalid navigation parity actions: {invalid_navigation_actions}")
 
     # 根据 inventory['vue_files']['baseline'] != inventory['vue_files']['current'] 选择对应业务分支。
-    if inventory["vue_files"]["baseline"] != inventory["vue_files"]["current"]:
+    if compare_baseline and inventory["vue_files"]["baseline"] != inventory["vue_files"]["current"]:
         # 调用 append 完成当前阶段的外部交互或状态处理。
         errors.append("current Vue file list differs from the frozen 49-file baseline")
     # 根据 inventory['tests']['baseline'] != inventory['tests']['current'] 选择对应业务分支。
-    if inventory["tests"]["baseline"] != inventory["tests"]["current"]:
+    if compare_baseline and inventory["tests"]["baseline"] != inventory["tests"]["current"]:
         # 调用 append 完成当前阶段的外部交互或状态处理。
         errors.append("current backend test list differs from the frozen 48-file baseline")
     # 根据 inventory['tests']['added_contract_tests'] != [BE00_CONTRACT_TEST] 选择对应业务分支。
@@ -562,9 +557,12 @@ def validate_inventory(inventory: dict[str, Any]) -> list[str]:
             f"ddl_only={sorted(set(ddl_names) - set(orm_names))}"
         )
     # 调用 sorted 获取 missing_delete_tables，供后续业务分支继续处理。
-    missing_delete_tables = sorted(set(DELETE_TABLE_DECISIONS) - set(orm_names))
+    retired = set(DELETE_TABLE_DECISIONS)
+    if not compare_baseline and retired.intersection(orm_names):
+        errors.append(f"retired tables still in current ORM: {sorted(retired.intersection(orm_names))}")
+    missing_delete_tables = sorted(retired - set(orm_names))
     # 根据 missing_delete_tables 选择对应业务分支。
-    if missing_delete_tables:
+    if compare_baseline and missing_delete_tables:
         # 调用 append 完成当前阶段的外部交互或状态处理。
         errors.append(f"approved legacy delete tables missing from baseline inventory: {missing_delete_tables}")
     # 准备 invalid_table_actions，作为当前流程的中间状态或输出数据。
@@ -582,7 +580,7 @@ def validate_inventory(inventory: dict[str, Any]) -> list[str]:
         f"{row['table']}.{row['field']}" for row in schema["legacy_fields"] if not row["present_in_baseline"]
     ]
     # 根据 missing_legacy_fields 选择对应业务分支。
-    if missing_legacy_fields:
+    if compare_baseline and missing_legacy_fields:
         # 调用 append 完成当前阶段的外部交互或状态处理。
         errors.append(f"legacy field decisions do not match current ORM: {missing_legacy_fields}")
 
@@ -611,10 +609,10 @@ def validate_inventory(inventory: dict[str, Any]) -> list[str]:
     if len(target_rows) != 39:
         # 调用 append 完成当前阶段的外部交互或状态处理。
         errors.append(f"target Schema contract must contain 39 add/rebuild tables, found {len(target_rows)}")
-    # 根据 [row['order'] for row in target_rows] != list(range(1, len(target_rows) + 1)) 选择对应业务分支。
-    if [row["order"] for row in target_rows] != list(range(1, len(target_rows) + 1)):
-        # 调用 append 完成当前阶段的外部交互或状态处理。
-        errors.append("target Schema creation order is not contiguous from 1")
+    # Slots 32, 33 and 35 were retired. The remaining IDs preserve their reviewed order.
+    expected_order = [n for n in range(1, 43) if n not in (32, 33, 35)]
+    if [row["order"] for row in target_rows] != expected_order:
+        errors.append("target schema order differs from the reviewed contract")
     # 根据 len(target_names) != len(set(target_names)) 选择对应业务分支。
     if len(target_names) != len(set(target_names)):
         # 调用 append 完成当前阶段的外部交互或状态处理。
@@ -706,10 +704,15 @@ def _summary(inventory: dict[str, Any]) -> str:
     return "\n".join(
         [
             f"surface_contract_sha256={SURFACE_CONTRACT_SHA256}",
-            f"routes={len(inventory['routes']['baseline'])} actions={route_actions}",
-            f"navigation={len(inventory['navigation']['baseline'])}",
-            f"vue_files={len(inventory['vue_files']['baseline'])}",
-            f"backend_tests={len(inventory['tests']['baseline'])}",
+            f"current_routes={len(inventory['routes']['current'])}",
+            f"current_http_operations={sum(bool(r['method']) for r in inventory['routes']['current'])}",
+            f"baseline_routes={len(inventory['routes']['baseline'])} actions={route_actions}",
+            f"current_navigation={len(inventory['navigation']['current'])}",
+            f"baseline_navigation={len(inventory['navigation']['baseline'])}",
+            f"current_vue_files={len(inventory['vue_files']['current'])}",
+            f"baseline_vue_files={len(inventory['vue_files']['baseline'])}",
+            f"current_backend_tests={len(inventory['tests']['current'])}",
+            f"baseline_backend_tests={len(inventory['tests']['baseline'])}",
             f"orm_tables={len(inventory['schema']['orm_tables'])} actions={table_actions}",
             f"ddl_tables={len(inventory['schema']['ddl_order'])}",
             f"frontend_calls={len(inventory['frontend_calls'])} actions={frontend_actions}",
@@ -830,40 +833,32 @@ def render_targets(inventory: dict[str, Any]) -> str:
     )
 
 
-# 业务意图：执行 方法 main 对应的维护工具入口，处理输入并报告结果。
-def main() -> int:
-    """执行 方法 main 对应的维护工具入口，处理输入并报告结果。"""
-    # 调用 ArgumentParser 获取 parser，供后续业务分支继续处理。
+def main(argv: list[str] | None = None) -> int:
+    """Separate current release checks from a historical comparison."""
     parser = argparse.ArgumentParser(description=__doc__)
-    # 调用 add_argument 完成当前阶段的外部交互或状态处理。
     parser.add_argument(
         "report",
         nargs="?",
         default="check",
-        choices=("check", "summary", "json", "routes", "tables", "fields", "frontend", "targets"),
+        choices=("check", "compare-baseline", "summary", "json", "routes", "tables", "fields", "frontend", "targets"),
     )
-    # 调用 parse_args 获取 args，供后续业务分支继续处理。
-    args = parser.parse_args()
-    # 调用 build_inventory 获取 inventory，供后续业务分支继续处理。
+    args = parser.parse_args(argv)
     inventory = build_inventory()
+    if args.report in {"check", "compare-baseline"}:
+        compare = args.report == "compare-baseline"
+        errors = validate_inventory(inventory, compare_baseline=compare)
+        if not compare:
+            # The release validator imports the route collectors above.
+            from tools.validate_fullstack_release import validate
 
-    # 根据 args.report == 'check' 选择对应业务分支。
-    if args.report == "check":
-        # 调用 validate_inventory 获取 errors，供后续业务分支继续处理。
-        errors = validate_inventory(inventory)
-        # 根据 errors 选择对应业务分支。
+            errors.extend(validate())
         if errors:
-            # 调用 print 完成当前阶段的外部交互或状态处理。
+            print("Historical baseline differences" if compare else "Current release validation failed")
             print("\n".join(errors))
-            # 返回当前分支结果，保持调用方对成功与失败语义的判断一致。
             return 1
-        # 调用 print 完成当前阶段的外部交互或状态处理。
-        print("BE-00 inventory contract passed")
-        # 调用 print 完成当前阶段的外部交互或状态处理。
+        print("Historical baseline matched" if compare else "Current inventory and full-stack checks passed")
         print(_summary(inventory))
-        # 返回当前分支结果，保持调用方对成功与失败语义的判断一致。
         return 0
-    # 根据 args.report == 'summary' 选择对应业务分支。
     if args.report == "summary":
         # 调用 print 完成当前阶段的外部交互或状态处理。
         print(_summary(inventory))

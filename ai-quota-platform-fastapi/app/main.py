@@ -475,38 +475,23 @@ def create_app(lifespan_func: Any = lifespan) -> FastAPI:
 app = create_app()
 
 
-# 根据 __name__ == '__main__' 选择对应业务分支。
 if __name__ == "__main__":
-
-    # 装配 uvicorn 依赖，使 main 使用标准接口完成其职责
     import uvicorn
 
-    # 调用 print 完成当前阶段的外部交互或状态处理。
-    print("=" * 50)
-    # 调用 print 完成当前阶段的外部交互或状态处理。
-    print("  企业内部 AI 额度管理平台 - 后端服务 (FastAPI)")
-    # 调用 print 完成当前阶段的外部交互或状态处理。
-    print("  API 地址: http://localhost:8000")
-    # 展示注册时使用的公共探针路径，避免运维把接流状态当成进程存活。
-    print(f"  存活检查: http://localhost:8000{health.LIVE_PATH}")
-    # 通过 print 交付 main 的输出，使调用方或后续步骤取得结果
-    print(f"  就绪检查: http://localhost:8000{health.READY_PATH}")
-    # 通过 print 交付 main 的输出，使调用方或后续步骤取得结果
-    print("  后台健康: python -m app.poller --health")
-    # 调用 print 完成当前阶段的外部交互或状态处理。
-    print("  Swagger 文档: http://localhost:8000/docs")
-    # 调用 print 完成当前阶段的外部交互或状态处理。
-    print(f"  版本: {settings.APP_VERSION}")
-    # 调用 print 完成当前阶段的外部交互或状态处理。
-    print("  数据库: tokenplatform")
-    # 调用 print 完成当前阶段的外部交互或状态处理。
-    print("=" * 50)
+    # Match the three Vite proxy targets. Production service units configure their own listeners.
+    host = "127.0.0.1" if settings.DEBUG else "0.0.0.0"
+    port = {"management": 8000, "gateway": 8001, "audit": 8002}[PROCESS_ROLE] if settings.DEBUG else 8000
+    address = f"http://127.0.0.1:{port}"
+    print(f"bustoken {settings.APP_VERSION} ({PROCESS_ROLE})")
+    print(f"  存活检查 {address}{health.LIVE_PATH}")
+    print(f"  就绪检查 {address}{health.READY_PATH}")
+    if settings.DEBUG:
+        print(f"  Swagger 文档 {address}/docs")
 
-    # 生产入口采用实测 worker 预算；开发热重载与多进程互斥，仍使用单进程。
     uvicorn.run(
         f"app.{PROCESS_ROLE}:app",
-        host="0.0.0.0",
-        port=8000,
+        host=host,
+        port=port,
         reload=settings.DEBUG,
         workers=1 if settings.DEBUG else settings.WEB_CONCURRENCY,
         log_config=None,

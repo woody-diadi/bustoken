@@ -11,10 +11,13 @@ Install `requirements-dev.txt` with `--require-hashes`; use `npm ci --ignore-scr
 ```bash
 python -m pip check
 python tools/check_release_version.py --base-ref <reviewed-commit>
+python tools/quota_eq_be00_inventory.py check
 python tools/render_schema.py --check
 python tools/validate_seed_sql.py
 python tools/release_check.py
 ```
+
+The default `quota_eq_be00_inventory.py check` validates the current API, navigation, schema, seed references and reviewed design records. Use `compare-baseline` only to investigate differences with the pre-migration application. A difference returns status 1 in that mode. Use the current check for releases.
 
 The full gate requires native `mysqld`, `mysql`, `redis-server` and Playwright Chromium. Tests create and remove their own temporary schemas, key spaces or local services; never point them at business services. `--quick` omits full backend regression and `--require-clean` requires committed source. Neither proves a deployment.
 

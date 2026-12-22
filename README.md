@@ -2,10 +2,9 @@
 
 **简体中文** | [English](README.en.md)
 
-
 企业 AI 网关与额度管理平台。使用 Python / FastAPI 和 Vue 3，统一接入模型供应商，管理企业与成员、API Key、模型路由、内部额度、用量审计和实际成本。
 
-[快速开始](QUICKSTART.md) · [文档中心](ai-quota-platform-fastapi/docs/README.md) · [参与贡献](CONTRIBUTING.md) · [安全报告](SECURITY.md)
+[快速开始](QUICKSTART.md) · [文档中心](ai-quota-platform-fastapi/docs/README.md) · [参与贡献](CONTRIBUTING.md) · [行为准则](CODE_OF_CONDUCT.md) · [安全报告](SECURITY.md)
 
 ## 功能
 

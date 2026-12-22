@@ -4,6 +4,8 @@
 
 Use Issues to report reproducible problems and Pull Requests to propose improvements. Follow the [security reporting process](SECURITY.en.md) for vulnerabilities.
 
+Please follow the [code of conduct](CODE_OF_CONDUCT.en.md) in project discussions.
+
 ## Development workflow
 
 1. Create a working branch from the current main branch and read the [development guide](ai-quota-platform-fastapi/docs/en/dev.md).

@@ -161,16 +161,16 @@ class Settings(BaseSettings):
     """应用配置类,从环境变量和 .env 文件读取所有配置信息.
 
     该类继承自 Pydantic 的 BaseSettings,支持自动从环境变量加载配置值.
-    所有配置属性均有合理的默认值,可在开发环境下直接使用,生产环境下应通过
-    环境变量覆盖敏感信息(如数据库密码,JWT 密钥等).配置项涵盖数据库连接,
-    认证安全,Redis 缓存,CORS 跨域,连接池管理等多个方面.
-
-    属性默认值适用于本地开发,部署到生产环境时必须通过环境变量重新设置
-    SECRET_KEY、JWT_SECRET_KEY、JWT_REFRESH_SECRET_KEY、MYSQL_PASSWORD 等敏感字段。
+    开发环境可用 tools/init_dev_env.py 创建私有配置。各角色使用相同的独立签名密钥。
+    生产部署必须显式设置密钥和连接凭据。
     """
 
     # 调用 SettingsConfigDict 获取 model_config，供后续业务分支继续处理。
-    model_config = SettingsConfigDict(env_file=".env", extra="allow")
+    model_config = SettingsConfigDict(env_file=".env", extra="allow", hide_input_in_errors=True)
+
+    def __repr_args__(self) -> tuple[tuple[str, object], ...]:
+        """Avoid printing credentials, database addresses or arbitrary extra .env fields."""
+        return (("DEBUG", self.DEBUG),)
 
     # 运行时展示版本与 pyproject.toml 发布版本一致，用于健康探针和接口版本标识。
     APP_VERSION: str = "1.12.10"
@@ -829,8 +829,18 @@ class Settings(BaseSettings):
         """
         # 根据 self.DEBUG 选择对应业务分支。
         if self.DEBUG:
-            self.refresh_signing_key()
-            # 开发环境仅输出警告,不阻止启动
+            # Multiple roles must agree on keys. Never derive persisted credentials from a public example.
+            try:
+                _validate_signing_material("SECRET_KEY", self.SECRET_KEY)
+                _validate_signing_material("JWT_SECRET_KEY", self.JWT_SECRET_KEY)
+                if self.SECRET_KEY.strip() == self.JWT_SECRET_KEY.strip():
+                    raise ValueError("JWT_SECRET_KEY must be independent of SECRET_KEY")
+                self.refresh_signing_key()
+            except ValueError as exc:
+                raise ValueError(
+                    f"{exc}. Configure the existing private .env or run python tools/init_dev_env.py "
+                    "for a new development environment."
+                ) from exc
             unconfigured = _check_insecure_defaults()
             # 根据 unconfigured 选择对应业务分支。
             if unconfigured:

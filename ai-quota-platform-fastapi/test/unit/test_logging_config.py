@@ -229,33 +229,51 @@ else:
         assert "INFO | uvicorn.access | [-] access-ready" in result.stdout
 
 
-@pytest.mark.parametrize("debug,workers,expected", [(False, 3, 3), (False, 5, 5), (True, 3, 1)])
+@pytest.mark.parametrize(
+    "role,debug,workers,expected,port",
+    [
+        ("management", False, 3, 3, 8000),
+        ("gateway", False, 5, 5, 8000),
+        ("management", True, 3, 1, 8000),
+        ("gateway", True, 3, 1, 8001),
+        ("audit", True, 3, 1, 8002),
+    ],
+)
 def test_direct_api_entrypoint_applies_workers_without_reload_conflict(
-    debug: bool, workers: int, expected: int
+    role: str, debug: bool, workers: int, expected: int, port: int
 ) -> None:
-    """Production honors the configured worker budget while hot reload remains single-process."""
-    # Substitute only server launch; import and execute the real entrypoint without opening sockets.
+    """Inspect the actual launcher options without opening a network socket."""
     result = run_python(
         """
 import json
+import os
 import runpy
 import sys
 import uvicorn
+os.environ["BUSTOKEN_PROCESS_ROLE"] = sys.argv[1]
 from app.core.config import settings
 
-settings.DEBUG = sys.argv[1] == 'True'
-settings.WEB_CONCURRENCY = int(sys.argv[2])
-# Record the actual launch arguments, including the deliberate development override.
+settings.DEBUG = sys.argv[2] == "True"
+settings.WEB_CONCURRENCY = int(sys.argv[3])
 def start(app, **options):
-    print(json.dumps({'workers': options['workers'], 'reload': options['reload']}))
+    print(json.dumps({"app": app, **options}))
 uvicorn.run = start
-runpy.run_module('app.main', run_name='__main__')
+runpy.run_module("app.main", run_name="__main__")
 """,
+        role,
         str(debug),
         str(workers),
     )
-    # 核对 json.loads、expected、debug、result.stdout.splitlines 满足 direct_api_entrypoint_applies_workers_without_reload_con…
-    assert json.loads(result.stdout.splitlines()[-1]) == {"workers": expected, "reload": debug}
+    assert json.loads(result.stdout.splitlines()[-1]) == {
+        "app": f"app.{role}:app",
+        "workers": expected,
+        "reload": debug,
+        "host": "127.0.0.1" if debug else "0.0.0.0",
+        "port": port,
+        "log_config": None,
+    }
+    assert ("Swagger" in result.stdout) is debug
+    assert "tokenplatform" not in result.stdout
 
 
 # 业务意图：Production file routing and scheduled stdout use the same formatter without duplication.

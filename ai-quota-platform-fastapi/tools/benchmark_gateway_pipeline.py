@@ -42,6 +42,7 @@ from pathlib import Path
 
 # 装配 resource 依赖，使 benchmark_gateway_pipeline 使用标准接口完成其职责
 import resource
+import secrets
 
 # 装配 signal 依赖，使 benchmark_gateway_pipeline 使用标准接口完成其职责
 import signal
@@ -965,6 +966,9 @@ async def run(args):
     env = dict(os.environ)
     # 通过 env.update 维护 run 的阶段集合，使后续成员处理基于最新状态
     env.update(
+        SECRET_KEY=secrets.token_urlsafe(48),
+        JWT_SECRET_KEY=secrets.token_urlsafe(48),
+        JWT_REFRESH_SECRET_KEY=secrets.token_urlsafe(48),
         ACCESS_KEY_PEPPERS_JSON=json.dumps({"test": "dGVzdC1vbmx5LWNvbGxlY3Rpb24tcGVwcGVyLWtleS0zMg=="}),
         ACCESS_KEY_ACTIVE_PEPPER_ID="test",
     )

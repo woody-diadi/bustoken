@@ -769,6 +769,8 @@ async def run(args):
         # 经 dict 取得 env，供 run 后续步骤使用
         env = dict(os.environ, MYSQL_HOST="127.0.0.1", MYSQL_PORT=str(args.mysql_port), MYSQL_USER="root", MYSQL_PASSWORD="",
                    MYSQL_DB=schema, REDIS_HOST="127.0.0.1", REDIS_PORT=str(redis_port), REDIS_PASSWORD=password, REDIS_DB="0",
+                   SECRET_KEY=secrets.token_urlsafe(48), JWT_SECRET_KEY=secrets.token_urlsafe(48),
+                   JWT_REFRESH_SECRET_KEY=secrets.token_urlsafe(48),
                    DEBUG="true", GATEWAY_ASYNC_SETTLEMENT_ENABLED=str(args.async_settlement).lower(),
                    GLOBAL_RATE_LIMIT_PER_MINUTE="100000",
                    ACCESS_KEY_PEPPERS_JSON='{"test":"dGVzdC1vbmx5LWNvbGxlY3Rpb24tcGVwcGVyLWtleS0zMg=="}', ACCESS_KEY_ACTIVE_PEPPER_ID="test",

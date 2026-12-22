@@ -8,6 +8,8 @@ from __future__ import annotations
 # 装配 pytest 依赖，使 test_quota_eq_be00_contract 使用标准接口完成其职责
 import pytest
 
+from tools import quota_eq_be00_inventory as inventory_tool
+
 # 复用真实实现 tools.quota_eq_be00_contract，避免在本模块复制其规则
 from tools.quota_eq_be00_contract import (
     API_COMMON_CONTRACT,
@@ -159,3 +161,30 @@ def test_common_api_contract_freezes_precision_time_permission_and_idempotency()
     assert API_COMMON_CONTRACT["idempotency"]["same_key_different_hash"].startswith("409")
     # 保证内部不变量成立，避免无效状态继续传播。
     assert "SHA-256" in API_COMMON_CONTRACT["idempotency"]["payload_hash"]
+
+def test_current_validation_keeps_historical_differences_separate(inventory, monkeypatch, capsys):
+    from tools import validate_fullstack_release
+
+    monkeypatch.setattr(inventory_tool, "build_inventory", lambda: inventory)
+    monkeypatch.setattr(validate_fullstack_release, "validate", lambda: [])
+    assert inventory_tool.main([]) == 0
+    current = capsys.readouterr().out
+    assert "Current inventory and full-stack checks passed" in current
+    assert "current_routes=" in current and "baseline_routes=145" in current
+    assert f"current_http_operations={sum(bool(r['method']) for r in inventory['routes']['current'])}" in current
+    assert inventory_tool.main(["compare-baseline"]) == 1
+    assert "frozen 145-route baseline" in capsys.readouterr().out
+    monkeypatch.setattr(validate_fullstack_release, "validate", lambda: ["missing required route"])
+    assert inventory_tool.main(["check"]) == 1
+    assert "missing required route" in capsys.readouterr().out
+
+
+def test_current_inventory_keeps_rejecting_real_contract_drift(inventory):
+    modified = dict(inventory, schema=dict(inventory["schema"]))
+    schema = modified["schema"]
+    schema["ddl_order"] = schema["ddl_order"][:-1]
+    schema["target_tables"] = [dict(row) for row in schema["target_tables"]]
+    schema["target_tables"][0]["order"] = 32
+    errors = inventory_tool.validate_inventory(modified)
+    assert any("ORM/DDL table set mismatch" in failure for failure in errors)
+    assert any("target schema order" in failure for failure in errors)

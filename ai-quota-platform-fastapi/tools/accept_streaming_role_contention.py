@@ -31,6 +31,7 @@ import os
 
 # 装配 Path 依赖，使 accept_streaming_role_contention 使用标准接口完成其职责
 from pathlib import Path
+import secrets
 import shutil
 
 # 装配 signal 依赖，使 accept_streaming_role_contention 使用标准接口完成其职责
@@ -626,6 +627,9 @@ async def run(args) -> None:
         REDIS_PASSWORD="",
         REDIS_DB="0",
         DEBUG="true",
+        SECRET_KEY=secrets.token_urlsafe(48),
+        JWT_SECRET_KEY=secrets.token_urlsafe(48),
+        JWT_REFRESH_SECRET_KEY=secrets.token_urlsafe(48),
         GATEWAY_ASYNC_SETTLEMENT_ENABLED="true",
         RESOURCE_LOG_INTERVAL_SECONDS="5",
         PERFORMANCE_OBSERVATION_ENABLED="true",

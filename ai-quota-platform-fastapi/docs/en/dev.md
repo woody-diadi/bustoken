@@ -13,6 +13,23 @@ Use Python 3.12+, MySQL 8.0+, Redis and Node/npm suitable for Vite 6. Follow [De
 Run API, Poller and frontend separately. API hot reload does not imply Poller reload. Never target production credentials or databases with reset tools or integration fixtures.
 
 
+### Run locally
+
+Run `python tools/init_dev_env.py` once in a new development checkout. The command stops without modifying an existing `.env`. Check `SECRET_KEY`, `JWT_SECRET_KEY` and `JWT_REFRESH_SECRET_KEY` in that file. Use separate random values of at least 32 bytes each. Share the same private configuration across all five processes. Preserve the application key and the API key pepper so you can decrypt stored credentials and validate existing API keys. Debug startup also rejects default, example, short or reused application and token signing keys.
+
+Configure dedicated database credentials for `bustoken_dev` and an isolated Redis instance. Follow the [deployment guide](operations/linux-deploy.md) to initialize an empty database and bootstrap the administrator. Set `DEBUG=True`, activate the virtual environment in the application directory and run `npm --prefix frontend ci --ignore-scripts`. Run each command below in its own terminal.
+
+```bash
+BUSTOKEN_PROCESS_ROLE=management python -m app.main
+BUSTOKEN_PROCESS_ROLE=gateway python -m app.main
+BUSTOKEN_PROCESS_ROLE=audit python -m app.main
+python -m app.audit_consumer
+python -m app.poller
+npm --prefix frontend run dev -- --strictPort
+```
+
+Open `http://localhost:3000`. The three debug APIs listen on `127.0.0.1` at ports 8000, 8001 and 8002. These match the Vite proxy targets. Keep debug documentation and detailed errors local. For production use `DEBUG=False` and the service units and reverse proxy in the deployment guide.
+
 ### Dependency baseline maintenance
 
 `requirements.in` retains runtime intent and compatibility ranges; `requirements-dev.in` adds test/quality tools to the same inputs. Commit both complete hashed installation locks; never replace them with a personal environment's `pip freeze`. The new runtime packaging dependency interprets standard versions and platform markers. uv is a development tool only.

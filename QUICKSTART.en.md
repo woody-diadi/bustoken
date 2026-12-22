@@ -11,9 +11,11 @@ python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install --require-hashes -r requirements-dev.txt
 python -m pip check
-cp .env.example .env
+python tools/init_dev_env.py
 npm --prefix frontend ci --ignore-scripts
 ```
+
+Run the initializer once per development environment. It creates a private `.env` with separate application, access-token and refresh-token keys and a random API key pepper. An existing file stays untouched. Configure credentials for a dedicated `bustoken_dev` database and an isolated Redis instance. Keep the file out of Git.
 
 For local development from a source ZIP, extract it and start with the virtual environment command in the application directory. Use a Git checkout for `deploy.sh` and release checks, which require Git metadata.
 
