@@ -2,6 +2,11 @@
 
 **简体中文** | [English](CHANGELOG.md)
 
+## 未发布
+
+- 离线流程图工具将 Mermaid 引入的 [es-toolkit](https://github.com/advisories/GHSA-mc5p-3gj7-h877) 从 1.52.0 升至 1.53.1。渲染前会核对实际安装的版本，包括自定义依赖目录。
+- 管理前端将 [Axios](https://github.com/advisories/GHSA-6746-99mh-37fc) 从 1.20.0 升至 1.21.1，修复 Fetch 适配器清理取消信号时可能产生的未捕获异常。已有部署需重新构建并发布前端静态文件。
+
 ## 1.12.10
 
 - 新增一次性本机开发配置生成工具。调试 API 只监听本机，启动时检查签名密钥，配置摘要隐藏敏感值。已有开发环境请按[开发指南](ai-quota-platform-fastapi/docs/开发文档.md)核对原配置。

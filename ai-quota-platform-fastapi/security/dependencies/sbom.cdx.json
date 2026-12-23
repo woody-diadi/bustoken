@@ -3,7 +3,7 @@
   "specVersion": "1.6",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-22T09:42:02.839078+00:00",
+    "timestamp": "2026-12-23T06:31:27.004635+00:00",
     "component": {
       "type": "application",
       "name": "bustoken",
@@ -17753,8 +17753,8 @@
       "type": "library",
       "bom-ref": "frontend/package-lock.json:node_modules/axios",
       "name": "axios",
-      "version": "1.20.0",
-      "purl": "pkg:npm/axios@1.20.0",
+      "version": "1.21.1",
+      "purl": "pkg:npm/axios@1.21.1",
       "scope": "required",
       "properties": [
         {
@@ -17776,13 +17776,13 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/axios/-/axios-1.20.0.tgz"
+          "url": "https://registry.npmjs.org/axios/-/axios-1.21.1.tgz"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "afc68e87c8fd7062a981002aa73ad41e748873a6b9f58dd77ff72ff2ccb50eb1c29191f340612ea2ad6d01193aa92c8376d4064838296fd90596bbb33efae0c2"
+          "content": "e9e23943f638bbf526f5d0e5b11a2ae69636af19d44eff8be0fa4b8ad9db93f8b88dbdccc4b6790ac379221dc8cac6de4582b8a51f8feea7ccb0e425f5fc3015"
         }
       ]
     },
@@ -25116,8 +25116,8 @@
       "type": "library",
       "bom-ref": "docs/flowcharts/package-lock.json:node_modules/es-toolkit",
       "name": "es-toolkit",
-      "version": "1.52.0",
-      "purl": "pkg:npm/es-toolkit@1.52.0",
+      "version": "1.53.1",
+      "purl": "pkg:npm/es-toolkit@1.53.1",
       "scope": "optional",
       "properties": [
         {
@@ -25139,13 +25139,13 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/es-toolkit/-/es-toolkit-1.52.0.tgz"
+          "url": "https://registry.npmjs.org/es-toolkit/-/es-toolkit-1.53.1.tgz"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "5d3344250875b58d5925571fe9ac8fff69f864fc9a1e55b6156b3bc6fc3975d3ee8545632c3de89505504bb91fe7c25b001e3c88bd2e2ff8dead3ae3b55de50c"
+          "content": "56131ce885e67b1bbc89815f2f669a030c3a22f25374796a04baee2e8114b37dd80f821c3f90dd65c2cec9b32c32698bb22cb573c3ec88bb2b3340dd22eb9150"
         }
       ]
     },

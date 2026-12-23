@@ -1,11 +1,11 @@
 {
   "baseline": "5dac201d90cfa69d66f6ff9c0efac36d634e10a5",
   "dependencies": {
-    "package.json": "3965cca4d9f75d6de54e1639570c8d902e53b8ef2e1952552e298184e7e45838",
-    "package-lock.json": "a77ad215b7ed6db13eb500c8394e42e52c6c8b6f4f23a43438c8cd75466d5a3f"
+    "package.json": "42f9ba981f53b93f85776e2b07e3d8c0d00f3e798de87559108b96da0f4214c5",
+    "package-lock.json": "2e7a85ba138b6fe532754832cc62edaa4608633c466168eb017cf3f79cf51c84"
   },
   "reviewedOn": "2026-12-22",
-  "rendererSha256": "07df003d7bed90389fc6b38f54ebbfc8729c45fe3f3764207285f38788017ed2",
+  "rendererSha256": "8513e18042e61654439c8acd6b0153c2a3ed2ba4b8565f9b55a892894cfaea02",
   "inputs": {
     "README.md": "c7f8a9bdd585834b54be3f8002d285ed3a864d942e1c675b8e0ba4bd0b1d3c82",
     "01-系统全景与管理入口.md": "7f9a5869ecc7f6a193c7bdb30e9617ba1c2281c5970269d01aedb30f7df9086c",

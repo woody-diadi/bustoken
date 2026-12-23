@@ -230,7 +230,7 @@ This inventory is not a legal compatibility determination. / 本清单不作许�
 | agent-base | 6.0.2 | frontend/package-lock.json | MIT | [original text](licenses/pkg_npm_agent-base_6.0.2.txt) |
 | async-validator | 4.2.5 | frontend/package-lock.json | MIT | [original text](licenses/pkg_npm_async-validator_4.2.5.txt) |
 | asynckit | 0.4.0 | frontend/package-lock.json | MIT | [original text](licenses/pkg_npm_asynckit_0.4.0.txt) |
-| axios | 1.20.0 | frontend/package-lock.json | MIT | [original text](licenses/pkg_npm_axios_1.20.0.txt) |
+| axios | 1.21.1 | frontend/package-lock.json | MIT | [original text](licenses/pkg_npm_axios_1.21.1.txt) |
 | birpc | 2.9.0 | frontend/package-lock.json | MIT | [original text](licenses/pkg_npm_birpc_2.9.0.txt) |
 | call-bind-apply-helpers | 1.0.2 | frontend/package-lock.json | MIT | [original text](licenses/pkg_npm_call-bind-apply-helpers_1.0.2.txt) |
 | chokidar | 4.0.3 | frontend/package-lock.json | MIT | [original text](licenses/pkg_npm_chokidar_4.0.3.txt) |
@@ -429,7 +429,7 @@ This inventory is not a legal compatibility determination. / 本清单不作许�
 | dayjs | 1.11.23 | docs/flowcharts/package-lock.json | MIT | [original text](licenses/pkg_npm_dayjs_1.11.23.txt) |
 | delaunator | 5.1.0 | docs/flowcharts/package-lock.json | ISC | [original text](licenses/pkg_npm_delaunator_5.1.0.txt) |
 | dompurify | 3.5.0 | docs/flowcharts/package-lock.json | (MPL-2.0 OR Apache-2.0) | [original text](licenses/pkg_npm_dompurify_3.5.0.txt) |
-| es-toolkit | 1.52.0 | docs/flowcharts/package-lock.json | MIT | [original text](licenses/pkg_npm_es-toolkit_1.52.0.txt) |
+| es-toolkit | 1.53.1 | docs/flowcharts/package-lock.json | MIT | [original text](licenses/pkg_npm_es-toolkit_1.53.1.txt) |
 | esbuild | 0.25.12 | docs/flowcharts/package-lock.json | MIT | [original text](licenses/pkg_npm_esbuild_0.25.12.txt) |
 | fastdom | 1.0.12 | docs/flowcharts/package-lock.json | MIT | [original text](licenses/pkg_npm_fastdom_1.0.12.txt) |
 | fsevents | 2.3.2 | docs/flowcharts/package-lock.json | MIT | [original text](licenses/pkg_npm_fsevents_2.3.2.txt) |

@@ -82,8 +82,13 @@ const { build } = require(require.resolve('esbuild', { paths: lookup }))
 const mermaidFile = require.resolve('mermaid/dist/mermaid.core.mjs', { paths: lookup })
 // DOMPurify 同样尊重显式隔离目录；版本与浏览器实际加载值仍须同时匹配锁定要求。
 const domPurifyFile = path.join(path.dirname(require.resolve('dompurify', { paths: [...lookup, path.dirname(mermaidFile)] })), 'purify.es.mjs')
-// 保存 expectedDomPurifyVersion 的阶段状态，供 render 后续判断与输出使用
-const expectedDomPurifyVersion = JSON.parse(read('package.json')).overrides.dompurify
+// 从 Mermaid 所在目录解析间接依赖，避免自定义依赖目录继续使用旧版工具包。
+const { dompurify: expectedDomPurifyVersion, 'es-toolkit': expectedToolkitVersion } = JSON.parse(read('package.json')).overrides
+const toolkitPackage = createRequire(mermaidFile).resolve('es-toolkit/package.json')
+const toolkitVersion = JSON.parse(readFileSync(toolkitPackage, 'utf8')).version
+if (toolkitVersion !== expectedToolkitVersion) {
+  throw new Error(`Mermaid requires the pinned es-toolkit ${expectedToolkitVersion}, found ${toolkitVersion}. Run npm ci in docs/flowcharts and check FLOWCHART_NODE_MODULES.`)
+}
 // 保存 resolvedDomPurifyVersion 的阶段状态，供 render 后续判断与输出使用
 const resolvedDomPurifyVersion = JSON.parse(readFileSync(path.join(path.dirname(domPurifyFile), '../package.json'), 'utf8')).version
 // 根据 resolvedDomPurifyVersion、expectedDomPurifyVersion 区分处理路径，只推进当前适用的逻辑

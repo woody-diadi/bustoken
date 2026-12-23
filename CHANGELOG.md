@@ -2,6 +2,11 @@
 
 [简体中文](CHANGELOG.zh-CN.md) | **English**
 
+## Unreleased
+
+- Update Mermaid's [es-toolkit](https://github.com/advisories/GHSA-mc5p-3gj7-h877) dependency from 1.52.0 to 1.53.1 for offline diagram rendering. The renderer now checks the installed version even when using a custom dependency directory.
+- Update [Axios](https://github.com/advisories/GHSA-6746-99mh-37fc) from 1.20.0 to 1.21.1 to prevent an uncaught exception during fetch adapter signal cleanup. Rebuild and redeploy the frontend assets for existing installations.
+
 ## 1.12.10
 
 - Create development settings once with the new initializer. Debug API launchers bind to loopback, check signing keys and keep secrets out of configuration summaries. See the [development guide](ai-quota-platform-fastapi/docs/en/dev.md) for existing setups.

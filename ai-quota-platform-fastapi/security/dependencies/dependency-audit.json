@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-22T09:42:04.801282+00:00",
+  "generated_at": "2026-12-23T06:31:29.146648+00:00",
   "locks": {
     "requirements.txt": "65eade5751ed709223a18b9b4a6cb8726bfe7ee3f8a617eea4d7dee588377da0",
     "requirements-dev.txt": "df299d21d968665ed7da7267a2a740dad224e8ca11c84ac08fd3129ce65cefc5",
     "requirements-build.txt": "b11f61a7c361c7853687748b32a6cfae79a93f4b2b82e15e544c57322e7b359d",
-    "frontend/package-lock.json": "30d68b4ec3575734a4adce8ab6a7e123076b6fe09401db09218ecb5db50bc2c9",
+    "frontend/package-lock.json": "6ed7044eaf4395f542dd9571c77d2d6be172277044d4594939a752f059e16c3f",
     "docs/package-lock.json": "02dab1f79ee1d5df92c649d975abc0595f84c11c9e74def034802ac87820991c",
-    "docs/flowcharts/package-lock.json": "a77ad215b7ed6db13eb500c8394e42e52c6c8b6f4f23a43438c8cd75466d5a3f"
+    "docs/flowcharts/package-lock.json": "2e7a85ba138b6fe532754832cc62edaa4608633c466168eb017cf3f79cf51c84"
   },
   "components": 455,
   "unique_python_versions": 78,
