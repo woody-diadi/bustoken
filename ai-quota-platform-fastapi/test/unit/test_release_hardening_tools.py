@@ -269,7 +269,8 @@ def test_export_keeps_initialization_sql_and_readmes_without_private_material(
     names = [
         "archived-file/README.md",
         "deploy.sh",
-        "README.en.md",
+        "README.md",
+        "README.zh-CN.md",
         public_name,
         "archived-file/2026-09-22/root/unreviewed-report.md",
         "archived-file/2026-09-11/root/old-source.md",
@@ -317,7 +318,7 @@ def test_export_keeps_initialization_sql_and_readmes_without_private_material(
     # 发行包只能包含原有已审核文档和清单，不能将整个日期目录或旧归档树放开。
     with zipfile.ZipFile(output) as archive:
         # 核对 set、public_name、archive.namelist 满足 export_preserves_relocated_documents_without_exposing_other_archives 的…
-        assert set(archive.namelist()) == {"deploy.sh", "README.en.md", public_name, "SOURCE_MANIFEST.json"}
+        assert set(archive.namelist()) == {"deploy.sh", "README.md", "README.zh-CN.md", public_name, "SOURCE_MANIFEST.json"}
         if os.name != "nt":
             assert (archive.getinfo("deploy.sh").external_attr >> 16) & 0o777 == 0o755
         # 核对 archive.read、public_name、BinOp.read_bytes、tmp_path 满足 export_preserves_relocated_documents_without_exposin…

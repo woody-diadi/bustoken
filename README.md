@@ -1,56 +1,56 @@
 # bustoken
 
-**简体中文** | [English](README.en.md)
+**English** | [简体中文](README.zh-CN.md)
 
-企业 AI 网关与额度管理平台。使用 Python / FastAPI 和 Vue 3，统一接入模型供应商，管理企业与成员、API Key、模型路由、内部额度、用量审计和实际成本。
+A self-hosted enterprise AI gateway and quota management platform built with Python / FastAPI and Vue 3. Connect model providers and manage organizations, API keys, model routing, internal budgets, usage auditing and monetary costs.
 
-[快速开始](QUICKSTART.md) · [文档中心](ai-quota-platform-fastapi/docs/README.md) · [参与贡献](CONTRIBUTING.md) · [行为准则](CODE_OF_CONDUCT.md) · [安全报告](SECURITY.md)
+[Quick start](QUICKSTART.en.md) · [Documentation](ai-quota-platform-fastapi/docs/en/README.md) · [Development](ai-quota-platform-fastapi/docs/en/dev.md) · [Contributing](CONTRIBUTING.en.md) · [Code of conduct](CODE_OF_CONDUCT.en.md) · [Security](SECURITY.en.md)
 
-## 功能
+## Features
 
-- 多企业与部门管理、角色权限、可选双重认证、登录保护和会话撤销。
-- 支持 OpenAI Chat、Responses 与 Anthropic Messages 协议及 SSE 流式调用。
-- 供应商账号、企业模型集合、明确来源的路由与按量价格配置。
-- 内部 QUOTA-EQ 额度、供应商余额和实际货币成本分别核算。
-- [项目额度与员工 Key](ai-quota-platform-fastapi/docs/用户手册.md)支持项目启动、按部门分配、员工申请和部门补额。
-- 请求审计、持久结算任务、后台补偿、备份和恢复工具。
-- 离线签名授权、人数和组件状态检查、授权预览及完整文件导入。
+- Organizations, departments, role permissions, optional two-factor authentication, login protection and session revocation.
+- OpenAI Chat, Responses and Anthropic Messages protocols, including SSE streaming.
+- Provider accounts, enterprise model collections, explicit supply sources, routing and usage-based pricing.
+- Separate accounting for internal QUOTA-EQ budgets, provider balances and actual monetary costs.
+- [Project quotas and employee keys](ai-quota-platform-fastapi/docs/en/manual.md) with explicit activation, department allocations, employee requests and funding approvals.
+- Request auditing, durable settlement jobs, background recovery, backup and restore tools.
+- Offline signed licenses with account/component checks, replacement preview and complete-document import.
 
-## 运行环境
+## Requirements
 
-当前版本为 **1.12.10**，版本权威位于 `ai-quota-platform-fastapi/pyproject.toml`。
-需要 Python 3.12+、Node.js 24、MySQL 8.0+ 和 Redis；原生部署目标为 Ubuntu 24.04。
-management、gateway、audit、audit-consumer 和 Poller 五个角色分别运行。
+The current version is **1.12.10**, declared in `ai-quota-platform-fastapi/pyproject.toml`.
+Use Python 3.12+, Node.js 24, MySQL 8.0+ and Redis. The native deployment target is Ubuntu 24.04.
+Run management, gateway, audit, audit-consumer and Poller as separate process roles.
 
-从[快速开始](QUICKSTART.md)配置开发环境，生产安装及保留数据的升级见[部署指南](ai-quota-platform-fastapi/docs/部署文档.md)。
+See the [development guide](ai-quota-platform-fastapi/docs/en/dev.md) and [deployment guide](ai-quota-platform-fastapi/docs/en/deploy.md). Fresh installation uses only the current full schema and production seed on an empty database. Pre-publication migration scripts and internal archives are not distributed. Normal updates from a verified public baseline preserve data and configuration; future schema changes will register their own migrations.
 
-## 仓库结构
+## Repository layout
 
-| 路径 | 内容 |
+| Path | Purpose |
 | --- | --- |
-| `ai-quota-platform-fastapi/app/` | 后端领域、HTTP 服务与后台进程 |
-| `ai-quota-platform-fastapi/frontend/` | Vue 管理界面 |
-| `ai-quota-platform-fastapi/test/` | 单元测试与隔离集成测试 |
-| `ai-quota-platform-fastapi/docs/` | 中英文指南、当前初始化 SQL、OpenAPI 和离线文档 |
-| `ai-quota-platform-fastapi/tools/` | 开发、验证、部署与发行工具 |
-| `deploy.sh` | 空库安装、当前基线核验与正常升级入口 |
+| `ai-quota-platform-fastapi/app/` | Backend domains, HTTP services and workers |
+| `ai-quota-platform-fastapi/frontend/` | Vue management interface |
+| `ai-quota-platform-fastapi/test/` | Unit and isolated integration tests |
+| `ai-quota-platform-fastapi/docs/` | Bilingual guides, current initialization SQL, OpenAPI and offline documentation |
+| `ai-quota-platform-fastapi/tools/` | Development, validation, deployment and distribution tools |
+| `deploy.sh` | Empty-database installation, verified-baseline checks and normal updates |
 
-## 授权申请
+## Request a license
 
-源码已包含社区版验签公钥和策略，可离线验证。使用社区版无需提交申请。表单无法访问时请参阅[支持说明](SUPPORT.md)。
+The source includes the public verification key and community policy for offline use. The community edition requires no application. See [Support](SUPPORT.en.md) if the form is unavailable.
 
-试用、续期或增加人数和组件，请填写[私密授权申请表](https://bustoken-license-requests-woody.bloomy-rat-8008.chatgpt.site/)，留下联系邮箱和需求，维护方会通过邮箱联系你。申请内容不会发布为 GitHub Issue。
+For a trial, renewal, additional accounts or components, submit the [private license request form](https://bustoken-license-requests-woody.bloomy-rat-8008.chatgpt.site/?lang=en). Leave your email address and requirements; the maintainers will contact you by email. Requests are not published as GitHub Issues.
 
-请勿提交密码、签发私钥、授权文件或业务敏感资料。部署绑定核对与交付在后续受限渠道进行；提交表单不等于自动获得授权。源码使用遵循下方 AGPL，运行时授权与服务另行确认。
+Do not submit passwords, signing keys, license files or confidential business data. Deployment binding and delivery use a restricted channel arranged during follow-up. Submission does not automatically grant a license. Source rights follow AGPL below; runtime grants and services are agreed separately.
 
-## 许可证与软件授权
+## License and runtime licensing
 
-本项目按 **GNU AGPL v3 only** 发布，见 [LICENSE](LICENSE) 和 [NOTICE](NOTICE)。允许依照许可证使用、研究、修改和再分发；通过网络提供修改版本时应履行对应源码提供义务。第三方组件保留各自许可证，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+This project is licensed under **GNU AGPL v3 only**. See [LICENSE](LICENSE), [NOTICE](NOTICE) and [third-party notices](THIRD_PARTY_NOTICES.en.md). You may use, study, modify and redistribute the software under those terms. Modified versions offered over a network must comply with the corresponding-source obligations.
 
-软件许可证和运行时授权文件分别管理。发行版默认社区策略为同部署 5 个计入授权人数的账号，启用且未删除的账号合计抵扣一个有效系统管理员；商业文件声明人数、组件和有效期。详见[授权生命周期](ai-quota-platform-fastapi/docs/operations/licensing-lifecycle.md)。这些产品配置不缩减 AGPL 已授予的权利。
+Runtime license documents are separate from the source license. The default Community policy allows five counted accounts across a deployment, excluding exactly one eligible active system administrator. Commercial documents declare account limits, components and validity. See the [licensing lifecycle guide](ai-quota-platform-fastapi/docs/en/operations/licensing-lifecycle.md). These product settings do not reduce AGPL rights.
 
-客户端验签源码可修改，发行包可将授权核心编译为扩展。编译及混淆不能保证算法保密或阻止持有源码的人修改程序。正式签发工具、私钥、客户授权文件及业务配置不属于公开仓库；公开验签公钥不具备签发能力。
+Client verification source remains modifiable. Distribution packages may compile the licensing cores as extensions, but compilation or obfuscation does not keep the algorithm secret or prevent source owners from modifying it. Operational signing tools, private keys, customer licenses and runtime configuration are excluded from the public repository. Public verification keys cannot issue licenses.
 
-## Go 版本展望
+## Go version outlook
 
-面向更大规模部署与更高并发需求，项目正在推进 Go 语言版本，欢迎关注后续进展。具体功能、兼容性与容量表现以正式发布说明和实测结果为准。当前版本的部署规划可参考[资源预算与容量验证](ai-quota-platform-fastapi/docs/operations/resource-capacity.md)。
+A Go implementation is in development with a focus on larger deployments and higher concurrency. Follow this project for updates; feature coverage, compatibility and capacity will be documented through release notes and measured results. For the current version, see [resource budgets and capacity validation](ai-quota-platform-fastapi/docs/en/resource-capacity.md).

@@ -393,7 +393,7 @@ function collectMarkdown(folder) {
 collectMarkdown(directory)
 // Root project guides are validated in both languages together with the application docs.
 for (const filename of [
-  '../README.md', '../README_zh.md', '../../README.md', '../../README.en.md',
+  '../README.md', '../README_zh.md', '../../README.md', '../../README.zh-CN.md',
   '../../QUICKSTART.md', '../../QUICKSTART.en.md', '../../CONTRIBUTING.md', '../../CONTRIBUTING.en.md',
   '../../SUPPORT.md', '../../SUPPORT.en.md', '../../SECURITY.md', '../../SECURITY.en.md',
   '../../CHANGELOG.md', '../../CHANGELOG.zh-CN.md', '../../THIRD_PARTY_NOTICES.md', '../../THIRD_PARTY_NOTICES.en.md',

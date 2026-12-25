@@ -4,7 +4,7 @@
 
 FastAPI backend, Vue frontend, five process roles and supporting development tools.
 
-See the [repository overview](../README.en.md), [quick start](../QUICKSTART.en.md), [documentation](docs/README.md) and [English development guide](docs/en/dev.md).
+See the [repository overview](../README.md), [quick start](../QUICKSTART.en.md), [documentation](docs/en/README.md) and [English development guide](docs/en/dev.md).
 
 Install Python dependencies with the hashed requirements files and JavaScript dependencies with `npm ci`. Keep runtime configuration and signing keys outside version control.
 
